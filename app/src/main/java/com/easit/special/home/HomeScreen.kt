@@ -30,6 +30,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.easit.special.Destination
+import com.easit.special.styles.brutal.BrutalCard
+import com.easit.special.styles.brutal.BrutalColors
+import com.easit.special.styles.brutal.BrutalIconButton
+import com.easit.special.styles.brutal.BrutalSpacing
+import com.easit.special.styles.brutal.BrutalTag
+import com.easit.special.styles.brutal.BrutalType
 import com.easit.special.styles.glass.AuroraBackground
 import com.easit.special.styles.glass.GlassCard
 import com.easit.special.styles.glass.GlassColors
@@ -43,7 +50,6 @@ import com.easit.special.styles.glass.glassEntrance
 private class UpcomingStyle(val number: String, val name: String, val line: String)
 
 private val Upcoming = listOf(
-    UpcomingStyle("02", "Neo-brutalism", "Hard shadows, loud type, snappy overshoot."),
     UpcomingStyle("03", "Kinetic type", "Letters that move with meaning."),
     UpcomingStyle("04", "Aurora shaders", "Living gradients written in AGSL."),
     UpcomingStyle("05", "Claymorphism", "Soft, squishy, pressable depth."),
@@ -51,14 +57,15 @@ private val Upcoming = listOf(
 )
 
 /**
- * The catalogue of styles. [styleTile] wraps the glassmorphism tile so the app
- * can attach a shared-element transition to it.
+ * The catalogue of styles. Each tile is drawn in its own style, so the list is
+ * itself a preview. [styleTile] lets the app attach a shared-element transition
+ * to each style's tile.
  */
 @Composable
 fun HomeScreen(
-    onOpenGlass: () -> Unit,
+    onOpen: (Destination) -> Unit,
     modifier: Modifier = Modifier,
-    styleTile: Modifier = Modifier,
+    styleTile: @Composable (Destination) -> Modifier = { Modifier },
 ) {
     GlassScene(modifier.fillMaxSize(), backdrop = { AuroraBackground() }) {
         Column(
@@ -85,8 +92,8 @@ fun HomeScreen(
             Spacer(Modifier.height(GlassSpacing.Huge))
 
             GlassCard(
-                modifier = styleTile.fillMaxWidth().glassEntrance(1),
-                onClick = onOpenGlass,
+                modifier = styleTile(Destination.Glassmorphism).fillMaxWidth().glassEntrance(1),
+                onClick = { onOpen(Destination.Glassmorphism) },
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("01", style = GlassType.Caption.copy(color = GlassColors.Accent))
@@ -112,15 +119,21 @@ fun HomeScreen(
                 }
             }
 
+            Spacer(Modifier.height(GlassSpacing.L))
+            BrutalTile(
+                onClick = { onOpen(Destination.NeoBrutalism) },
+                modifier = styleTile(Destination.NeoBrutalism).fillMaxWidth().glassEntrance(2),
+            )
+
             Spacer(Modifier.height(GlassSpacing.Xxl))
-            Text("COMING NEXT", style = GlassType.Caption, modifier = Modifier.glassEntrance(2))
+            Text("COMING NEXT", style = GlassType.Caption, modifier = Modifier.glassEntrance(3))
             Spacer(Modifier.height(GlassSpacing.M))
             Column(verticalArrangement = Arrangement.spacedBy(GlassSpacing.M)) {
                 Upcoming.forEachIndexed { i, style ->
                     GlassCard(
                         Modifier
                             .fillMaxWidth()
-                            .glassEntrance(3 + i),
+                            .glassEntrance(4 + i),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.alpha(0.72f)) {
                             Text(style.number, style = GlassType.Caption, modifier = Modifier.width(32.dp))
@@ -137,6 +150,49 @@ fun HomeScreen(
             Spacer(Modifier.navigationBarsPadding().height(GlassSpacing.Huge))
         }
     }
+}
+
+@Composable
+private fun BrutalTile(onClick: () -> Unit, modifier: Modifier) {
+    BrutalCard(modifier, fill = BrutalColors.Yellow, onClick = onClick) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("02", style = BrutalType.Mono)
+            Spacer(Modifier.weight(1f))
+            BrutalTag("Lesson · Bundle")
+        }
+        Spacer(Modifier.height(BrutalSpacing.L))
+        BlockStackIllustration(Modifier.fillMaxWidth().height(96.dp))
+        Spacer(Modifier.height(BrutalSpacing.L))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Neo-brutalism", style = BrutalType.Title.copy(fontSize = 24.sp, lineHeight = 30.sp))
+                Text("Loud colour, hard shadows, no apologies.", style = BrutalType.Body)
+            }
+            Spacer(Modifier.width(BrutalSpacing.M))
+            BrutalIconButton(onClick = onClick, contentDescription = null, size = 44.dp) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, tint = BrutalColors.Ink, modifier = Modifier.size(20.dp))
+            }
+        }
+    }
+}
+
+/** Three blocks on hard shadows: the style in one glance. */
+@Composable
+private fun BlockStackIllustration(modifier: Modifier) {
+    Box(
+        modifier.drawBehind {
+            val block = Size(size.width * 0.34f, size.height * 0.6f)
+            val shadow = 5.dp.toPx()
+            val radius = CornerRadius(10.dp.toPx())
+            val stroke = androidx.compose.ui.graphics.drawscope.Stroke(3.dp.toPx())
+            listOf(BrutalColors.Pink, BrutalColors.Blue, BrutalColors.White).forEachIndexed { i, fill ->
+                val topLeft = Offset(size.width * (0.04f + 0.3f * i), size.height * (0.28f - 0.12f * i))
+                drawRoundRect(BrutalColors.Ink, topLeft + Offset(shadow, shadow), block, radius)
+                drawRoundRect(fill, topLeft, block, radius)
+                drawRoundRect(BrutalColors.Ink, topLeft, block, radius, style = stroke)
+            }
+        },
+    )
 }
 
 /** Three offset panes: the style in one glance. */

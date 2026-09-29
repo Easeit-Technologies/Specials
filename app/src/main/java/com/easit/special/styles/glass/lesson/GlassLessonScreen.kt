@@ -51,6 +51,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.easit.special.core.lesson.LessonSpeeds
+import com.easit.special.core.lesson.LessonTab
+import com.easit.special.core.lesson.speedLabel
 import com.easit.special.core.motion.LocalMotionScale
 import com.easit.special.core.motion.MotionCurve
 import com.easit.special.core.motion.sample
@@ -70,8 +73,6 @@ import com.easit.special.styles.glass.GlassType
 import com.easit.special.styles.glass.LocalGlassStyle
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
-
-enum class LessonTab(val label: String) { Tune("Tune"), Anatomy("Anatomy"), Motion("Motion") }
 
 /** The lesson's own chrome stays legible whatever the learner does to the recipe. */
 private val ChromeStyle = GlassStyle.Default.copy(
@@ -267,9 +268,9 @@ private fun MotionPanel(
     Column {
         LessonSectionTitle("Speed")
         Row(horizontalArrangement = Arrangement.spacedBy(GlassSpacing.S)) {
-            listOf(0.1f, 0.25f, 0.5f, 1f).forEach { option ->
+            LessonSpeeds.forEach { option ->
                 GlassChip(
-                    text = if (option == 1f) "1×" else "$option×",
+                    text = speedLabel(option),
                     selected = speed == option,
                     onClick = { onSpeed(option) },
                 )
