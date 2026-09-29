@@ -1,0 +1,18 @@
+{
+  "id": "glassmorphism",
+  "name": "Glassmorphism",
+  "version": "0.1.0",
+  "summary": "Frosted panes over living colour.",
+  "compose": {
+    "sourcePackage": "com.easit.special",
+    "sources": [
+      "app/src/main/java/com/easit/special/core/motion/Motion.kt",
+      "app/src/main/java/com/easit/special/styles/glass/GlassTokens.kt",
+      "app/src/main/java/com/easit/special/styles/glass/Backdrop.kt",
+      "app/src/main/java/com/easit/special/styles/glass/GlassComponents.kt",
+      "app/src/main/java/com/easit/special/styles/glass/GlassChoreography.kt",
+      "app/src/main/java/com/easit/special/styles/glass/AuroraBackground.kt",
+      "app/src/main/java/com/easit/special/styles/glass/GlassShowcase.kt"
+    ]
+  }
+}
