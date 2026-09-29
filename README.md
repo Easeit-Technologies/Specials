@@ -9,6 +9,7 @@ so it generates UI in exactly that style.
 ```
 app/                 Android app (Jetpack Compose, minSdk 31)
   core/motion/         slow-motion aware springs, motion clock, curve plotter
+  core/lesson/         what every lesson shares: tabs (Tune, Anatomy, Motion), speeds
   styles/<style>/      the style's reference implementation (this is what bundles ship)
   styles/<style>/lesson/  the teaching layer: tune, anatomy, motion
 bundles/<style>/     the AI bundle source: SKILL.md, tokens, motion, docs, web code
@@ -16,8 +17,8 @@ tools/bundle-build/  assembles a bundle into build/bundles/<style>-<version>.zip
 supabase/            backend (auth, bundle storage, AI proxy); not started yet
 ```
 
-A style's app code and its bundle live together on purpose. `GlassTokensTest` fails
-if `tokens.json`/`motion.json` and the Kotlin tokens drift apart, and the bundle's
+A style's app code and its bundle live together on purpose. Each style has a
+`*TokensTest` that fails if `tokens.json`/`motion.json` and the Kotlin tokens drift apart, and the bundle's
 Compose files are copied straight from the app when the bundle is built.
 
 ## Styles
@@ -25,7 +26,7 @@ Compose files are copied straight from the app when the bundle is built.
 | # | Style | App lesson | Bundle |
 |---|---|---|---|
 | 01 | Glassmorphism | ✅ | ✅ Compose, Web |
-| 02 | Neo-brutalism | – | – |
+| 02 | Neo-brutalism | ✅ | ✅ Compose, Web |
 | 03 | Kinetic type | – | – |
 | 04 | Aurora shaders | – | – |
 | 05 | Claymorphism | – | – |
@@ -38,10 +39,10 @@ Compose files are copied straight from the app when the bundle is built.
 ./gradlew :app:testDebugUnitTest
 
 # Re-render a bundle's reference screenshot (headless Chrome)
-tools/bundle-build/render-reference.sh glassmorphism
+tools/bundle-build/render-reference.sh neo-brutalism
 
 # Build a bundle zip
-python3 tools/bundle-build/build.py glassmorphism
+python3 tools/bundle-build/build.py neo-brutalism
 ```
 
 To preview the web half of a bundle, serve `bundles/` (for example

@@ -1,0 +1,98 @@
+{
+  "$description": "Special · Neo-brutalism motion. Springs are damping ratio + stiffness (mass 1). Tween-only platforms can use the approximations. Brutal motion is fast and bouncy: things are thrown, slapped and snapped.",
+  "springs": {
+    "drop": {
+      "use": "Blocks landing on the page, sizes and positions settling. Visible bounce (~15% overshoot).",
+      "dampingRatio": 0.55,
+      "stiffness": 600,
+      "approximation": {
+        "durationMs": 380,
+        "cubicBezier": [
+          0.34,
+          1.8,
+          0.6,
+          1
+        ]
+      }
+    },
+    "press": {
+      "use": "Sinking into the shadow on press; springs back on release.",
+      "dampingRatio": 0.5,
+      "stiffness": 1400,
+      "approximation": {
+        "durationMs": 140,
+        "cubicBezier": [
+          0.3,
+          1.6,
+          0.6,
+          1
+        ]
+      }
+    },
+    "pop": {
+      "use": "Checkmarks, toggles, selection raising up.",
+      "dampingRatio": 0.4,
+      "stiffness": 900,
+      "approximation": {
+        "durationMs": 300,
+        "cubicBezier": [
+          0.3,
+          2.0,
+          0.5,
+          1
+        ]
+      }
+    }
+  },
+  "press": {
+    "use": "The block moves down-right by its full shadow offset, covering its shadow. No scale, no colour change.",
+    "translate": "shadow offset",
+    "spring": "press"
+  },
+  "entrance": {
+    "use": "Every screen: blocks are slapped on in reading order.",
+    "spring": "drop",
+    "staggerMs": 70,
+    "from": {
+      "opacity": 0,
+      "translateY": -40,
+      "rotate": "±tilt (alternate left/right by order)",
+      "scale": 1.06
+    },
+    "to": {
+      "opacity": 1,
+      "translateY": 0,
+      "rotate": 0,
+      "scale": 1
+    },
+    "opacity": "reaches 1 in the first quarter of the motion: thrown things don't fade"
+  },
+  "selection": {
+    "use": "Tabs and chips: the selected block stands up on its shadow in colour; the others lie flat (no shadow, nudged 3px down-right).",
+    "spring": "pop"
+  },
+  "check": {
+    "use": "Checkbox: box scales up 18% and back while the tick path draws itself in; the label gets an ink strike-through drawn left to right and fades to 55%.",
+    "spring": "pop"
+  },
+  "ambient": {
+    "marquee": {
+      "use": "Ticker band: ink strip, yellow label text, tilted -tilt/2, scrolling left forever.",
+      "speedPxPerSecond": 40
+    },
+    "sticker": {
+      "use": "At most one starburst sticker per screen, spinning.",
+      "turnSeconds": 12
+    },
+    "progressHatch": {
+      "use": "Diagonal hatching inside progress fills crawls sideways while work remains.",
+      "speedPxPerSecond": 12
+    }
+  },
+  "reducedMotion": {
+    "use": "When the OS asks for reduced motion.",
+    "entrance": "appear in place: no drop, tilt or scale",
+    "ambient": "marquee, sticker and hatching stop",
+    "press": "keep: it is feedback, not decoration"
+  }
+}

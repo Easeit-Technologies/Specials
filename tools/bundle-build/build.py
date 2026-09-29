@@ -2,7 +2,7 @@
 """
 Assembles a style bundle into build/bundles/<id>/ and a zip next to it.
 
-    python3 tools/bundle-build/build.py glassmorphism [--package com.example.ui.glass]
+    python3 tools/bundle-build/build.py <id> [--package com.example.ui.mystyle]
 
 The Compose files are copied from the app itself (listed in bundle.json), so the
 code in a bundle is always the code the app runs. Packages are flattened into one
@@ -72,7 +72,7 @@ def compose_sources(out: Path, bundle: dict, package: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("id")
-    parser.add_argument("--package", default="com.example.ui.glass")
+    parser.add_argument("--package", help="Kotlin package for the Compose files (default: bundle.json targetPackage)")
     args = parser.parse_args()
 
     source = ROOT / "bundles" / args.id
@@ -91,7 +91,7 @@ def main() -> None:
     if not references:
         print(f"warning: no reference screenshots. Run tools/bundle-build/render-reference.sh {args.id}", file=sys.stderr)
 
-    compose_sources(out, bundle, args.package)
+    compose_sources(out, bundle, args.package or bundle["compose"]["targetPackage"])
     adapters(out, bundle, (source / "SKILL.md").read_text())
     shutil.copy(source / "INSTALL.md", out / "INSTALL.md")
 
