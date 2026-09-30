@@ -30,7 +30,7 @@ object ShaderColors {
 
     val ContentPrimary = Color(0xFFF6F4FF)
     val ContentSecondary = ContentPrimary.copy(alpha = 0.74f)
-    val ContentTertiary = ContentPrimary.copy(alpha = 0.58f)
+    val ContentTertiary = ContentPrimary.copy(alpha = 0.62f)
 
     /** Panel fill and its hairline edge. */
     val Panel = Deep.copy(alpha = 0.82f)
@@ -56,7 +56,7 @@ data class ShaderStyle(
     /** Degrees to rotate every aurora hue by (CSS hue-rotate matrix). */
     val hueShift: Float = 0f,
     /** Opacity of the void scrim behind any text that sits on the backdrop. */
-    val veil: Float = 0.7f,
+    val veil: Float = 0.75f,
     /** Holographic foil strength on cards. */
     val foil: Float = 0.75f,
     /** Opacity of glow halos around text and buttons. */

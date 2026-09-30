@@ -199,6 +199,7 @@ private fun FallbackAurora(style: ShaderStyle, clock: State<Float>, stage: Int, 
                 val extent = maxOf(size.width, size.height)
                 val orbit = 0.22f + 0.1f * style.warp.coerceAtMost(3f)
                 val reach = (1.6f / style.scale).coerceIn(0.45f, 2f)
+                val glow = style.intensity.coerceIn(0f, 1.2f) / 1.2f
                 palette.forEachIndexed { i, color ->
                     val path = FallbackBlobs[i]
                     val center = Offset(
@@ -208,8 +209,8 @@ private fun FallbackAurora(style: ShaderStyle, clock: State<Float>, stage: Int, 
                     val radius = extent * path.radius * reach
                     drawCircle(
                         brush = Brush.radialGradient(
-                            0f to color.copy(alpha = 0.8f * style.intensity.coerceIn(0f, 1.2f) / 1.2f),
-                            0.5f to color.copy(alpha = 0.3f * style.intensity.coerceIn(0f, 1.2f) / 1.2f),
+                            0f to color.copy(alpha = 0.6f * glow),
+                            0.5f to color.copy(alpha = 0.22f * glow),
                             1f to color.copy(alpha = 0f),
                             center = center,
                             radius = radius,

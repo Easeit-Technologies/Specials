@@ -168,9 +168,11 @@ uniform float density;    // px per dp
 half4 main(float2 fragCoord) {
     float2 uv = fragCoord / resolution;
 
-    float phase = dot(uv - 0.5, float2(0.9, 0.55)) * 1.6 + tilt.x * 0.55 + tilt.y * 0.35 + time * 0.05;
-    phase += (noise(uv * float2(14.0, 5.0)) - 0.5) * 0.35;
+    float phase = dot(uv - 0.5, float2(0.9, 0.55)) * 2.6 + tilt.x * 0.55 + tilt.y * 0.35 + time * 0.05;
+    phase += (noise(uv * float2(14.0, 5.0)) - 0.5) * 0.3;
     float3 bands = spectrum(phase);
+    // Fine diffraction lines, the tell of real foil.
+    bands *= 0.9 + 0.1 * sin(phase * 70.0);
 
     float2 light = float2(0.5) - tilt * 0.5;
     float spec = exp(-length((uv - light) * float2(1.0, 1.5)) * 3.2);

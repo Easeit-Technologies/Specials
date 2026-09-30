@@ -61,8 +61,9 @@ fun ShaderTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
                 .drawBehind {
                     drawRect(
                         Brush.verticalGradient(
-                            0f to ShaderColors.Void.copy(alpha = 0.35f),
-                            0.45f to Color.Transparent,
+                            0f to ShaderColors.Void.copy(alpha = 0.7f),
+                            0.2f to ShaderColors.Void.copy(alpha = 0.5f),
+                            0.42f to Color.Transparent,
                             0.62f to ShaderColors.Void.copy(alpha = 0.55f),
                             1f to ShaderColors.Void.copy(alpha = 0.86f),
                         ),

@@ -465,7 +465,8 @@ private fun ContentDrawScope.drawTinted(paint: Paint, offset: Offset) {
  * it wobbles back. Tap it to send a ripple through it. When untouched, the foil
  * drifts slowly so it still looks alive.
  *
- * Content is drawn above the foil on a dark print band, so text stays readable.
+ * Content is drawn above the foil on dark print bands (top and bottom), so text
+ * stays readable wherever the hotspot is.
  */
 @Composable
 fun ShaderHoloCard(
@@ -522,8 +523,18 @@ fun ShaderHoloCard(
             .background(Brush.linearGradient(listOf(ShaderColors.Deep, ShaderColors.Void, Color(0xFF15102E))))
             .then(if (style.runsAgsl()) Modifier.agslFoil(style.foil, foilTilt, clock, palette) else Modifier.fallbackFoil(style.foil, foilTilt, palette))
             .drawWithContent {
-                // The print band: a void wash under the lower half, where the text sits.
-                drawRect(Brush.verticalGradient(0.35f to Color.Transparent, 1f to ShaderColors.Void.copy(alpha = 0.72f)))
+                // The print bands: void washes where the text sits, top and bottom, so text
+                // stays 4.5:1 even when the foil's hotspot slides under it. The foil owns the middle.
+                drawRect(
+                    Brush.verticalGradient(
+                        0f to ShaderColors.Void.copy(alpha = 0.7f),
+                        0.22f to ShaderColors.Void.copy(alpha = 0.66f),
+                        0.38f to Color.Transparent,
+                        0.56f to Color.Transparent,
+                        0.7f to ShaderColors.Void.copy(alpha = 0.7f),
+                        1f to ShaderColors.Void.copy(alpha = 0.75f),
+                    ),
+                )
                 drawContent()
                 drawEdge(shape.createOutline(size, layoutDirection, this))
             }
