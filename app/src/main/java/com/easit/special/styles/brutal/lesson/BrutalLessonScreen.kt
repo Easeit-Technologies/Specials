@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Refresh
@@ -78,7 +79,7 @@ import kotlin.math.roundToInt
  * a trap), see a block's spec drawn in redline, and slow the slap-down motion.
  */
 @Composable
-fun BrutalLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun BrutalLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onBundle: () -> Unit = {}) {
     var style by remember { mutableStateOf(BrutalStyle.Default) }
     var speed by remember { mutableFloatStateOf(1f) }
     var tab by remember { mutableStateOf(LessonTab.Tune) }
@@ -111,7 +112,7 @@ fun BrutalLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
         // The lesson's own chrome keeps the house recipe whatever the learner tunes.
         CompositionLocalProvider(LocalBrutalStyle provides BrutalStyle.Default) {
-            TopBar(panelOpen, onBack, onTogglePanel = { panelOpen = !panelOpen })
+            TopBar(panelOpen, onBack, onBundle = onBundle, onTogglePanel = { panelOpen = !panelOpen })
             AnimatedVisibility(
                 visible = panelOpen,
                 modifier = Modifier.align(Alignment.BottomCenter),
@@ -163,7 +164,7 @@ fun BrutalLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> Unit) {
+private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onBundle: () -> Unit, onTogglePanel: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -178,6 +179,9 @@ private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> 
     ) {
         BrutalIconButton(onClick = onBack, contentDescription = "Back") {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = BrutalColors.Ink)
+        }
+        BrutalIconButton(onClick = onBundle, contentDescription = "Get the bundle") {
+            Icon(Icons.Rounded.Share, null, tint = BrutalColors.Ink)
         }
         Spacer(Modifier.weight(1f))
         BrutalButton(

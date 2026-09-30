@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Refresh
@@ -81,7 +82,7 @@ import kotlin.math.roundToInt
  * slow everything down, shader time included.
  */
 @Composable
-fun ShaderLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun ShaderLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onBundle: () -> Unit = {}) {
     var style by remember { mutableStateOf(ShaderStyle.Default) }
     var speed by remember { mutableFloatStateOf(1f) }
     var tab by remember { mutableStateOf(LessonTab.Tune) }
@@ -116,7 +117,7 @@ fun ShaderLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 LocalMotionScale provides 1f,
                 LocalShaderStyle provides ShaderStyle.Default.copy(forceFallback = style.forceFallback),
             ) {
-                TopBar(panelOpen, onBack, onTogglePanel = { panelOpen = !panelOpen })
+                TopBar(panelOpen, onBack, onBundle = onBundle, onTogglePanel = { panelOpen = !panelOpen })
                 AnimatedVisibility(
                     visible = panelOpen,
                     modifier = Modifier.align(Alignment.BottomCenter),
@@ -170,7 +171,7 @@ fun ShaderLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> Unit) {
+private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onBundle: () -> Unit, onTogglePanel: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -180,6 +181,9 @@ private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> 
     ) {
         ShaderIconButton(onClick = onBack, contentDescription = "Back") {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = ShaderColors.ContentPrimary)
+        }
+        ShaderIconButton(onClick = onBundle, contentDescription = "Get the bundle") {
+            Icon(Icons.Rounded.Share, null, tint = ShaderColors.ContentPrimary)
         }
         Spacer(Modifier.weight(1f))
         ShaderButton(

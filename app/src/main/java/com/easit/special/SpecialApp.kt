@@ -17,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.easit.special.bundles.BundleScreen
 import com.easit.special.home.HomeScreen
 import com.easit.special.styles.bento.lesson.BentoLessonScreen
 import com.easit.special.styles.brutal.lesson.BrutalLessonScreen
@@ -41,6 +42,8 @@ enum class Destination(val corner: Dp) {
 @Composable
 fun SpecialApp() {
     var destination by rememberSaveable { mutableStateOf(Destination.Home) }
+    var bundleId by rememberSaveable { mutableStateOf<String?>(null) }
+    bundleId?.let { BundleScreen(it, onClose = { bundleId = null }) }
     BackHandler(enabled = destination != Destination.Home) { destination = Destination.Home }
 
     SharedTransitionLayout {
@@ -59,12 +62,12 @@ fun SpecialApp() {
             val back = { destination = Destination.Home }
             when (target) {
                 Destination.Home -> HomeScreen(onOpen = { destination = it }, styleTile = tile)
-                Destination.Glassmorphism -> GlassLessonScreen(onBack = back, modifier = tile(target))
-                Destination.NeoBrutalism -> BrutalLessonScreen(onBack = back, modifier = tile(target))
-                Destination.KineticType -> KineticLessonScreen(onBack = back, modifier = tile(target))
-                Destination.AuroraShaders -> ShaderLessonScreen(onBack = back, modifier = tile(target))
-                Destination.Claymorphism -> ClayLessonScreen(onBack = back, modifier = tile(target))
-                Destination.BentoMotion -> BentoLessonScreen(onBack = back, modifier = tile(target))
+                Destination.Glassmorphism -> GlassLessonScreen(onBack = back, modifier = tile(target), onBundle = { bundleId = "glassmorphism" })
+                Destination.NeoBrutalism -> BrutalLessonScreen(onBack = back, modifier = tile(target), onBundle = { bundleId = "neo-brutalism" })
+                Destination.KineticType -> KineticLessonScreen(onBack = back, modifier = tile(target), onBundle = { bundleId = "kinetic-type" })
+                Destination.AuroraShaders -> ShaderLessonScreen(onBack = back, modifier = tile(target), onBundle = { bundleId = "aurora-shaders" })
+                Destination.Claymorphism -> ClayLessonScreen(onBack = back, modifier = tile(target), onBundle = { bundleId = "claymorphism" })
+                Destination.BentoMotion -> BentoLessonScreen(onBack = back, modifier = tile(target), onBundle = { bundleId = "bento-motion" })
             }
         }
     }

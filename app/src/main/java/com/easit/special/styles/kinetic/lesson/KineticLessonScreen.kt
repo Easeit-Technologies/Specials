@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Refresh
@@ -85,7 +86,7 @@ private const val HeadlineLetters = 13
  * and slow motion for the rise spring.
  */
 @Composable
-fun KineticLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun KineticLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onBundle: () -> Unit = {}) {
     var style by remember { mutableStateOf(KineticStyle.Default) }
     var speed by remember { mutableFloatStateOf(1f) }
     var tab by remember { mutableStateOf(LessonTab.Tune) }
@@ -119,7 +120,7 @@ fun KineticLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         }
 
         // The lesson's own chrome keeps the house recipe, at full speed, whatever the learner tunes.
-        TopBar(panelOpen, onBack, onTogglePanel = { panelOpen = !panelOpen })
+        TopBar(panelOpen, onBack, onBundle = onBundle, onTogglePanel = { panelOpen = !panelOpen })
         AnimatedVisibility(
             visible = panelOpen,
             modifier = Modifier.align(Alignment.BottomCenter),
@@ -179,7 +180,7 @@ fun KineticLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> Unit) {
+private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onBundle: () -> Unit, onTogglePanel: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -195,6 +196,9 @@ private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> 
     ) {
         KineticIconButton(onClick = onBack, contentDescription = "Back", size = 56.dp) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = KineticColors.Paper)
+        }
+        KineticIconButton(onClick = onBundle, contentDescription = "Get the bundle", size = 48.dp) {
+            Icon(Icons.Rounded.Share, null, tint = KineticColors.Paper)
         }
         Spacer(Modifier.width(KineticSpacing.M))
         KineticScramble("03", style = KineticType.Meta.copy(color = KineticColors.Accent), modifier = Modifier.weight(1f))

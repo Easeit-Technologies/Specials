@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Refresh
@@ -95,7 +96,7 @@ import kotlin.math.roundToInt
  * (including a trap), move the light around a lump of clay, and slow the jelly down.
  */
 @Composable
-fun ClayLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun ClayLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onBundle: () -> Unit = {}) {
     var style by remember { mutableStateOf(ClayStyle.Default) }
     var speed by remember { mutableFloatStateOf(1f) }
     var tab by remember { mutableStateOf(LessonTab.Tune) }
@@ -132,7 +133,7 @@ fun ClayLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
         // The lesson's own chrome keeps the house recipe whatever the learner tunes.
         CompositionLocalProvider(LocalClayStyle provides ClayStyle.Default) {
-            TopBar(panelOpen, onBack, onTogglePanel = { panelOpen = !panelOpen })
+            TopBar(panelOpen, onBack, onBundle = onBundle, onTogglePanel = { panelOpen = !panelOpen })
             AnimatedVisibility(
                 visible = panelOpen,
                 modifier = Modifier.align(Alignment.BottomCenter),
@@ -186,7 +187,7 @@ fun ClayLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> Unit) {
+private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onBundle: () -> Unit, onTogglePanel: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -200,6 +201,9 @@ private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> 
     ) {
         ClayIconButton(onClick = onBack, contentDescription = "Back") {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = ClayColors.Ink)
+        }
+        ClayIconButton(onClick = onBundle, contentDescription = "Get the bundle") {
+            Icon(Icons.Rounded.Share, null, tint = ClayColors.Ink)
         }
         Spacer(Modifier.weight(1f))
         ClayButton(

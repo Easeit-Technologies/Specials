@@ -48,3 +48,16 @@ python3 tools/bundle-build/build.py neo-brutalism
 To preview the web half of a bundle, serve `bundles/` (for example
 `python3 -m http.server 8765 --directory bundles`) and open
 `/glassmorphism/platforms/web/example.html`.
+
+## Get a bundle from the Android app
+
+Open any lesson and tap the share icon beside Back to open **Get the bundle**.
+Browse and preview the text files, copy `SKILL.md`, or use **Share ZIP** to send the
+complete bundle to another app or your computer. Read `INSTALL.md` for setup.
+The lesson stays open underneath, preserving your tuning when you return.
+
+All six bundles work offline. Gradle runs `tools/bundle-build/android_assets.py`
+before building the APK (Python 3 is required), so the included archives come from
+the current bundle documents and Compose sources. Generated assets live under
+`app/build/generated/bundleAssets`; don't edit or commit them. Sharing uses a
+FileProvider restricted to the bundle cache folder and requires no storage permission.

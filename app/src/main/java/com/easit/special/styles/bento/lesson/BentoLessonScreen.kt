@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Refresh
@@ -86,7 +87,7 @@ import kotlin.math.roundToInt
  * (including a trap), see its layout spec drawn over it, and slow the wave down.
  */
 @Composable
-fun BentoLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun BentoLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onBundle: () -> Unit = {}) {
     var style by remember { mutableStateOf(BentoStyle.Default) }
     var speed by remember { mutableFloatStateOf(1f) }
     var tab by remember { mutableStateOf(LessonTab.Tune) }
@@ -123,7 +124,7 @@ fun BentoLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
         // The lesson's own chrome keeps the house recipe and real time, whatever the learner tunes.
         CompositionLocalProvider(LocalBentoStyle provides BentoStyle.Default, LocalMotionScale provides 1f) {
-            TopBar(panelOpen, onBack, onTogglePanel = { panelOpen = !panelOpen })
+            TopBar(panelOpen, onBack, onBundle = onBundle, onTogglePanel = { panelOpen = !panelOpen })
             AnimatedVisibility(
                 visible = panelOpen,
                 modifier = Modifier.align(Alignment.BottomCenter),
@@ -178,7 +179,7 @@ fun BentoLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> Unit) {
+private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onBundle: () -> Unit, onTogglePanel: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -190,6 +191,9 @@ private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> 
     ) {
         BentoIconButton(onClick = onBack, contentDescription = "Back") {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, Modifier.size(20.dp), tint = BentoColors.Ink)
+        }
+        BentoIconButton(onClick = onBundle, contentDescription = "Get the bundle") {
+            Icon(Icons.Rounded.Share, null, Modifier.size(20.dp), tint = BentoColors.Ink)
         }
         Spacer(Modifier.weight(1f))
         BentoButton(

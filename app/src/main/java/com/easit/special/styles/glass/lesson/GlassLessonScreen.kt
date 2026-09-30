@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Refresh
@@ -86,7 +87,7 @@ private val ChromeStyle = GlassStyle.Default.copy(
  * recipe, take a pane apart layer by layer, and slow the motion down.
  */
 @Composable
-fun GlassLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun GlassLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onBundle: () -> Unit = {}) {
     var style by remember { mutableStateOf(GlassStyle.Default) }
     var speed by remember { mutableFloatStateOf(1f) }
     var tab by remember { mutableStateOf(LessonTab.Tune) }
@@ -119,6 +120,7 @@ fun GlassLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 TopBar(
                     panelOpen = panelOpen,
                     onBack = onBack,
+                    onBundle = onBundle,
                     onTogglePanel = { panelOpen = !panelOpen },
                 )
                 AnimatedVisibility(
@@ -174,7 +176,7 @@ fun GlassLessonScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> Unit) {
+private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onBundle: () -> Unit, onTogglePanel: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -184,6 +186,9 @@ private fun TopBar(panelOpen: Boolean, onBack: () -> Unit, onTogglePanel: () -> 
     ) {
         GlassIconButton(onClick = onBack, contentDescription = "Back") {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = GlassColors.ContentPrimary)
+        }
+        GlassIconButton(onClick = onBundle, contentDescription = "Get the bundle") {
+            Icon(Icons.Rounded.Share, null, tint = GlassColors.ContentPrimary)
         }
         Spacer(Modifier.weight(1f))
         GlassButton(

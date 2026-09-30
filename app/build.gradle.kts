@@ -62,3 +62,18 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
+// Package current bundle sources with every APK; no server or account is required.
+abstract class GenerateBundleAssets : Exec() {
+    @get:OutputDirectory
+    abstract val assetDirectory: DirectoryProperty
+}
+val generateBundleAssets = tasks.register<GenerateBundleAssets>("generateBundleAssets") {
+    inputs.dir(rootProject.file("bundles"))
+    inputs.dir(rootProject.file("tools/bundle-build"))
+    inputs.dir("src/main/java")
+    assetDirectory.set(layout.buildDirectory.dir("generated/bundleAssets"))
+    commandLine("python3", rootProject.file("tools/bundle-build/android_assets.py"), assetDirectory.get().asFile)
+}
+androidComponents.onVariants { variant ->
+    variant.sources.assets?.addGeneratedSourceDirectory(generateBundleAssets, GenerateBundleAssets::assetDirectory)
+}
