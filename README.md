@@ -30,7 +30,7 @@ Compose files are copied straight from the app when the bundle is built.
 | 03 | Kinetic type | ✅ | ✅ Compose, Web |
 | 04 | Aurora shaders | – | – |
 | 05 | Claymorphism | ✅ | ✅ Compose, Web |
-| 06 | Bento motion | – | – |
+| 06 | Bento motion | ✅ | ✅ Compose, Web |
 
 ## Common tasks
 

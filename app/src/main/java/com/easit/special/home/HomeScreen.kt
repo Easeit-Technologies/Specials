@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.easit.special.Destination
+import com.easit.special.styles.bento.BentoCatalogTile
 import com.easit.special.styles.brutal.BrutalCard
 import com.easit.special.styles.brutal.BrutalColors
 import com.easit.special.styles.brutal.BrutalIconButton
@@ -53,7 +54,6 @@ private class UpcomingStyle(val number: String, val name: String, val line: Stri
 
 private val Upcoming = listOf(
     UpcomingStyle("04", "Aurora shaders", "Living gradients written in AGSL."),
-    UpcomingStyle("06", "Bento motion", "Grids that choreograph themselves."),
 )
 
 /**
@@ -134,16 +134,21 @@ fun HomeScreen(
                 onClick = { onOpen(Destination.Claymorphism) },
                 modifier = styleTile(Destination.Claymorphism).fillMaxWidth().glassEntrance(4),
             )
+            Spacer(Modifier.height(GlassSpacing.L))
+            BentoCatalogTile(
+                onClick = { onOpen(Destination.BentoMotion) },
+                modifier = styleTile(Destination.BentoMotion).fillMaxWidth().glassEntrance(5),
+            )
 
             Spacer(Modifier.height(GlassSpacing.Xxl))
-            Text("COMING NEXT", style = GlassType.Caption, modifier = Modifier.glassEntrance(5))
+            Text("COMING NEXT", style = GlassType.Caption, modifier = Modifier.glassEntrance(6))
             Spacer(Modifier.height(GlassSpacing.M))
             Column(verticalArrangement = Arrangement.spacedBy(GlassSpacing.M)) {
                 Upcoming.forEachIndexed { i, style ->
                     GlassCard(
                         Modifier
                             .fillMaxWidth()
-                            .glassEntrance(6 + i),
+                            .glassEntrance(7 + i),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.alpha(0.72f)) {
                             Text(style.number, style = GlassType.Caption, modifier = Modifier.width(32.dp))

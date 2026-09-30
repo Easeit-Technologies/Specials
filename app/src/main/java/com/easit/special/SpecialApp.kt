@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.easit.special.home.HomeScreen
+import com.easit.special.styles.bento.lesson.BentoLessonScreen
 import com.easit.special.styles.brutal.lesson.BrutalLessonScreen
 import com.easit.special.styles.clay.lesson.ClayLessonScreen
 import com.easit.special.styles.glass.lesson.GlassLessonScreen
@@ -30,6 +31,7 @@ enum class Destination(val corner: Dp) {
     NeoBrutalism(12.dp),
     KineticType(0.dp),
     Claymorphism(32.dp),
+    BentoMotion(28.dp),
 }
 
 /** App shell: the style catalogue, and each style's lesson opening out of its tile. */
@@ -59,6 +61,7 @@ fun SpecialApp() {
                 Destination.NeoBrutalism -> BrutalLessonScreen(onBack = back, modifier = tile(target))
                 Destination.KineticType -> KineticLessonScreen(onBack = back, modifier = tile(target))
                 Destination.Claymorphism -> ClayLessonScreen(onBack = back, modifier = tile(target))
+                Destination.BentoMotion -> BentoLessonScreen(onBack = back, modifier = tile(target))
             }
         }
     }
