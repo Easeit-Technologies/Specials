@@ -1,0 +1,118 @@
+{
+  "$description": "Special · Aurora shaders motion. Springs are damping ratio + stiffness (mass 1). Tween-only platforms can use the approximations. All shader time is motion time: it slows with slow motion and stops under reduced motion.",
+  "springs": {
+    "emerge": {
+      "use": "Entrances, panels lighting up, anything settling. Calm; overshoots about 1%.",
+      "dampingRatio": 0.82,
+      "stiffness": 170,
+      "approximation": {
+        "durationMs": 460,
+        "cubicBezier": [
+          0.22,
+          1.0,
+          0.36,
+          1.0
+        ]
+      }
+    },
+    "tilt": {
+      "use": "The holo card springing back after a drag. Loose: overshoots about 20% and wobbles once.",
+      "dampingRatio": 0.45,
+      "stiffness": 190,
+      "approximation": {
+        "durationMs": 640,
+        "cubicBezier": [
+          0.34,
+          1.56,
+          0.64,
+          1.0
+        ]
+      }
+    },
+    "press": {
+      "use": "Press: scale down and brighten the glow.",
+      "dampingRatio": 0.6,
+      "stiffness": 900,
+      "approximation": {
+        "durationMs": 210,
+        "cubicBezier": [
+          0.3,
+          1.4,
+          0.6,
+          1.0
+        ]
+      }
+    }
+  },
+  "press": {
+    "scale": 0.97,
+    "glowBoost": 0.6,
+    "spring": "press",
+    "use": "Scale to 0.97 and raise the glow by 60%. No ink ripples."
+  },
+  "entrance": {
+    "use": "Every screen: elements condense out of the light in reading order.",
+    "spring": "emerge",
+    "staggerMs": 80,
+    "from": {
+      "opacity": 0,
+      "translateY": 20,
+      "blur": 16
+    },
+    "to": {
+      "opacity": 1,
+      "translateY": 0,
+      "blur": 0
+    },
+    "note": "Remove the blur effect once sharp; it must cost nothing at rest."
+  },
+  "tilt": {
+    "use": "Holo card: follows the finger while dragging (snap), springs back on release.",
+    "spring": "tilt",
+    "maxDegrees": 14,
+    "cameraDistance": 12
+  },
+  "ripple": {
+    "use": "One ring per tap, expanding from the touch over the whole surface: refracts on AGSL/WebGL, a ring of light on fallbacks.",
+    "durationMs": 900,
+    "easing": "linear-out-slow-in",
+    "cubicBezier": [
+      0.0,
+      0.0,
+      0.2,
+      1.0
+    ],
+    "amplitudePx": 14,
+    "widthPx": 56
+  },
+  "ambient": {
+    "flow": {
+      "use": "Backdrop field drift.",
+      "noiseUnitsPerSecond": 0.06
+    },
+    "shimmer": {
+      "use": "Light lapping a shimmer border.",
+      "turnSeconds": 6
+    },
+    "grain": {
+      "use": "Grain re-rolls at film rate, not every frame.",
+      "fps": 24
+    },
+    "foilDrift": {
+      "use": "Foil sways slowly when nobody touches the card.",
+      "loopSeconds": 14
+    },
+    "aberration": {
+      "use": "The chromatic split on display text wobbles.",
+      "loopSeconds": 7
+    }
+  },
+  "reducedMotion": {
+    "use": "When the OS asks for reduced motion (Android: animator duration scale 0).",
+    "entrance": "appear in place: no rise, no blur",
+    "shaders": "time stops: the aurora, grain, shimmer and foil freeze on one frame (still fully drawn)",
+    "tilt": "keep: it follows the finger, it is direct manipulation",
+    "ripple": "skip",
+    "press": "keep"
+  }
+}
