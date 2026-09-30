@@ -1,0 +1,132 @@
+{
+  "$description": "Special · Claymorphism motion. Springs are damping ratio + stiffness (mass 1). Use approximation.cssLinear on the web (it reproduces the whole wobble); cubicBezier is a last resort that keeps only the first overshoot. Clay motion is jelly: squash on press, wobble on release, stretch in flight.",
+  "springs": {
+    "squash": {
+      "use": "Pressing down: fast and firm, barely overshoots.",
+      "dampingRatio": 0.6,
+      "stiffness": 1100,
+      "approximation": {
+        "durationMs": 324,
+        "cubicBezier": [
+          0.3,
+          1.25,
+          0.5,
+          1
+        ],
+        "cssLinear": "linear(0, 0.083, 0.271, 0.492, 0.698, 0.865, 0.983, 1.055, 1.088, 1.094, 1.084, 1.065, 1.044, 1.025, 1.01, 1, 0.994, 0.991, 0.991, 0.992, 0.994, 0.996, 0.998, 0.999, 1)"
+      }
+    },
+    "jelly": {
+      "use": "Release and anything that should jiggle: low damping, wobbles past rest about twice.",
+      "dampingRatio": 0.3,
+      "stiffness": 380,
+      "approximation": {
+        "durationMs": 1071,
+        "cubicBezier": [
+          0.3,
+          1.9,
+          0.45,
+          0.85
+        ],
+        "cssLinear": "linear(0, 0.049, 0.181, 0.368, 0.582, 0.798, 0.995, 1.157, 1.276, 1.347, 1.372, 1.357, 1.311, 1.243, 1.164, 1.083, 1.009, 0.947, 0.901, 0.873, 0.862, 0.866, 0.882, 0.907, 0.936, 0.966, 0.994, 1.018, 1.036, 1.047, 1.051, 1.05, 1.045, 1.036, 1.025, 1.014, 1.003, 0.994, 0.987, 0.983, 0.981, 0.981, 0.983, 0.986, 0.99, 0.995, 0.998, 1.002, 1.005, 1.006, 1.007, 1.007, 1.006, 1.005, 1.004, 1.002, 1.001, 0.999, 0.998, 0.998, 0.997, 0.997, 0.998, 0.998, 1)"
+      }
+    },
+    "knob": {
+      "use": "Switch knobs, segment pucks and slider thumbs sliding into place.",
+      "dampingRatio": 0.45,
+      "stiffness": 520,
+      "approximation": {
+        "durationMs": 617,
+        "cubicBezier": [
+          0.3,
+          1.55,
+          0.5,
+          1
+        ],
+        "cssLinear": "linear(0, 0.067, 0.233, 0.447, 0.668, 0.865, 1.022, 1.129, 1.188, 1.205, 1.192, 1.158, 1.114, 1.068, 1.028, 0.996, 0.974, 0.962, 0.958, 0.961, 0.968, 0.977, 0.986, 0.994, 1.001, 1.005, 1.008, 1.009, 1.008, 1.007, 1.005, 1.003, 1.001, 1, 0.999, 0.998, 1)"
+      }
+    },
+    "dough": {
+      "use": "Entrances: dough popping up, overshooting into a squash, jiggling still.",
+      "dampingRatio": 0.42,
+      "stiffness": 240,
+      "approximation": {
+        "durationMs": 970,
+        "cubicBezier": [
+          0.3,
+          1.6,
+          0.5,
+          1
+        ],
+        "cssLinear": "linear(0, 0.031, 0.114, 0.234, 0.377, 0.529, 0.679, 0.82, 0.943, 1.046, 1.126, 1.183, 1.218, 1.233, 1.231, 1.215, 1.19, 1.158, 1.123, 1.087, 1.054, 1.023, 0.997, 0.977, 0.961, 0.951, 0.946, 0.946, 0.948, 0.953, 0.96, 0.968, 0.977, 0.985, 0.992, 0.999, 1.004, 1.008, 1.011, 1.012, 1.013, 1.012, 1.011, 1.01, 1.008, 1.006, 1.004, 1.002, 1.001, 1, 0.998, 0.998, 0.997, 0.997, 0.997, 0.997, 0.998, 0.998, 1)"
+      }
+    }
+  },
+  "press": {
+    "use": "Squash-and-stretch. Pressing squashes on `squash` (scaleX 1 + squish, scaleY 1 - squish) and sinks the clay so its shadow shrinks to `lift` of its depth. Release springs back on `jelly`, overshooting into a stretch and wobbling. Even the quickest tap squashes fully (a 90 ms tween) before releasing.",
+    "squish": 0.1,
+    "lift": 0.35,
+    "tapMs": 90,
+    "pressSpring": "squash",
+    "releaseSpring": "jelly",
+    "scale": {
+      "card": 0.3,
+      "button": 1,
+      "iconButton": 1.2,
+      "well": 0.6,
+      "sliderThumb": 2,
+      "switchKnob": 1.5
+    }
+  },
+  "entrance": {
+    "use": "Every screen: clay pops up in reading order, tall and narrow, then lands in a squash. Scale from the bottom centre.",
+    "spring": "dough",
+    "staggerMs": 60,
+    "transformOrigin": "bottom center",
+    "from": {
+      "opacity": 0,
+      "translateY": 28,
+      "scaleX": 0.8,
+      "scaleY": 1.1
+    },
+    "to": {
+      "opacity": 1,
+      "translateY": 0,
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    "opacity": "reaches 1 in the first third of the motion",
+    "overshoot": "the same linear mapping, pushed past 1 by the spring, becomes the landing squash (scaleX ~1.05, scaleY ~0.98) and a small hop above rest"
+  },
+  "knob": {
+    "use": "Switch knobs and segment pucks stretch along their travel (scaleX 1 + stretch·sin(πf), scaleY 1 - 0.35·stretch·sin(πf), f = fraction travelled). Past the end, sin goes negative and the same formula squashes it against the wall.",
+    "spring": "knob",
+    "stretch": 0.35,
+    "segmentStretch": 0.21
+  },
+  "selection": {
+    "use": "Wells: chosen = pressed into the clay (lift -1) and filled with its tone; unchosen = a soft pillow (lift 0.6). The change rides `jelly`, so it wobbles through flush.",
+    "spring": "jelly"
+  },
+  "progress": {
+    "use": "Tube fillings grow on `jelly`, so every change bulges and settles.",
+    "spring": "jelly"
+  },
+  "ambient": {
+    "float": {
+      "use": "Decorative blobs bob up and down; their shadow on the table shrinks as they rise.",
+      "periodSeconds": 6,
+      "amplitudePx": 8
+    },
+    "morph": {
+      "use": "Blobs slowly change shape (three sine ripples on the radius).",
+      "periodSeconds": 9
+    }
+  },
+  "reducedMotion": {
+    "use": "When the OS asks for reduced motion.",
+    "entrance": "appear in place: no rise, stretch or squash",
+    "ambient": "blobs hold still",
+    "press": "keep the squash (it is feedback) but skip the wobble: release settles without overshoot"
+  }
+}

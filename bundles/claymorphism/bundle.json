@@ -1,0 +1,17 @@
+{
+  "id": "claymorphism",
+  "name": "Claymorphism",
+  "version": "0.1.0",
+  "summary": "Soft, squishy, pressable depth.",
+  "compose": {
+    "sourcePackage": "com.easit.special",
+    "targetPackage": "com.example.ui.clay",
+    "sources": [
+      "app/src/main/java/com/easit/special/core/motion/Motion.kt",
+      "app/src/main/java/com/easit/special/styles/clay/ClayTokens.kt",
+      "app/src/main/java/com/easit/special/styles/clay/ClayComponents.kt",
+      "app/src/main/java/com/easit/special/styles/clay/ClayChoreography.kt",
+      "app/src/main/java/com/easit/special/styles/clay/ClayShowcase.kt"
+    ]
+  }
+}
