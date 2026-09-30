@@ -37,6 +37,7 @@ import com.easit.special.styles.brutal.BrutalIconButton
 import com.easit.special.styles.brutal.BrutalSpacing
 import com.easit.special.styles.brutal.BrutalTag
 import com.easit.special.styles.brutal.BrutalType
+import com.easit.special.styles.clay.ClayTile
 import com.easit.special.styles.glass.AuroraBackground
 import com.easit.special.styles.glass.GlassCard
 import com.easit.special.styles.glass.GlassColors
@@ -46,13 +47,12 @@ import com.easit.special.styles.glass.GlassSpacing
 import com.easit.special.styles.glass.GlassSurface
 import com.easit.special.styles.glass.GlassType
 import com.easit.special.styles.glass.glassEntrance
+import com.easit.special.styles.kinetic.KineticTile
 
 private class UpcomingStyle(val number: String, val name: String, val line: String)
 
 private val Upcoming = listOf(
-    UpcomingStyle("03", "Kinetic type", "Letters that move with meaning."),
     UpcomingStyle("04", "Aurora shaders", "Living gradients written in AGSL."),
-    UpcomingStyle("05", "Claymorphism", "Soft, squishy, pressable depth."),
     UpcomingStyle("06", "Bento motion", "Grids that choreograph themselves."),
 )
 
@@ -124,16 +124,26 @@ fun HomeScreen(
                 onClick = { onOpen(Destination.NeoBrutalism) },
                 modifier = styleTile(Destination.NeoBrutalism).fillMaxWidth().glassEntrance(2),
             )
+            Spacer(Modifier.height(GlassSpacing.L))
+            KineticTile(
+                onClick = { onOpen(Destination.KineticType) },
+                modifier = styleTile(Destination.KineticType).fillMaxWidth().glassEntrance(3),
+            )
+            Spacer(Modifier.height(GlassSpacing.L))
+            ClayTile(
+                onClick = { onOpen(Destination.Claymorphism) },
+                modifier = styleTile(Destination.Claymorphism).fillMaxWidth().glassEntrance(4),
+            )
 
             Spacer(Modifier.height(GlassSpacing.Xxl))
-            Text("COMING NEXT", style = GlassType.Caption, modifier = Modifier.glassEntrance(3))
+            Text("COMING NEXT", style = GlassType.Caption, modifier = Modifier.glassEntrance(5))
             Spacer(Modifier.height(GlassSpacing.M))
             Column(verticalArrangement = Arrangement.spacedBy(GlassSpacing.M)) {
                 Upcoming.forEachIndexed { i, style ->
                     GlassCard(
                         Modifier
                             .fillMaxWidth()
-                            .glassEntrance(4 + i),
+                            .glassEntrance(6 + i),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.alpha(0.72f)) {
                             Text(style.number, style = GlassType.Caption, modifier = Modifier.width(32.dp))

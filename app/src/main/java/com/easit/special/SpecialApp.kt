@@ -15,12 +15,22 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.easit.special.home.HomeScreen
 import com.easit.special.styles.brutal.lesson.BrutalLessonScreen
+import com.easit.special.styles.clay.lesson.ClayLessonScreen
 import com.easit.special.styles.glass.lesson.GlassLessonScreen
+import com.easit.special.styles.kinetic.lesson.KineticLessonScreen
 
-enum class Destination { Home, Glassmorphism, NeoBrutalism }
+/** Where the app can go. [corner] is the style tile's radius, so it opens without a clipping jump. */
+enum class Destination(val corner: Dp) {
+    Home(0.dp),
+    Glassmorphism(28.dp),
+    NeoBrutalism(12.dp),
+    KineticType(0.dp),
+    Claymorphism(32.dp),
+}
 
 /** App shell: the style catalogue, and each style's lesson opening out of its tile. */
 @OptIn(ExperimentalSharedTransitionApi::class)
@@ -39,7 +49,7 @@ fun SpecialApp() {
                 Modifier.sharedBounds(
                     sharedContentState = rememberSharedContentState("style/${style.name}"),
                     animatedVisibilityScope = this@AnimatedContent,
-                    clipInOverlayDuringTransition = OverlayClip(RoundedCornerShape(if (style == Destination.NeoBrutalism) 12.dp else 28.dp)),
+                    clipInOverlayDuringTransition = OverlayClip(RoundedCornerShape(style.corner)),
                 )
             }
             val back = { destination = Destination.Home }
@@ -47,6 +57,8 @@ fun SpecialApp() {
                 Destination.Home -> HomeScreen(onOpen = { destination = it }, styleTile = tile)
                 Destination.Glassmorphism -> GlassLessonScreen(onBack = back, modifier = tile(target))
                 Destination.NeoBrutalism -> BrutalLessonScreen(onBack = back, modifier = tile(target))
+                Destination.KineticType -> KineticLessonScreen(onBack = back, modifier = tile(target))
+                Destination.Claymorphism -> ClayLessonScreen(onBack = back, modifier = tile(target))
             }
         }
     }

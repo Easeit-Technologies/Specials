@@ -27,9 +27,9 @@ Compose files are copied straight from the app when the bundle is built.
 |---|---|---|---|
 | 01 | Glassmorphism | ✅ | ✅ Compose, Web |
 | 02 | Neo-brutalism | ✅ | ✅ Compose, Web |
-| 03 | Kinetic type | – | – |
+| 03 | Kinetic type | ✅ | ✅ Compose, Web |
 | 04 | Aurora shaders | – | – |
-| 05 | Claymorphism | – | – |
+| 05 | Claymorphism | ✅ | ✅ Compose, Web |
 | 06 | Bento motion | – | – |
 
 ## Common tasks
