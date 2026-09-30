@@ -1,0 +1,111 @@
+{
+  "$description": "Special · Bento motion. Springs are damping ratio + stiffness (mass 1). One spring (place) moves the whole grid: the wave, every reflow and every tile opening. Tween-only platforms can use the approximations; CSS can use the exact linear() curves in bento.css.",
+  "springs": {
+    "place": {
+      "use": "The wave, reflow (reorder, resize, filter, density, column count), a tile opening and closing, selection pills sliding. Calm, a whisper of overshoot (~1.5%).",
+      "dampingRatio": 0.8,
+      "stiffness": 380,
+      "approximation": {
+        "durationMs": 435,
+        "cubicBezier": [
+          0.25,
+          1.1,
+          0.35,
+          1
+        ]
+      }
+    },
+    "press": {
+      "use": "The small give when a tile or button is pressed.",
+      "dampingRatio": 0.6,
+      "stiffness": 900,
+      "approximation": {
+        "durationMs": 340,
+        "cubicBezier": [
+          0.3,
+          1.5,
+          0.5,
+          1
+        ]
+      }
+    }
+  },
+  "wave": {
+    "use": "How tiles arrive: in order of distance from an origin, never in list order. The first time a grid appears the origin is the top-left corner; a replay or refresh starts from where the user tapped, or from the centre.",
+    "spring": "place",
+    "stepMsPerCell": 45,
+    "distance": "centre of the origin to centre of the tile, divided by the cell pitch (column width + gap), so timing is the same on every screen size",
+    "from": {
+      "opacity": 0,
+      "scale": 0.9,
+      "pullPx": 16,
+      "pull": "the tile starts this far towards the origin and springs outwards into place"
+    },
+    "to": {
+      "opacity": 1,
+      "scale": 1,
+      "pullPx": 0
+    },
+    "opaqueAt": 0.4
+  },
+  "reflow": {
+    "use": "Whenever a tile's resting place changes, it springs there from wherever it is now, keeping its velocity if it was already moving. Content is laid out at the in-between size (Compose) or counter-scaled (web FLIP), so text never stretches. Bigger tiles pass over smaller ones.",
+    "spring": "place",
+    "packing": "dense: each tile in reading order takes the first free spot from the top-left; then tiles grow right, then down, into any cell left empty",
+    "filter": "never remove tiles. Matching tiles move to the front at full span; the rest shrink to 1×1 at the back and dim.",
+    "filteredAlpha": 0.4
+  },
+  "expand": {
+    "use": "Tapping a tile opens it in place: its span becomes full width × max(2, columns − 1) rows, neighbours reflow around it, and the screen scrolls it into view once it has mostly grown. Tap again to close.",
+    "spring": "place",
+    "detail": {
+      "delayMs": 120,
+      "fadeMs": 240,
+      "use": "the open layout crossfades in over the growing tile; its charts draw in after the delay"
+    },
+    "scrollIntoViewAfterMs": 380
+  },
+  "press": {
+    "use": "Tiles scale to 0.97 while pressed, buttons to 0.94. No ripple, no colour change.",
+    "tileScale": 0.97,
+    "buttonScale": 0.94,
+    "spring": "press"
+  },
+  "live": {
+    "use": "Tile content comes alive after its tile lands: counters count up, charts and routes draw in, rings sweep. It starts over on every replay.",
+    "startsAtLanded": 0.55,
+    "counterMs": 1100,
+    "drawMs": 900,
+    "cubicBezier": [
+      0.2,
+      0,
+      0,
+      1
+    ]
+  },
+  "ambient": {
+    "pulse": {
+      "use": "Live dots and 'you are here' on maps: two rings breathe out of a solid centre.",
+      "periodSeconds": 2.4
+    },
+    "sun": {
+      "use": "Weather glyph rays turn, barely.",
+      "turnSeconds": 40
+    },
+    "photo": {
+      "use": "Photo tiles drift in a slow Ken Burns: scale 1.02–1.10.",
+      "periodSeconds": 56
+    },
+    "equalizer": {
+      "use": "Four accent bars bounce while something plays; they settle flat when paused."
+    }
+  },
+  "reducedMotion": {
+    "use": "When the OS asks for reduced motion.",
+    "wave": "tiles appear in place: no delay, scale, pull or fade",
+    "reflow": "tiles jump to their new place",
+    "live": "counters and charts show their final values",
+    "ambient": "pulse, sun, photo drift and equaliser stop",
+    "press": "keep: it is feedback, not decoration"
+  }
+}
