@@ -1,0 +1,155 @@
+{
+  "$description": "Special · Kinetic type motion. Springs are damping ratio + stiffness (mass 1). Tween-only platforms use the approximations. Kinetic motion serves reading: letters arrive in reading order, fast, from behind a mask, and settle still.",
+  "springs": {
+    "rise": {
+      "use": "Letters and blocks rising out of their mask. Quick, one 3% overshoot, then still.",
+      "dampingRatio": 0.74,
+      "stiffness": 380,
+      "approximation": {
+        "durationMs": 340,
+        "cubicBezier": [
+          0.55,
+          1.1,
+          0.2,
+          1
+        ]
+      }
+    },
+    "roll": {
+      "use": "Words and digits turning on their wheels; tab indicators sliding.",
+      "dampingRatio": 0.82,
+      "stiffness": 420,
+      "approximation": {
+        "durationMs": 290,
+        "cubicBezier": [
+          0.4,
+          0.55,
+          0.2,
+          1
+        ]
+      }
+    },
+    "emphasis": {
+      "use": "Emphasis stepping through weight, scale and tracking.",
+      "dampingRatio": 0.6,
+      "stiffness": 600,
+      "approximation": {
+        "durationMs": 260,
+        "cubicBezier": [
+          0.55,
+          1.45,
+          0.5,
+          1
+        ]
+      }
+    },
+    "press": {
+      "use": "A quick squeeze on press; springs back on release.",
+      "dampingRatio": 0.7,
+      "stiffness": 1200,
+      "approximation": {
+        "durationMs": 190,
+        "cubicBezier": [
+          0.55,
+          1.2,
+          0.25,
+          1
+        ]
+      }
+    }
+  },
+  "press": {
+    "use": "Scale down slightly. Buttons also roll their label over itself on tap.",
+    "scale": 0.97,
+    "spring": "press"
+  },
+  "entrance": {
+    "use": "Every screen. Display lines assemble letter by letter; everything else rises as a block. Nothing fades.",
+    "letters": {
+      "spring": "rise",
+      "letterStaggerMs": 28,
+      "order": "reading order across lines; whitespace skipped",
+      "mask": "each line clips its own letters to the line box",
+      "from": {
+        "translateY": "rise x line height (100%)",
+        "rise": 1,
+        "opacity": 1
+      },
+      "to": {
+        "translateY": 0,
+        "opacity": 1
+      },
+      "maxLetters": 24
+    },
+    "blocks": {
+      "spring": "rise",
+      "staggerMs": 90,
+      "mask": "the block's own bounds",
+      "from": {
+        "translateY": "100% of its own height",
+        "opacity": 1
+      }
+    },
+    "rule": {
+      "use": "Hairline rules draw in from the left.",
+      "durationMs": 560,
+      "cubicBezier": [
+        0.2,
+        0,
+        0,
+        1
+      ]
+    },
+    "screenOrder": "meta scramble 0 ms, headline letters from 120 ms, circle text 420 ms, lead line 560 ms, rolling word 640 ms, sections from 700 ms and 90 ms apart"
+  },
+  "roll": {
+    "use": "A word swap: old letters roll up and out, new letters roll up from below, letter by letter, and the width eases to fit. The same word rolled over itself is the kinetic press.",
+    "spring": "roll",
+    "letterStaggerMs": 24,
+    "wordHoldMs": 2400
+  },
+  "odometer": {
+    "use": "Each digit is a wheel. It turns the short way, in the direction of change. On entrance the wheels start at 0 and roll in left to right; a zero turns one full revolution.",
+    "spring": "roll",
+    "digitStaggerMs": 60
+  },
+  "scramble": {
+    "use": "Decoding meta text: characters appear as random glyphs in the accent, flicker, then lock left to right. Monospace only.",
+    "frameMs": 50,
+    "durationMs": 360,
+    "staggerMs": 32,
+    "glyphs": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>"
+  },
+  "emphasis": {
+    "use": "Selection is emphasis: the word steps up through the weights one at a time (never a cross-fade), scales up, tightens and turns accent.",
+    "spring": "emphasis",
+    "scale": 1.08,
+    "weightStep": 100,
+    "trackingPx": -0.6
+  },
+  "scroll": {
+    "use": "The headline answers to scroll: over the range, alternate lines drift apart sideways and the tracking tightens. Circle text turns with it.",
+    "rangePx": 240,
+    "shiftPx": 24,
+    "trackingPx": -2,
+    "circleTurnDegrees": 120
+  },
+  "ambient": {
+    "marquee": {
+      "use": "Bands of headline type, one filled and one outlined, running opposite ways.",
+      "speedPxPerSecond": 44
+    },
+    "circle": {
+      "use": "Text on a circle turning slowly, with an accent asterisk turning against it.",
+      "turnSeconds": 20
+    }
+  },
+  "reducedMotion": {
+    "use": "When the OS asks for reduced motion.",
+    "entrance": "appear in place: letters, blocks, rules and scrambles show their final state at once",
+    "roll": "swap instantly; rotating words stop rotating (a tap still changes them)",
+    "odometer": "show the final number",
+    "ambient": "marquee, circle text, live counters and scroll drift stop",
+    "press": "keep: it is feedback, not decoration"
+  }
+}

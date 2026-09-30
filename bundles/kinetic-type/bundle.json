@@ -1,0 +1,17 @@
+{
+  "id": "kinetic-type",
+  "name": "Kinetic type",
+  "version": "0.1.0",
+  "summary": "Letters that move with meaning.",
+  "compose": {
+    "sourcePackage": "com.easit.special",
+    "targetPackage": "com.example.ui.kinetic",
+    "sources": [
+      "app/src/main/java/com/easit/special/core/motion/Motion.kt",
+      "app/src/main/java/com/easit/special/styles/kinetic/KineticTokens.kt",
+      "app/src/main/java/com/easit/special/styles/kinetic/KineticChoreography.kt",
+      "app/src/main/java/com/easit/special/styles/kinetic/KineticComponents.kt",
+      "app/src/main/java/com/easit/special/styles/kinetic/KineticShowcase.kt"
+    ]
+  }
+}
