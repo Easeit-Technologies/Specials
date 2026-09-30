@@ -23,6 +23,7 @@ import com.easit.special.styles.brutal.lesson.BrutalLessonScreen
 import com.easit.special.styles.clay.lesson.ClayLessonScreen
 import com.easit.special.styles.glass.lesson.GlassLessonScreen
 import com.easit.special.styles.kinetic.lesson.KineticLessonScreen
+import com.easit.special.styles.shader.lesson.ShaderLessonScreen
 
 /** Where the app can go. [corner] is the style tile's radius, so it opens without a clipping jump. */
 enum class Destination(val corner: Dp) {
@@ -30,6 +31,7 @@ enum class Destination(val corner: Dp) {
     Glassmorphism(28.dp),
     NeoBrutalism(12.dp),
     KineticType(0.dp),
+    AuroraShaders(24.dp),
     Claymorphism(32.dp),
     BentoMotion(28.dp),
 }
@@ -60,6 +62,7 @@ fun SpecialApp() {
                 Destination.Glassmorphism -> GlassLessonScreen(onBack = back, modifier = tile(target))
                 Destination.NeoBrutalism -> BrutalLessonScreen(onBack = back, modifier = tile(target))
                 Destination.KineticType -> KineticLessonScreen(onBack = back, modifier = tile(target))
+                Destination.AuroraShaders -> ShaderLessonScreen(onBack = back, modifier = tile(target))
                 Destination.Claymorphism -> ClayLessonScreen(onBack = back, modifier = tile(target))
                 Destination.BentoMotion -> BentoLessonScreen(onBack = back, modifier = tile(target))
             }

@@ -1,6 +1,5 @@
 package com.easit.special.home
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -49,12 +48,7 @@ import com.easit.special.styles.glass.GlassSurface
 import com.easit.special.styles.glass.GlassType
 import com.easit.special.styles.glass.glassEntrance
 import com.easit.special.styles.kinetic.KineticTile
-
-private class UpcomingStyle(val number: String, val name: String, val line: String)
-
-private val Upcoming = listOf(
-    UpcomingStyle("04", "Aurora shaders", "Living gradients written in AGSL."),
-)
+import com.easit.special.styles.shader.ShaderTile
 
 /**
  * The catalogue of styles. Each tile is drawn in its own style, so the list is
@@ -130,38 +124,21 @@ fun HomeScreen(
                 modifier = styleTile(Destination.KineticType).fillMaxWidth().glassEntrance(3),
             )
             Spacer(Modifier.height(GlassSpacing.L))
+            ShaderTile(
+                onClick = { onOpen(Destination.AuroraShaders) },
+                modifier = styleTile(Destination.AuroraShaders).fillMaxWidth().glassEntrance(4),
+            )
+            Spacer(Modifier.height(GlassSpacing.L))
             ClayTile(
                 onClick = { onOpen(Destination.Claymorphism) },
-                modifier = styleTile(Destination.Claymorphism).fillMaxWidth().glassEntrance(4),
+                modifier = styleTile(Destination.Claymorphism).fillMaxWidth().glassEntrance(5),
             )
             Spacer(Modifier.height(GlassSpacing.L))
             BentoCatalogTile(
                 onClick = { onOpen(Destination.BentoMotion) },
-                modifier = styleTile(Destination.BentoMotion).fillMaxWidth().glassEntrance(5),
+                modifier = styleTile(Destination.BentoMotion).fillMaxWidth().glassEntrance(6),
             )
 
-            Spacer(Modifier.height(GlassSpacing.Xxl))
-            Text("COMING NEXT", style = GlassType.Caption, modifier = Modifier.glassEntrance(6))
-            Spacer(Modifier.height(GlassSpacing.M))
-            Column(verticalArrangement = Arrangement.spacedBy(GlassSpacing.M)) {
-                Upcoming.forEachIndexed { i, style ->
-                    GlassCard(
-                        Modifier
-                            .fillMaxWidth()
-                            .glassEntrance(7 + i),
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.alpha(0.72f)) {
-                            Text(style.number, style = GlassType.Caption, modifier = Modifier.width(32.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(style.name, style = GlassType.Label.copy(fontSize = 16.sp))
-                                Spacer(Modifier.height(2.dp))
-                                Text(style.line, style = GlassType.Caption.copy(letterSpacing = GlassType.Label.letterSpacing))
-                            }
-                            Text("SOON", style = GlassType.Caption)
-                        }
-                    }
-                }
-            }
             Spacer(Modifier.navigationBarsPadding().height(GlassSpacing.Huge))
         }
     }
