@@ -10,6 +10,7 @@ const report = { status: 'error', checks: [], screenshots: [], errors: [], limit
   'Motion sampling detects Web Animations/CSS animations every 50 ms; short-lived animations, requestAnimationFrame, canvas, WebGL and video motion may evade detection.',
   'Under reduced motion only movement counts as a violation (transform, position, offset paths, scrolling backgrounds) when it loops or runs over 150 ms. Colour, opacity, blur and shadow changes are allowed.',
   'Motion coverage uses prefers-reduced-motion OS emulation only; no CSS or screenshot animation disabling is injected.',
+  'Layout, focus and screenshots are taken after finite entrance animations settle (up to 2.5 s); overflow that exists only mid-entrance is not reported.',
   'Interaction checks exercise demo contracts only, not authentication security or comprehensive application correctness.'
 ] };
 let server, browser, caseDir, finishing = false;
@@ -116,7 +117,13 @@ async function contract(page, id, prefix) {
     await hook('next').click(); check(`${prefix}: onboarding completion`, await success('ready')(), `Visible status must contain ready; actual=${JSON.stringify(await hook('status').textContent())}`);
   }
 }
+// Measure the screen people actually see: entrances can briefly scale past the edge.
+// Looping animations never finish, so only finite ones are awaited.
+async function settle(page) {
+  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity), null, { timeout: 2500 }).catch(() => {});
+}
 async function inspect(page, prefix) {
+  await settle(page);
   const audit = await page.evaluate(() => {
     const visible = e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
     const controls = [...document.querySelectorAll('input:not([type="hidden"]),button,[role="button"]')].filter(visible);
