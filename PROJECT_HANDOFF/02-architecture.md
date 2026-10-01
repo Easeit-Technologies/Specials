@@ -37,9 +37,9 @@ tools/bundle-build/
 tools/bundle-eval/            bundle transfer evaluation (see its README)
   evaluate.py                   prepare · generate (Codex CLI) · record · import · check · contrast · report
   browser_check.cjs             Playwright + system Chrome: interaction contract, layout, focus, reduced motion,
-                                clipped text (WIP), errors; phone + desktop × motion + reduced
+                                clipped-text screening, errors; phone + desktop × motion + reduced
   contrast_audit.cjs            per-text WCAG ratio against what actually renders behind it
-  fixtures/                     pages that must fail (and one that must pass): guards the checker
+  fixtures/                     pages that must fail and positive pages that must pass: guards the checker
 docs/evals/<date>/            evaluation reports with comparison images
 supabase/                     placeholder for the backend (not started)
 PROJECT_HANDOFF/              this folder
@@ -73,6 +73,6 @@ PROJECT_HANDOFF/              this folder
 | kinetic-type | 0.1.2 |
 | aurora-shaders | 0.1.1 |
 | claymorphism | 0.1.2 |
-| bento-motion | 0.1.3 (uncommitted) |
+| bento-motion | 0.1.3 |
 
 `tools/handoff_status.sh` prints the live values.

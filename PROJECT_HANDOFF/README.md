@@ -25,14 +25,15 @@ tools/handoff_status.sh
 
 ## Snapshot
 
-*Last updated 2026-10-01, at the end of iteration 008, on `master` at `3defeed` plus the
-uncommitted work listed in the status file.*
+*Last updated 2026-10-01, iteration 008 completed; checker and evidence committed as
+`b39efd8`. Run the status script for the current HEAD.*
 
 - **App:** six style lessons (glass, brutalism, kinetic type, aurora shaders, clay, bento), a
   home catalogue, an in-app bundle browser and share sheet, and Motion Playground v1.
   Builds offline, and 53 unit tests pass.
 - **Bundles:** six AI bundles with Compose and web code and reference screenshots. All six
-  were evaluated across 18 generated screens, and every flaw found has been fixed in the bundles.
+  were evaluated across 18 generated screens. The checker was calibrated against 30 archived
+  outputs; known defects have patches, with fresh Bento confirmation still to do.
 - **Not yet:** website, backend and accounts, AI features, payments. `origin/master` is behind
   (at `eb9c497`), so push before switching machines.
 
@@ -47,7 +48,7 @@ uncommitted work listed in the status file.*
 | 005 | 2026-09-30 | [In-app bundle sharing; evaluation harness started (other model)](iterations/005-bundle-sharing-and-eval-start.md) |
 | 006 | 2026-10-01 | [First bundle evaluation; checker calibrated; bundles 0.1.1](iterations/006-first-evaluation.md) |
 | 007 | 2026-10-01 | [Full 18-screen matrix, contrast audit, Motion Playground v1](iterations/007-full-matrix-and-playground.md) |
-| 008 | 2026-10-01 | [Clipped-text check, bento margins, this handoff (in progress)](iterations/008-clipped-text-and-handoff.md) |
+| 008 | 2026-10-01 | [Clipped-text check, bento margins, this handoff (completed)](iterations/008-clipped-text-and-handoff.md) |
 
 ## Keeping this folder useful
 

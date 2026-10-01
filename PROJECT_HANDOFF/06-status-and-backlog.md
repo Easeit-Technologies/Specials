@@ -13,42 +13,34 @@
   - contrast audit;
   - fixture-guarded checker;
   - 18-screen Claude matrix, plus a six-case comparison with another model.
-- Every bundle flaw found by evaluation has been fixed.
+- Previously identified bundle defects have patches; archived samples retain their failures.
+  Fresh Bento 0.1.3 generation and the settings initialization transition remain follow-ups.
 - Motion Playground v1: a spring tuner (presets read from the style constants), a bezier editor
   with a spring comparison, and code export for Compose, CSS, SwiftUI and JSON.
 - 53 unit tests pass. The app builds offline.
 
-## In progress (uncommitted at the time of writing)
+## Iteration 008 completed
 
-| Change | State |
-|---|---|
-| `bundles/bento-motion` → **0.1.3**: `margin: 0` on `.label` and `.value` (default `<p>`/`<h*>` margins pushed numbers out of 1×1 tiles) | Edited and checked on a copy of the failing screen; not yet re-rendered or committed |
-| `tools/bundle-eval/browser_check.cjs`: new **clipped text** check (text cut off by an `overflow: hidden/clip` ancestor; skips looping marquees and ≤2px ancestors) | Written; **calibration across all generated screens was interrupted** |
-| `tools/bundle-eval/fixtures/clips-text/` plus `test_clipped_text_fails` in `test_checker.py` | Written; harness tests not yet run (12 expected) |
-
-### To finish iteration 008
-
-1. Calibrate the clipped-text check. Run `node tools/bundle-eval/browser_check.cjs` (via
-   `evaluate.py check`) on the runs in `build/bundle-eval/`:
-   - It **must flag** the bento onboarding screens in `claude-pass` and `native-pass`, and
-     `run-confirm` bento onboarding (numbers clipped).
-   - It **must not flag** the clean screens.
-   - The `build/bundle-eval` runs are local only. On another machine, regenerate them or skip
-     calibration and rely on the fixtures.
-2. Run the harness tests: `python3 -m unittest discover -s tools/bundle-eval -p 'test_*.py'`.
-3. Bento 0.1.3:
-   - `tools/bundle-build/render-reference.sh bento-motion`
-   - `python3 tools/bundle-build/build.py bento-motion`
-   - `./gradlew :app:testDebugUnitTest --offline`
-4. Commit (two commits: the bento fix, then the checker), and add a line for each to
-   `docs/evals/2026-10-01/README.md`.
-5. Optionally confirm with a fresh bento onboarding generation.
+- Bento **0.1.3** margin reset: `13ad6a7` (already committed before continuation).
+- Clipped-text checker, positive/negative fixtures and calibration report: `b39efd8`.
+- All **30 completed archived outputs** checked sequentially on copies: **23 pass,
+  7 fail**; five cases flag clipping/ellipsis. Remaining assertions concern historical
+  Back/reduced-motion issues, including the Bento settings initialization transition.
+- All original files unchanged by before/after hash checks. All 30 mobile reduced-motion
+  captures reviewed, plus selected affected desktop captures. No browser timeouts.
+- **13 harness tests and 53 offline Android unit tests pass.** No emulator/Robolectric.
+- Durable evidence: `docs/evals/2026-10-01/clipped-text-calibration.json` and its README.
+  Local full reports/captures: `build/clipped-text-verification/`.
+- No implementation work remains open for this iteration. No push is authorized.
 
 ## Backlog (suggested order)
 
 1. **Push `master` to `origin`.** `origin/master` stops at `eb9c497` (2026-09-30); everything
    from the bundle sharing onward is local only. Needed before working from another machine.
-2. **Second-model run of the full matrix.** Only Claude has done all 18 screens.
+2. **Evaluation follow-up:** generate fresh Bento 0.1.3 onboarding; investigate the archived
+   Bento settings toggle transition at initialization through bundle guidance, preserving
+   generated candidates. Then evaluate the **full matrix with a second model**.
+   Only Claude has done all 18 screens.
 3. **Compose generation eval.** Does an AI produce good Compose from a bundle? So far only the web
    output has been evaluated.
 4. **Website MVP** (separate repo, static): style catalogue, live web demos (the bundles'
