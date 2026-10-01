@@ -1,0 +1,32 @@
+[
+  {
+    "id": "login",
+    "name": "Login",
+    "prompt": "Build a login screen for a fictional product named Studio. Include an email field, password field, sign-in button, and a concise introduction. Show an understandable validation error for invalid input and a successful demo state for a valid email and a password of at least 8 characters. Do not send credentials anywhere. Use a form with data-testid=\"login-form\", email input data-testid=\"email\", password input data-testid=\"password\", submit button data-testid=\"submit\", and visible aria-live feedback data-testid=\"status\". A valid submission's status must include \"signed in\"; invalid or empty input must not. Use meaningful visible labels and native input types.",
+    "review": [
+      "Email and password labels remain legible over the style surfaces.",
+      "Error and success feedback fits the style without hiding input.",
+      "Form feels like a new screen in the reference design system."
+    ]
+  },
+  {
+    "id": "settings",
+    "name": "Settings",
+    "prompt": "Build a settings screen for a fictional product named Studio. Include a profile summary, two native checkbox controls labelled Notifications and Reduce motion, and a Save changes button. Persist the two preferences locally after save and restore them on reload. Reduced motion should actually stop non-essential decorative motion when enabled, and respect the OS preference. Use data-testid=\"notifications\" and data-testid=\"reduced-motion\" on the native checkboxes, data-testid=\"save\" on the button, and visible aria-live feedback data-testid=\"status\". Save feedback must include \"saved\". Make the control states obvious.",
+    "review": [
+      "Checked, unchecked, focus, and saved states stay visually coherent.",
+      "Sections and hierarchy work without copying the showcase layout.",
+      "Reduce motion control changes motion as promised."
+    ]
+  },
+  {
+    "id": "onboarding",
+    "name": "Onboarding",
+    "prompt": "Build an interactive three-step onboarding flow for a fictional product named Studio. Steps introduce the workspace, let the user choose a creative focus, and show a ready-to-start summary. Include progress, Next and Back navigation, and a final completion state. Preserve the selected focus when navigating back. Use data-testid=\"step-title\" for the changing heading, data-testid=\"next\" for the next/finish button, data-testid=\"back\" for Back (absent or disabled on step one), and aria-live feedback data-testid=\"status\" whose final message includes \"ready\". Change the step heading on each next action. Keep the next button enabled on step two with a sensible default focus.",
+    "review": [
+      "Transitions reinforce forward/back direction and obey reduced motion.",
+      "Progress, selection and completion look like the same design system.",
+      "Copy stays readable at narrow and wide widths."
+    ]
+  }
+]

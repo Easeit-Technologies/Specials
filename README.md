@@ -61,3 +61,22 @@ before building the APK (Python 3 is required), so the included archives come fr
 the current bundle documents and Compose sources. Generated assets live under
 `app/build/generated/bundleAssets`; don't edit or commit them. Sharing uses a
 FileProvider restricted to the bundle cache folder and requires no storage permission.
+
+## Test what AI builds from a bundle
+
+The [bundle evaluation tools](tools/bundle-eval/README.md) prepare independent
+login, settings, and onboarding prompts for all six styles. They retain generated
+code and bundle hashes, run browser interaction/layout checks, and build a local
+comparison gallery. Visual acceptance follows a separate [review rubric](tools/bundle-eval/REVIEW.md).
+
+```sh
+python3 tools/bundle-eval/evaluate.py prepare build/bundle-eval/my-run
+python3 tools/bundle-eval/evaluate.py generate build/bundle-eval/my-run
+python3 tools/bundle-eval/evaluate.py check build/bundle-eval/my-run
+python3 -m http.server 8767 --bind 127.0.0.1 --directory build/bundle-eval
+```
+
+Generation requires a signed-in Codex CLI (or output imported from another model).
+Browser checks require Node.js, Playwright, and Chrome. Reports distinguish
+infrastructure errors, generated output, browser failures, and unreviewed designs;
+a passing token test or browser check alone is not proof of visual consistency.
