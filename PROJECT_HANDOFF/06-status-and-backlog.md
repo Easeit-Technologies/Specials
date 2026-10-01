@@ -1,6 +1,6 @@
 # Status and backlog
 
-*Last updated 2026-10-01 (iteration 009). Run `tools/handoff_status.sh` for the live repo state.*
+*Last updated 2026-10-01 (iteration 010). Run `tools/handoff_status.sh` for the live repo state.*
 
 ## Done
 
@@ -57,9 +57,16 @@
 
 ## In progress
 
-No implementation work remains open for iteration 009. No push authorized.
+Website phase requested by the user. `../special_web/` is a separate, initially empty
+codebase; starting handoff saved there and in `07-website-preflight.md`.
+TypeScript/Astro/custom CSS and other stack choices are proposed, awaiting the
+user's response. No website implementation, dependencies or Git initialization yet.
+Iteration 009 remains complete. No push authorized.
 
 ## Backlog (suggested order)
+
+**Current priority:** website stack choice and MVP implementation (user direction).
+Compose evaluation and the other items below remain planned follow-ups.
 
 1. **Push `master` to `origin`.** `origin/master` stops at `eb9c497` (2026-09-30); everything
    from the bundle sharing onward is local only. Needed before working from another machine.
@@ -70,7 +77,8 @@ No implementation work remains open for iteration 009. No push authorized.
    no-bundle controls. Do not repair archived generated candidates.
 3. **Compose generation eval.** Does an AI produce good Compose from a bundle? So far only the web
    output has been evaluated.
-4. **Website MVP** (separate repo, static): style catalogue, live web demos (the bundles'
+4. **Website MVP — now the current priority** (`../special_web/`, separate repo planned;
+   stack pending approval): style catalogue, live web demos (the bundles'
    `example.html`), bundle downloads.
 5. **Backend (Supabase):** accounts, bundle storage, and an AI proxy edge function. The
    Supabase and RevenueCat connectors need authorising in claude.ai connector settings first.
