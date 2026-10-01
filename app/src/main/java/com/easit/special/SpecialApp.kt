@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.easit.special.bundles.BundleScreen
 import com.easit.special.home.HomeScreen
+import com.easit.special.playground.PlaygroundScreen
 import com.easit.special.styles.bento.lesson.BentoLessonScreen
 import com.easit.special.styles.brutal.lesson.BrutalLessonScreen
 import com.easit.special.styles.clay.lesson.ClayLessonScreen
@@ -35,6 +36,8 @@ enum class Destination(val corner: Dp) {
     AuroraShaders(24.dp),
     Claymorphism(32.dp),
     BentoMotion(28.dp),
+    /** Matches the playground tile's corner (LabShapes.Tile). */
+    Playground(20.dp),
 }
 
 /** App shell: the style catalogue, and each style's lesson opening out of its tile. */
@@ -68,6 +71,7 @@ fun SpecialApp() {
                 Destination.AuroraShaders -> ShaderLessonScreen(onBack = back, modifier = tile(target), onBundle = { bundleId = "aurora-shaders" })
                 Destination.Claymorphism -> ClayLessonScreen(onBack = back, modifier = tile(target), onBundle = { bundleId = "claymorphism" })
                 Destination.BentoMotion -> BentoLessonScreen(onBack = back, modifier = tile(target), onBundle = { bundleId = "bento-motion" })
+                Destination.Playground -> PlaygroundScreen(onBack = back, modifier = tile(target))
             }
         }
     }

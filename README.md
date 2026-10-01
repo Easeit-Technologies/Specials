@@ -12,6 +12,7 @@ app/                 Android app (Jetpack Compose, minSdk 31)
   core/lesson/         what every lesson shares: tabs (Tune, Anatomy, Motion), speeds
   styles/<style>/      the style's reference implementation (this is what bundles ship)
   styles/<style>/lesson/  the teaching layer: tune, anatomy, motion
+  playground/          motion playground: tune springs and béziers, export Compose, CSS, SwiftUI, Flutter
 bundles/<style>/     the AI bundle source: SKILL.md, tokens, motion, docs, web code
 tools/bundle-build/  assembles a bundle into build/bundles/<style>-<version>.zip
 supabase/            backend (auth, bundle storage, AI proxy); not started yet

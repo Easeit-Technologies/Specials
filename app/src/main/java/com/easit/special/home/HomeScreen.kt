@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.easit.special.Destination
+import com.easit.special.playground.PlaygroundTile
 import com.easit.special.styles.bento.BentoCatalogTile
 import com.easit.special.styles.brutal.BrutalCard
 import com.easit.special.styles.brutal.BrutalColors
@@ -52,8 +53,8 @@ import com.easit.special.styles.shader.ShaderTile
 
 /**
  * The catalogue of styles. Each tile is drawn in its own style, so the list is
- * itself a preview. [styleTile] lets the app attach a shared-element transition
- * to each style's tile.
+ * itself a preview; the motion playground follows in the lab's own look.
+ * [styleTile] lets the app attach a shared-element transition to each tile.
  */
 @Composable
 fun HomeScreen(
@@ -137,6 +138,11 @@ fun HomeScreen(
             BentoCatalogTile(
                 onClick = { onOpen(Destination.BentoMotion) },
                 modifier = styleTile(Destination.BentoMotion).fillMaxWidth().glassEntrance(6),
+            )
+            Spacer(Modifier.height(GlassSpacing.L))
+            PlaygroundTile(
+                onClick = { onOpen(Destination.Playground) },
+                modifier = styleTile(Destination.Playground).fillMaxWidth().glassEntrance(7),
             )
 
             Spacer(Modifier.navigationBarsPadding().height(GlassSpacing.Huge))
