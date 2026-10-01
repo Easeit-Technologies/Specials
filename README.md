@@ -68,6 +68,8 @@ The [bundle evaluation tools](tools/bundle-eval/README.md) prepare independent
 login, settings, and onboarding prompts for all six styles. They retain generated
 code and bundle hashes, run browser interaction/layout checks, and build a local
 comparison gallery. Visual acceptance follows a separate [review rubric](tools/bundle-eval/REVIEW.md).
+Findings from each run are kept in [`docs/evals/`](docs/evals/); the first is
+[1 October 2026](docs/evals/2026-10-01/README.md).
 
 ```sh
 python3 tools/bundle-eval/evaluate.py prepare build/bundle-eval/my-run
