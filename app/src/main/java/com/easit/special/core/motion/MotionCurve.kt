@@ -39,6 +39,9 @@ fun FiniteAnimationSpec<Float>.sample(count: Int = 160): MotionSamples {
  * Plots how a value travels from 0 to 1 over time under [spec]. Overshoot shows
  * above the dashed target line. [playhead] (0..1 of the duration, or null) draws
  * a dot riding the curve, so learners can match what they see to its shape.
+ *
+ * [compare] overlays a second motion, dashed, on the same time axis: the plot then
+ * spans the longer of the two, and the one that settles first rests on its target.
  */
 @Composable
 fun MotionCurve(
@@ -48,10 +51,16 @@ fun MotionCurve(
     lineColor: Color = Color.White,
     guideColor: Color = Color.White.copy(alpha = 0.25f),
     accent: Color = Color(0xFF7DD3FC),
+    compare: FiniteAnimationSpec<Float>? = null,
+    compareColor: Color = lineColor.copy(alpha = 0.45f),
 ) {
     val samples = remember(spec) { spec.sample() }
-    val high = maxOf(1f, samples.values.max())
-    val low = minOf(0f, samples.values.min())
+    val other = remember(compare) { compare?.sample() }
+    val high = maxOf(1f, samples.values.max(), other?.values?.max() ?: 1f)
+    val low = minOf(0f, samples.values.min(), other?.values?.min() ?: 0f)
+    // Share of the time axis each curve covers; 1 unless a longer curve is overlaid.
+    val span = maxOf(samples.durationMillis, other?.durationMillis ?: 0L).coerceAtLeast(1L)
+    fun widthOf(s: MotionSamples) = if (other == null) 1f else s.durationMillis.toFloat() / span
     Canvas(modifier) {
         val inset = 6.dp.toPx()
         val w = size.width - inset * 2
@@ -63,15 +72,24 @@ fun MotionCurve(
         drawLine(guideColor, Offset(inset, y(1f)), Offset(inset + w, y(1f)), 1.dp.toPx(), pathEffect = dash)
         drawLine(guideColor, Offset(inset, y(0f)), Offset(inset + w, y(0f)), 1.dp.toPx())
 
-        val path = Path()
-        samples.values.forEachIndexed { i, v ->
-            val px = x(i / (samples.values.size - 1f))
-            if (i == 0) path.moveTo(px, y(v)) else path.lineTo(px, y(v))
+        fun curve(s: MotionSamples): Path {
+            val share = widthOf(s)
+            val path = Path()
+            s.values.forEachIndexed { i, v ->
+                val px = x(i / (s.values.size - 1f) * share)
+                if (i == 0) path.moveTo(px, y(v)) else path.lineTo(px, y(v))
+            }
+            if (share < 1f) path.lineTo(x(1f), y(s.values.last()))
+            return path
         }
-        drawPath(path, lineColor, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+        other?.let {
+            val dots = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))
+            drawPath(curve(it), compareColor, style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round, pathEffect = dots))
+        }
+        drawPath(curve(samples), lineColor, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
 
         playhead()?.let { f ->
-            val point = Offset(x(f), y(samples.valueAt(f)))
+            val point = Offset(x(f * widthOf(samples)), y(samples.valueAt(f)))
             drawLine(accent.copy(alpha = 0.4f), Offset(point.x, inset), Offset(point.x, inset + h), 1.dp.toPx())
             drawCircle(accent.copy(alpha = 0.25f), 9.dp.toPx(), point)
             drawCircle(accent, 4.5.dp.toPx(), point)
