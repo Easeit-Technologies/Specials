@@ -138,10 +138,11 @@
   text-transform: uppercase; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
   color: var(--secondary);
+  margin: 0; /* labels are often <p>; browser margins would push the number out of a short tile */
 }
 /* Numbers never clip: they cap at their token size and shrink with narrow tiles. */
 .value {
-  font-size: min(30px, 35cqi); line-height: 1; font-weight: 600; letter-spacing: -1px;
+  font-size: min(30px, 35cqi); line-height: 1; font-weight: 600; letter-spacing: -1px; margin: 0;
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .value--hero { font-size: min(56px, 31cqi); letter-spacing: -2.5px; }
