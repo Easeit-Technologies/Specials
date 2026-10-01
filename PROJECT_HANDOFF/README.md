@@ -26,7 +26,7 @@ tools/handoff_status.sh
 
 ## Snapshot
 
-*Last updated 2026-10-01, iteration 012 completed: website IDE settings ignored; next hosting phase clarified. Run the status script for the current HEAD.*
+*Last updated 2026-10-01, iteration 013 completed: Cloudflare live and website account code prepared locally. Run the status script for the current HEAD.*
 
 - **App:** six style lessons (glass, brutalism, kinetic type, aurora shaders, clay, bento), a
   home catalogue, an in-app bundle browser and share sheet, and Motion Playground v1.
@@ -37,7 +37,9 @@ tools/handoff_status.sh
 - **Website:** sibling `../special_web/` now has an Astro/TypeScript catalogue, six live
   showcase/detail pages, real bundle downloads, guide and spring playground. Its own
   handoff records setup and browser verification. Local preview: http://127.0.0.1:4321.
-- **Not yet:** website publishing/domain, backend and accounts, AI features, payments. `origin/master` is behind
+- **Hosting:** Cloudflare site deployed at https://special-web.olaoluwa-special.workers.dev/.
+  Website account code and database schema are prepared locally; no Supabase changes.
+- **Not yet:** custom domain, live accounts/backend, AI features, payments. `origin/master` is behind
   (at `eb9c497`), so push before switching machines.
 
 ## Iterations
@@ -56,6 +58,7 @@ tools/handoff_status.sh
 | 010 | 2026-10-01 | [Website handoff and stack proposal (planning completed)](iterations/010-website-preflight.md) |
 | 011 | 2026-10-01 | [Polished website milestone (completed)](iterations/011-website-milestone.md) |
 | 012 | 2026-10-01 | [Website IDE ignores and hosting guidance](iterations/012-web-ide-ignore.md) |
+| 013 | 2026-10-01 | [Cloudflare hosting and local account code](iterations/013-cloudflare-and-local-accounts.md) |
 
 ## Keeping this folder useful
 

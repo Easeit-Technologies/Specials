@@ -1,6 +1,6 @@
 # Status and backlog
 
-*Last updated 2026-10-01 (iteration 012). Run `tools/handoff_status.sh` for the live repo state.*
+*Last updated 2026-10-01 (iteration 013). Run `tools/handoff_status.sh` for the live repo state.*
 
 ## Done
 
@@ -57,18 +57,24 @@
 
 ## In progress
 
-No implementation work remains open for the first website milestone. The user approved
-the recommended stack and an expressive visual direction. The independent sibling
-`../special_web/` now contains the built site, its handoff and verification evidence.
-Local preview is http://127.0.0.1:4321. User design review and publishing are next. Website .idea/ and *.iml are now ignored
-(commit a0a0cef); Android already had both rules. Recommend Cloudflare account setup
-for static hosting now; Supabase project setup can wait for user-data features.
+Cloudflare hosting is deployed; website accounts/profile/saved-library code is prepared
+locally, verified and committed in special_web (e08b819). Live checks pass across
+32 desktop/phone routes; nine unit tests, eight mocked account flow groups and one
+local PostgreSQL policy test pass. Account activation remains pending the owner's project.
+Public URL: https://special-web.olaoluwa-special.workers.dev/.
+
+The Supabase MCP accesses DafeDeScribe, not expected project nbeplophztgvxhsbhmar.
+User explicitly instructed: no direct Supabase setup; write local code until reconnecting
+their own account. Only organization/project lists were read. No remote project,
+schema, Auth setting or user was changed. Account pages remain comingsoon/disabled.
+
 Android/bundle source unchanged. Existing untracked evaluator __pycache__ remains local.
-No push authorized; the website has no remote configured.
+No push authorized. Website origin now points to github.com/Olaoluwa99/spacial_web.git.
 
 ## Backlog (suggested order)
 
-**Current priority:** website design review, then domain/hosting and publication.
+**Current priority:** reconnect and verify the owner's Supabase project, then activate
+accounts after authorization. Local implementation and hosting are complete.
 Compose evaluation and the other items below remain planned follow-ups.
 
 1. **Push `master` to `origin`.** `origin/master` stops at `eb9c497` (2026-09-30); everything
@@ -80,12 +86,12 @@ Compose evaluation and the other items below remain planned follow-ups.
    no-bundle controls. Do not repair archived generated candidates.
 3. **Compose generation eval.** Does an AI produce good Compose from a bundle? So far only the web
    output has been evaluated.
-4. **Website publishing** (`../special_web/`, separate repository): the first milestone
-   is complete. Review design, choose a domain/host, set SITE_URL, then publish when
-   requested. Ten content routes, six original demos/downloads, guide and spring tuner
-   pass desktop/mobile browser checks; four spring tests and production build pass.
-5. **Backend (Supabase):** accounts, bundle storage, and an AI proxy edge function. The
-   Supabase and RevenueCat connectors need authorising in claude.ai connector settings first.
+4. **Website hosting:** Cloudflare Workers Static Assets is deployed. Add a custom domain
+   and automated builds when requested; public downloads remain available without accounts.
+5. **Accounts activation:** website code and declarative profiles/saved_styles schema are
+   prepared. Reconnect the owner's Supabase MCP, verify project nbeplophztgvxhsbhmar,
+   reconcile/generate a narrow migration, configure Auth/email/redirects, test real users
+   and redeploy with public environment settings. No remote changes until authorized.
 6. **AI features:** "describe it → generate the motion" in the playground, design critique,
    and a lesson tutor.
 7. **Bundle delivery:** "send to desktop", and a CLI (`npx special add <style>`).

@@ -36,3 +36,13 @@ owns the website. Bundle source stays here; exported ZIPs, original demos, refer
 checksum metadata make its deployed build independent of this checkout. Backend and
 payments are later phases. Cloudflare static hosting remains proposed; publishing/domain
 setup and pushes were not requested in this session.
+
+## 2026-10-01 · Cloudflare setup and local-only Supabase accounts
+
+User authorized Cloudflare setup, then account work and subagents. Deploy the static
+website on Workers Static Assets with workers.dev and retain standalone bundle assets.
+After the connected Supabase organization did not expose their expected project,
+the user explicitly restricted Supabase work to local code until reconnecting their
+own account. Prepare browser PKCE account flows, profiles and saved-style ownership
+schema without remote mutations. No accounts are advertised as working until real
+Auth/schema/email integration is verified. Public downloads remain open.
