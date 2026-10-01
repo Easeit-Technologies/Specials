@@ -91,6 +91,8 @@
 
 .tile {
   --secondary: var(--ink-2);
+  /* Each tile is a size container, so its type can shrink with the span it actually got. */
+  container-type: inline-size;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -131,13 +133,20 @@
 .label {
   font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: .6px;
   text-transform: uppercase; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
   color: var(--secondary);
 }
+/* Numbers never clip: they cap at their token size and shrink with narrow tiles. */
 .value {
-  font-size: 30px; line-height: 30px; font-weight: 600; letter-spacing: -1px;
+  font-size: min(30px, 35cqi); line-height: 1; font-weight: 600; letter-spacing: -1px;
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.value--hero { font-size: 56px; line-height: 56px; letter-spacing: -2.5px; }
+.value--hero { font-size: min(56px, 31cqi); letter-spacing: -2.5px; }
+
+/* Words are not numbers. A word-led tile (onboarding, features, places) uses these, which wrap
+   instead of clipping; never set a word in .value or .value--hero. */
+.word       { font-size: min(22px, 24cqi); line-height: 1.15; font-weight: 600; letter-spacing: -.4px; overflow-wrap: anywhere; margin: 0; }
+.word--hero { font-size: min(34px, 18cqi); line-height: 1.12; letter-spacing: -1px; }
 .value small { font-size: .42em; font-weight: 600; letter-spacing: .6px; color: var(--secondary); }
 
 .t-display { font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -1px; margin: 0; }

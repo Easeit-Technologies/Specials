@@ -46,3 +46,11 @@ AI-generated bento UI gets them wrong.
 - **Opening a tile somewhere else.** Expanding into a modal or a new screen breaks the
   spell. Open it in place and let the neighbours move.
 - **Live content under the wave.** Counters and charts start once their tile has landed.
+
+## Type in tiles
+
+- **Words set as numbers.** "Create", "Welcome" or "Flow" in the 30/56 number sizes overflows a
+  1-column tile and gets clipped. Words use `.word` / `.word--hero` (Compose: `BentoType.Title`,
+  `BentoType.Display`), which wrap.
+- **Clipped text of any kind.** Tiles clip their content by design, so oversized text is cut off
+  silently. Check every tile at 390 px wide.

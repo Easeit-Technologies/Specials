@@ -15,6 +15,7 @@ Go through every line before handing back a screen.
 - [ ] Tile padding 16 (full-bleed maps and photos inset their text 12–16 on a chip or scrim).
 - [ ] Each tile: an 11/600 UPPERCASE label, one big number (30 or 56 /600, tabular), one visual.
 - [ ] Layouts adapt to the span the tile actually got (1×1, 2×1, 1×2, 2×2, open).
+- [ ] At 390 px wide no text is clipped in any tile: numbers use the number sizes, words use `.word` sizes and wrap, labels truncate with an ellipsis.
 
 ## Motion
 - [ ] Wave: ordered by distance from an origin (top-left first time, tap point on refresh,
