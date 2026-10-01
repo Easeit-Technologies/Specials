@@ -87,6 +87,17 @@ motion, and writes `browser.json` with individual assertions and limitations.
 It does not fix the generated pages. Generation and bundle hashes guard against
 quietly changing a candidate before checking it.
 
+## Measure contrast
+
+```sh
+python3 tools/bundle-eval/evaluate.py contrast build/bundle-eval/my-run
+```
+
+Renders each generated screen at 390×844 with reduced motion, hides the text, and scores every
+text element against the pixels behind it (WCAG ratio, 10th percentile per text box). Results
+go to `contrast.json` and the report. It found the glass contrast flaw the browser checks
+missed. Low values are leads for review: a ring or stroke crossing a text box can pull one down.
+
 ## View and review
 
 ```sh

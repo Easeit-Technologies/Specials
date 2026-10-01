@@ -238,6 +238,16 @@ def check(args):
     return 0 if results and all(results) else 1
 
 
+def contrast(args):
+    """Measure every text element against what renders behind it (leads for visual review)."""
+    run = args.run.resolve()
+    for folder in folders(run):
+        if json.loads((folder / 'generation.json').read_text())['status'] == 'generated':
+            print(f'{folder.parent.name}/{folder.name}: ', end='', flush=True)
+            subprocess.run([args.node, str(HERE / 'contrast_audit.cjs'), str(folder)])
+    report(run)
+
+
 def report(run):
     run = run.resolve()
     meta = json.loads((run / 'run.json').read_text())
@@ -248,9 +258,11 @@ def report(run):
         generation = json.loads((folder / 'generation.json').read_text())
         browser = json.loads((folder / 'browser.json').read_text()) if (folder / 'browser.json').exists() else {'status': 'not run'}
         review = json.loads((folder / 'review.json').read_text()) if (folder / 'review.json').exists() else {'status': 'unreviewed'}
+        audit = json.loads((folder / 'contrast.json').read_text()) if (folder / 'contrast.json').exists() else None
+        contrast_note = f"{audit['below']} of {audit['measured']} text elements below AA" if audit else 'not measured'
         relative = folder.relative_to(run).as_posix()
         generated = generation['status'] == 'generated'
-        row = {'style': case['style'], 'case': case['id'], 'generation': generation['status'], 'browser': browser['status'], 'visual_review': review['status'], 'bundle_unchanged': generation.get('bundle_unchanged')}
+        row = {'style': case['style'], 'case': case['id'], 'generation': generation['status'], 'browser': browser['status'], 'contrast_below_aa': audit and audit['below'], 'visual_review': review['status'], 'bundle_unchanged': generation.get('bundle_unchanged')}
         rows.append(row)
         screenshots = sorted((folder / 'screenshots').glob('*.png')) if (folder / 'screenshots').exists() else []
         images = ''.join(f'<figure><img loading="lazy" src="{escape(p.relative_to(run).as_posix())}" alt="{escape(p.stem)}"><figcaption>{escape(p.stem)}</figcaption></figure>' for p in screenshots)
@@ -259,7 +271,7 @@ def report(run):
         notes = escape(str(review.get('notes', 'Visual fidelity has not been reviewed. Functional success is not a design-quality score.')))
         links = f'<a href="{relative}/project/index.html">Open generated screen</a>' if generated else '<span>No completed screen</span>'
         cards.append(f'''<article><p class="eyebrow">{escape(case['id'])} · v{escape(case['bundle_version'])}</p><h2>{escape(case['style_name'])}</h2>
-<p class="status">Generation: {escape(generation['status'])} · Browser: {escape(browser['status'])} · Review: {escape(review['status'])}</p>
+<p class="status">Generation: {escape(generation['status'])} · Browser: {escape(browser['status'])} · Contrast: {escape(contrast_note)} · Review: {escape(review['status'])}</p>
 <div class="links">{links}<a href="{relative}/project/bundle/reference/showcase.png">Style reference</a><a href="{relative}/prompt.txt">Exact prompt</a><a href="{relative}/case.json">Snapshot metadata</a></div>
 {evidence}<p>{notes}</p><div class="screens">{images}</div></article>''')
     write_json(run / 'summary.json', {'run': meta, 'cases': rows, 'limitations': ['No control group or statistical quality claim.', 'Visual review is separate from browser assertions.', 'Generated code has not been manually repaired.', 'Web transfer only; native Compose generation is not assessed.']})
@@ -292,6 +304,9 @@ def main():
     p = sub.add_parser('check')
     p.add_argument('run', type=Path)
     p.add_argument('--node', default='node')
+    p = sub.add_parser('contrast')
+    p.add_argument('run', type=Path)
+    p.add_argument('--node', default='node')
     p = sub.add_parser('report')
     p.add_argument('run', type=Path)
     args = parser.parse_args()
@@ -306,6 +321,8 @@ def main():
             record(args)
         elif args.command == 'check':
             return check(args)
+        elif args.command == 'contrast':
+            contrast(args)
         else:
             report(args.run)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:

@@ -55,5 +55,20 @@ class CheckerFixtures(unittest.TestCase):
         self.assertEqual((status, failed), ('passed', set()))
 
 
+@unittest.skipUnless(playwright_available(), 'needs node, Playwright (NODE_PATH) and Chrome')
+class ContrastAudit(unittest.TestCase):
+    def audit(self, name):
+        with tempfile.TemporaryDirectory() as tmp:
+            case = Path(tmp) / name
+            shutil.copytree(HERE / 'fixtures' / name, case)
+            subprocess.run(['node', str(HERE / 'contrast_audit.cjs'), str(case)], capture_output=True, timeout=120, check=True)
+            return json.loads((case / 'contrast.json').read_text())
+
+    def test_pale_text_is_reported_and_dark_text_is_not(self):
+        result = self.audit('low-contrast')
+        self.assertEqual((result['measured'], result['below']), (2, 1))
+        self.assertIn('Pale grey', result['lowest'][0]['text'])
+
+
 if __name__ == '__main__':
     unittest.main()
