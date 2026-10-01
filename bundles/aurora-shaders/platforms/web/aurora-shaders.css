@@ -61,6 +61,9 @@
   --shimmer-turn: 6s;
 }
 
+/* Elements marked hidden stay hidden, even when a component class sets display. */
+[hidden] { display: none !important; }
+
 /* ---------- Page and backdrop ---------- */
 
 .shader-page {

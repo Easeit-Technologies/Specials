@@ -47,6 +47,9 @@
   --collapse: 0;
 }
 
+/* Elements marked hidden stay hidden, even when a component class sets display. */
+[hidden] { display: none !important; }
+
 /* ---------- Page ---------- */
 
 .kinetic-page {

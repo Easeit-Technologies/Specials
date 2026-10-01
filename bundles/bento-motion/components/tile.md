@@ -12,9 +12,11 @@ A flat rounded fill holding one idea: a number, a place, a song.
 - **Nothing clips.** Every line of text fits its tile at the narrowest layout (390 px phone).
   Numbers use the number sizes (30, or 56 in 2×2), which shrink with the tile on the web
   (`.value` is `min(30px, 35cqi)`). **Words are not numbers:** a word-led tile uses `.word`
-  (22, wraps) or `.word--hero` (34, 2×2 only). A 1×1 tile holds a number or one short word
-  (5 letters at most); longer words need a tile two columns wide. and Compose uses `BentoType.Title` or
-  `BentoType.Display`. Labels stay on one line and truncate with an ellipsis.
+  (22, wraps between words) or `.word--hero` (34, 2×2 only); Compose uses `BentoType.Title` or
+  `BentoType.Display`. A 1×1 tile holds a number or one short word (5 letters at most), which
+  `.word` sizes to fit on one line at phone width; longer words need a tile two columns wide.
+  A word must never break across lines inside a 1×1 tile. Labels stay on one line and
+  truncate with an ellipsis.
 - The layout adapts to the span the tile actually got: 1×1 shows the number only; 2×1 puts a
   visual beside the number; 1×2 stacks it below; 2×2 uses the 56 hero number; open adds
   detail (a chart with axis labels, a stats row, controls). Swap layouts with a 240 ms crossfade.

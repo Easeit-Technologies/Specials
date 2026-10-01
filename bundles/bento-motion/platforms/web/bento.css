@@ -52,6 +52,9 @@
   --detail-fade: 240ms;
 }
 
+/* Elements marked hidden stay hidden, even when a component class sets display. */
+[hidden] { display: none !important; }
+
 /* ---------- Page ---------- */
 
 .bento-page {
@@ -145,7 +148,7 @@
 
 /* Words are not numbers. A word-led tile (onboarding, features, places) uses these, which wrap
    instead of clipping; never set a word in .value or .value--hero. */
-.word       { font-size: min(22px, 24cqi); line-height: 1.15; font-weight: 600; letter-spacing: -.4px; overflow-wrap: anywhere; margin: 0; }
+.word       { font-size: min(22px, 19cqi); line-height: 1.15; font-weight: 600; letter-spacing: -.4px; overflow-wrap: anywhere; margin: 0; }
 .word--hero { font-size: min(34px, 18cqi); line-height: 1.12; letter-spacing: -1px; }
 .value small { font-size: .42em; font-weight: 600; letter-spacing: .6px; color: var(--secondary); }
 

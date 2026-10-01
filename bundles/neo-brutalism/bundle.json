@@ -1,7 +1,7 @@
 {
   "id": "neo-brutalism",
   "name": "Neo-brutalism",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "summary": "Loud colour, hard shadows, no apologies.",
   "compose": {
     "sourcePackage": "com.easit.special",

@@ -63,6 +63,9 @@
   --stagger: 60ms;
 }
 
+/* Elements marked hidden stay hidden, even when a component class sets display. */
+[hidden] { display: none !important; }
+
 /* ---------- The table ---------- */
 
 .clay-page {

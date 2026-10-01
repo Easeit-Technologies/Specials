@@ -102,6 +102,9 @@ async function contract(page, id, prefix) {
     const readTitle = () => page.evaluate(() => { const e = document.querySelector('[data-testid="step-title"]'); return (e?.getAttribute('aria-label') || e?.innerText || '').replace(/\s+/g, ' ').trim(); });
     const titleIs = (expected, equal) => page.waitForFunction(([expected, equal]) => { const e = document.querySelector('[data-testid="step-title"]'); const t = (e?.getAttribute('aria-label') || e?.innerText || '').replace(/\s+/g, ' ').trim(); return equal ? t === expected : !!t && t !== expected; }, [expected, equal]);
     const first = await readTitle();
+    const back = hook('back');
+    const backOnStepOne = await back.count() === 0 || await back.evaluate(e => e.disabled || e.getAttribute('aria-disabled') === 'true' || !e.getClientRects().length);
+    check(`${prefix}: back unavailable on step one`, backOnStepOne, 'Back must be absent, hidden or disabled on the first step');
     await hook('next').click();
     await titleIs(first, false);
     const second = await readTitle();
