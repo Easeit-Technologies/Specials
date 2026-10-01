@@ -51,14 +51,66 @@ Reference on the left, other model in the middle, Claude on the right (phone wid
 
 ## Limits
 
-- One sample per model per case, with no control group and no statistics. This finds defects;
+- One sample per model per case (the full matrix is Claude only), with no control group and no statistics. This finds defects;
   it does not measure quality rates.
-- The generated screens were checked against bundle 0.1.0. The 0.1.1 fixes are verified on our
-  own reference pages, not yet by fresh generations.
+- The first six screens were generated from bundle 0.1.0. Later screens used newer bundles, and
+  three of those fixes have been confirmed in fresh output (see the full matrix). The fixes made
+  after the full matrix are confirmed on our reference pages and on copies of the affected
+  screens, with fresh generations in progress.
 - Web only. Compose generation from the bundles has not been evaluated.
+
+## Full matrix (Claude, all 18 screens)
+
+Every style was then generated for all three screens by Claude Sonnet 5 subagents, a few at a
+time and from the newest bundle available at the time. Each screen is the latest sample for
+that style and screen. **16 of 18 passed every automated check** on the first output. Both
+failures traced to bundle bugs that are now fixed.
+
+![All 18 generated screens beside each style's reference](all-18.jpg)
+
+| Style | Login | Settings | Onboarding |
+|---|---|---|---|
+| Glassmorphism | ✅ 84/84 · contrast 1/7 *(0.1.1)* | ✅ 78/78 · 1/16 | ✅ 76/76 · 3/13 *(0.1.3)* |
+| Neo-brutalism | ✅ 84/84 · 0/9 | ✅ 78/78 · 0/15 | ✅ 76/76 · 0/17 |
+| Kinetic type | ✅ 84/84 · 0/28 | ✅ 78/78 · 0/31 | ✅ 76/76 · 0/36 |
+| Aurora shaders | ✅ 84/84 · 0/7 | ✅ 78/78 · 0/13 | ✅ 76/76 · 0/18 |
+| Claymorphism | ✅ 84/84 · 0/8 | ✅ 78/78 · 0/12 | ❌ 72/76 · 0/16 *(0.1.1)* |
+| Bento motion | ✅ 84/84 · 0/12 | ✅ 78/78 · 0/15 | ❌ 72/76 · 0/21 *(0.1.1)* |
+
+"Contrast n/m" is text elements below WCAG AA out of those measured, by the new contrast audit
+(10th-percentile background per text range, phone width, reduced motion). Italic versions are the
+bundle a sample was generated from, when an earlier fix has since replaced it.
+
+### Bundle fixes these screens produced
+
+| Bundle | Version | Found by | Fix |
+|---|---|---|---|
+| Glassmorphism | 0.1.2 | Login from 0.1.1: eyebrow caption 3.84:1 | Sheen softened from 22% to 12% white; captions sit under it |
+| Glassmorphism | 0.1.4 | Onboarding: caption and status on the bare aurora at 3:1 | Top veil on the backdrop, tertiary text 86%, rule: small text lives on glass |
+| Claymorphism | 0.1.2 | Onboarding: the sphere blob kept floating under reduced motion | Its own animation shorthand overrode the pause; the sphere is now paused too |
+| Bento motion | 0.1.2 | Onboarding: 5-letter words broke mid-word in 1×1 tiles | `.word` sized to fit one line in a phone-width 1×1 tile |
+| All six | patch | Bento onboarding: Back showed on step one despite `hidden` | `[hidden] { display: none !important }` in every bundle |
+
+Fixes confirmed in fresh output: kinetic spaces and fit (a two-word display line kept its space
+and fit exactly), bento tiles no longer clip text, glass login contrast fell from 7/7 to 1/7
+below AA, and the remaining caption led to the 0.1.2 sheen fix.
+
+### Harness changes
+
+- **Contrast audit** (`evaluate.py contrast`) measures every text element against what renders
+  behind it. It found the glass flaws the browser checks could not. It reads outlined text by
+  its stroke and skips text that is off-screen or covered.
+- **Checker corrections:**
+  - Horizontal overflow fails only if the page can actually scroll sideways.
+  - Reduced motion allows press and toggle feedback the checker itself caused.
+  - Layout is measured after entrances settle.
+  - Onboarding now also checks that Back is unavailable on step one.
+- **Fixture pages:** six broken ones must fail and one correct one must pass, so a checker
+  change can't quietly pass bad screens or fail good ones.
 
 ## Next run
 
-Regenerate the three fixed cases (glass, kinetic, bento) from 0.1.1 to confirm the fixes
-reach generated output. Then cover the remaining twelve style and screen combinations, a few
-at a time to stay within usage limits.
+- Regenerate the three onboarding screens whose fixes came after they were generated (glass
+  0.1.4, clay 0.1.2, bento 0.1.2). This is in progress.
+- Run a second model over the full matrix, for cross-model evidence.
+- Generate Compose screens from the bundles, not just web.
