@@ -46,3 +46,14 @@ the user explicitly restricted Supabase work to local code until reconnecting th
 own account. Prepare browser PKCE account flows, profiles and saved-style ownership
 schema without remote mutations. No accounts are advertised as working until real
 Auth/schema/email integration is verified. Public downloads remain open.
+
+## 2026-10-01 · Supabase activation on the owner's project
+
+The owner reconnected their own Supabase account; the MCP showed only project
+`nbeplophztgvxhsbhmar` (Special) in "Daniel's Org", empty. With explicit authorization,
+the declarative accounts schema was applied verbatim as the first migration and the
+applied SQL kept in `special_web/supabase/migrations/`. The rollback-only RLS script ran
+once on the empty project; it must not run against production once real users exist.
+The site uses the `sb_publishable_` key only (no legacy anon JWT, no secret keys), set in
+a git-ignored `.env.production`. Accounts are not advertised until Auth URLs, deployment,
+a real-user round trip and custom SMTP are done.

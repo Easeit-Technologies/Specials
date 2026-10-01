@@ -1,6 +1,6 @@
 # Status and backlog
 
-*Last updated 2026-10-01 (iteration 013). Run `tools/handoff_status.sh` for the live repo state.*
+*Last updated 2026-10-01 (iteration 014). Run `tools/handoff_status.sh` for the live repo state.*
 
 ## Done
 
@@ -57,24 +57,26 @@
 
 ## In progress
 
-Cloudflare hosting is deployed; website accounts/profile/saved-library code is prepared
-locally, verified and committed in special_web (e08b819). Live checks pass across
-32 desktop/phone routes; nine unit tests, eight mocked account flow groups and one
-local PostgreSQL policy test pass. Account activation remains pending the owner's project.
-Public URL: https://special-web.olaoluwa-special.workers.dev/.
+**Iteration 014: Supabase activation.** The owner reconnected their account. Project
+`nbeplophztgvxhsbhmar` (Special) is verified and has website migration
+`20261001181148_special_accounts` applied; RLS verified on the real project with full
+rollback, advisors clean. The website build with public settings passes check/test/build
+but is **not deployed**: production still shows the coming-soon account state.
 
-The Supabase MCP accesses DafeDeScribe, not expected project nbeplophztgvxhsbhmar.
-User explicitly instructed: no direct Supabase setup; write local code until reconnecting
-their own account. Only organization/project lists were read. No remote project,
-schema, Auth setting or user was changed. Account pages remain comingsoon/disabled.
+Outstanding, in order:
+1. Auth Site URL and callback redirect URLs (the MCP can't set them; the owner signs in to
+   the dashboard or sets them directly). Values are in iteration 014.
+2. A deploy path: the current Cloudflare connector has no deploy tools and wrangler is not
+   installed. Then redeploy and test a real account round trip.
+3. Custom SMTP before advertising accounts.
 
 Android/bundle source unchanged. Existing untracked evaluator __pycache__ remains local.
-No push authorized. Website origin now points to github.com/Olaoluwa99/spacial_web.git.
+No push authorized. Website origin: github.com/Olaoluwa99/spacial_web.git.
 
 ## Backlog (suggested order)
 
-**Current priority:** reconnect and verify the owner's Supabase project, then activate
-accounts after authorization. Local implementation and hosting are complete.
+**Current priority:** finish account activation (Auth URLs, deploy path, real-user test,
+SMTP). The database is live; hosting and account code are complete.
 Compose evaluation and the other items below remain planned follow-ups.
 
 1. **Push `master` to `origin`.** `origin/master` stops at `eb9c497` (2026-09-30); everything
@@ -88,10 +90,8 @@ Compose evaluation and the other items below remain planned follow-ups.
    output has been evaluated.
 4. **Website hosting:** Cloudflare Workers Static Assets is deployed. Add a custom domain
    and automated builds when requested; public downloads remain available without accounts.
-5. **Accounts activation:** website code and declarative profiles/saved_styles schema are
-   prepared. Reconnect the owner's Supabase MCP, verify project nbeplophztgvxhsbhmar,
-   reconcile/generate a narrow migration, configure Auth/email/redirects, test real users
-   and redeploy with public environment settings. No remote changes until authorized.
+5. **Accounts activation:** schema applied and verified on nbeplophztgvxhsbhmar. Remaining:
+   Auth Site/redirect URLs, redeploy with public settings, real-user test, custom SMTP.
 6. **AI features:** "describe it → generate the motion" in the playground, design critique,
    and a lesson tutor.
 7. **Bundle delivery:** "send to desktop", and a CLI (`npx special add <style>`).
