@@ -56,8 +56,16 @@ fun AuroraBackground(
                         blendMode = BlendMode.Screen,
                     )
                 }
-                // Settle the lower edge so floating controls read clearly.
-                drawRect(Brush.verticalGradient(0.6f to Color.Transparent, 1f to base.copy(alpha = 0.55f)))
+                // Veil the top, where headers sit outside any pane, and settle the lower edge so
+                // floating controls read clearly.
+                drawRect(
+                    Brush.verticalGradient(
+                        0f to base.copy(alpha = GlassMotion.BackdropTopVeil),
+                        GlassMotion.BackdropTopVeilExtent to Color.Transparent,
+                        0.6f to Color.Transparent,
+                        1f to base.copy(alpha = 0.55f),
+                    ),
+                )
             },
     )
 }

@@ -11,6 +11,7 @@ const report = { status: 'error', checks: [], screenshots: [], errors: [], limit
   'Under reduced motion only movement counts as a violation (transform, position, offset paths, scrolling backgrounds) when it loops or runs over 150 ms. Colour, opacity, blur and shadow changes are allowed.',
   'Motion coverage uses prefers-reduced-motion OS emulation only; no CSS or screenshot animation disabling is injected.',
   'Layout, focus and screenshots are taken after finite entrance animations settle (up to 2.5 s); overflow that exists only mid-entrance is not reported.',
+  'Reduced motion is checked at load and again after interactions settle; brief feedback for a press or toggle the checker itself made is allowed, as every bundle specifies.',
   'Interaction checks exercise demo contracts only, not authentication security or comprehensive application correctness.'
 ] };
 let server, browser, caseDir, finishing = false;
@@ -133,10 +134,16 @@ async function inspect(page, prefix) {
     const visible = e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
     const controls = [...document.querySelectorAll('input:not([type="hidden"]),button,[role="button"]')].filter(visible);
     const name = e => (e.getAttribute('aria-labelledby') || '').split(/\s+/).map(id => document.getElementById(id)?.textContent || '').join(' ').trim() || e.getAttribute('aria-label')?.trim() || [...(e.labels || [])].map(l => l.textContent).join(' ').trim() || (e.matches('button,[role="button"]') ? e.textContent.trim() || e.querySelector('img[alt]')?.alt : '') || (e.matches('input[type="submit"],input[type="reset"]') ? e.value || (e.type === 'submit' ? 'Submit' : 'Reset') : '') || e.getAttribute('title')?.trim();
-    return { count: controls.length, unnamed: controls.filter(e => !name(e)).map(e => e.outerHTML.slice(0, 250)), width: innerWidth, documentWidth: Math.max(document.documentElement.scrollWidth, document.body?.scrollWidth || 0) };
+    // Wide content is only a defect if the user can scroll to it. The viewport takes overflow-x
+    // from the root, or from the body when the root leaves it visible (CSS overflow propagation).
+    const rootX = getComputedStyle(document.documentElement).overflowX;
+    const viewportX = rootX === 'visible' && document.body ? getComputedStyle(document.body).overflowX : rootX;
+    const documentWidth = Math.max(document.documentElement.scrollWidth, document.body?.scrollWidth || 0);
+    const scrollable = documentWidth > innerWidth + 1 && !['hidden', 'clip'].includes(viewportX);
+    return { count: controls.length, unnamed: controls.filter(e => !name(e)).map(e => e.outerHTML.slice(0, 250)), width: innerWidth, documentWidth, viewportX, scrollable };
   });
   check(`${prefix}: accessible names (heuristic)`, audit.unnamed.length === 0, JSON.stringify(audit));
-  check(`${prefix}: horizontal overflow`, audit.documentWidth <= audit.width + 1, `${audit.documentWidth}px document / ${audit.width}px viewport`);
+  check(`${prefix}: horizontal overflow`, !audit.scrollable, `${audit.scrollable ? 'Page scrolls sideways' : 'No sideways scroll'}; ${audit.documentWidth}px content / ${audit.width}px viewport; viewport overflow-x ${audit.viewportX}`);
   await page.evaluate(() => {
     const style = e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.boxShadow, s.borderColor, s.backgroundColor]; };
     window.__focusStyles = new Map([...document.querySelectorAll('*')].map(e => [e, style(e)]));
@@ -218,7 +225,10 @@ async function main() {
       const screenshot = `screenshots/${prefix}.png`;
       await page.screenshot({ path: path.join(caseDir, screenshot), fullPage: true, timeout: 15000 }); report.screenshots.push(screenshot);
       await contract(page, spec.id, prefix);
-      await page.waitForTimeout(200);
+      // Press feedback from the last click is allowed; what must not happen is motion that keeps going.
+      await settle(page);
+      await page.evaluate(() => { window.__motionEvidence.clear(); window.__motionViolations = 0; window.__motionSamples = 0; });
+      await page.waitForTimeout(300);
       await motionCheck(page, `${prefix}: after interactions`, reduced);
     } catch (e) { check(`${prefix}: execution`, false, message(e)); faults.push(message(e)); }
     finally {

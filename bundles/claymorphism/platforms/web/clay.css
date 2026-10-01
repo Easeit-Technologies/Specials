@@ -397,7 +397,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pop { animation: none; }
-  .blob::before, .blob__body { animation-play-state: paused; }
+  /* Listed with the sphere variant too: its own animation shorthand would otherwise resume play. */
+  .blob::before, .blob__body, .blob--sphere .blob__body { animation-play-state: paused; }
   .press, .press:active, .press.is-pressed, .toggle__knob, .slider__thumb, .well-button {
     transition-timing-function: ease-out;
     transition-duration: 160ms;

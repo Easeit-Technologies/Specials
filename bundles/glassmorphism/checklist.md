@@ -22,7 +22,8 @@ Go through every line before handing back a screen.
 - [ ] Reduced motion: no entrance movement and a frozen backdrop. Press feedback still works.
 
 ## Accessibility
-- [ ] All text is at least 4.5:1 against the *brightest* part of the backdrop it can drift over. The shade and 90/82% text levels give this for the house aurora; brighter backdrops need a stronger shade, never a stronger white frost.
+- [ ] Only the title and one-line intro sit on the bare backdrop (in the veiled top third); every caption, status and helper line is inside a pane or on a fill.
+- [ ] All text is at least 4.5:1 against the *brightest* part of the backdrop it can drift over. The shade, the top veil and the 90/86% text levels give this for the house aurora; brighter backdrops need a stronger shade, never a stronger white frost.
 - [ ] Touch targets are at least 48 × 48, including icon buttons and chips (36 tall visually, 48 hit area).
 - [ ] Icon-only buttons have content descriptions / `aria-label`.
 - [ ] Meaning never relies on translucency or colour alone.

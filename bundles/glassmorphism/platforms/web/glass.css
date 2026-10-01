@@ -18,7 +18,7 @@
 
   --content-primary: rgb(255 255 255 / 1);
   --content-secondary: rgb(255 255 255 / .90);
-  --content-tertiary: rgb(255 255 255 / .82);
+  --content-tertiary: rgb(255 255 255 / .86);
 
   --glass-blur: 24px;
   --glass-saturation: 160%;
@@ -105,7 +105,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 60%, color-mix(in srgb, var(--glass-base) 55%, transparent));
+  /* Veil the top third, where headers sit on the backdrop, and settle the bottom under floating controls. */
+  background: linear-gradient(color-mix(in srgb, var(--glass-base) 65%, transparent), transparent 35%, transparent 60%, color-mix(in srgb, var(--glass-base) 55%, transparent));
 }
 
 @keyframes glass-bx { from { --bx: -1; } to { --bx: 1; } }

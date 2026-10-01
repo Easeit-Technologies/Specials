@@ -50,6 +50,11 @@ class CheckerFixtures(unittest.TestCase):
         self.assertEqual(status, 'failed')
         self.assertIn('mobile-motion: enabled preference: reduced motion'.split(': ', 1)[1], failed)
 
+    def test_page_that_scrolls_sideways_fails(self):
+        status, failed = self.run_fixture('scrolls-sideways')
+        self.assertEqual(status, 'failed')
+        self.assertIn('horizontal overflow', failed)
+
     def test_correct_page_passes(self):
         status, failed = self.run_fixture('well-behaved')
         self.assertEqual((status, failed), ('passed', set()))

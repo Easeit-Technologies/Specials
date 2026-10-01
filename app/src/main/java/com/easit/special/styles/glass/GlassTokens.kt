@@ -24,7 +24,7 @@ object GlassColors {
     val ContentPrimary = Color.White
     // High enough to stay readable over the brightest point the aurora can drift to.
     val ContentSecondary = Color.White.copy(alpha = 0.90f)
-    val ContentTertiary = Color.White.copy(alpha = 0.82f)
+    val ContentTertiary = Color.White.copy(alpha = 0.86f)
     val Accent = Color(0xFF7DD3FC)
 }
 
@@ -128,6 +128,11 @@ object GlassMotion {
 
     /** Peak opacity of each aurora blob. Higher washes the panes out and text loses contrast. */
     const val BackdropIntensity = 0.70f
+
+    /** Night veil over the top of the backdrop, where headers sit outside any pane. */
+    const val BackdropTopVeil = 0.65f
+    /** How far down the screen the top veil fades out (fraction of height). */
+    const val BackdropTopVeilExtent = 0.35f
 }
 
 object GlassType {

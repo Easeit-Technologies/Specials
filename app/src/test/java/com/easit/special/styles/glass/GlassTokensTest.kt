@@ -91,5 +91,8 @@ class GlassTokensTest {
         assertEquals(entrance.getJSONObject("from").getDouble("scale"), GlassMotion.EnterScale.toDouble(), 0.001)
         assertEquals(t.motion.getJSONObject("backdrop").getDouble("loopSeconds"), GlassMotion.BackdropLoopSeconds.toDouble(), 0.001)
         assertEquals(t.motion.getJSONObject("backdrop").getDouble("intensity"), GlassMotion.BackdropIntensity.toDouble(), 0.001)
+        val veil = t.motion.getJSONObject("backdrop").getJSONObject("topVeil")
+        assertEquals(veil.getDouble("opacity"), GlassMotion.BackdropTopVeil.toDouble(), 0.001)
+        assertEquals(veil.getDouble("extent"), GlassMotion.BackdropTopVeilExtent.toDouble(), 0.001)
     }
 }

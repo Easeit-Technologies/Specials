@@ -23,7 +23,9 @@ AI-generated glass UI gets them wrong.
 - **A bright sheen.** The top-left corner is where eyebrow captions live. A sheen above 12%
   white pushes them under 4.5:1 over the brightest blobs.
 - **Frost above 20%.** The pane turns milky and you lose the colour behind.
-- **Faint text.** Secondary and tertiary are 90% and 82% white. The 72% / 48% of typical glass
+- **Captions or status text on the bare aurora.** Outside a pane nothing protects small text
+  from the brightest blob drifting behind it. Measured at 3:1 in a generated onboarding.
+- **Faint text.** Secondary and tertiary are 90% and 86% white. The 72% / 48% of typical glass
   kits fails contrast the moment a bright colour drifts behind the pane.
   Stay at 16% → 6% unless a pane sits over the brightest blob, and even then 20% at most.
 - **A solid or outer border.** The edge is a 1px *inner* stroke with a light-to-dim

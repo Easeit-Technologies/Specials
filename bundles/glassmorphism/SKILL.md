@@ -25,7 +25,7 @@ approximate them.** When unsure, copy what the reference screen does.
 | `platforms/web/` | `glass.css` (variables + classes) and React components |
 | `reference/` | Screenshots rendered from the reference implementation |
 
-## The five rules
+## The six rules
 
 1. **Vivid, moving backdrop, always.** Every glass screen sits on the aurora
    (`backdrop.*` colours on `base`, blend `screen`, 24 s loop). Glass over a flat
@@ -37,10 +37,13 @@ approximate them.** When unsure, copy what the reference screen does.
 3. **Paint every pane in the same order:** shadow → blurred + saturated backdrop
    → shade → frost gradient → top-left sheen → grain → inner edge stroke → content.
    Skipping the saturation boost, the shade or the edge light is the most common mistake.
-4. **Content is solid.** Text and icons are opaque white at 100 / 90 / 82 %
+4. **Content is solid.** Text and icons are opaque white at 100 / 90 / 86 %
    (`content.primary/secondary/tertiary`), which keeps 4.5:1 over the brightest aurora. Never make text translucent to "match"
    the glass. Only glass is translucent.
-5. **Everything moves on springs.** Entrances stagger 60 ms in reading order.
+5. **Small text lives on glass.** Only the screen title and its one-line intro may sit on the bare
+   backdrop, in the veiled top third. Captions, status lines, progress labels and helper text go
+   inside a pane or on a fill. Text on artwork (avatars, covers) needs its own dark scrim.
+6. **Everything moves on springs.** Entrances stagger 60 ms in reading order.
    Presses scale to 0.96 and brighten. Selections slide a lens between items.
    Use the `motion.json` springs, not default tweens.
 

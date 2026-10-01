@@ -41,10 +41,14 @@ server.listen(0, '127.0.0.1', async () => {
         const nodes = [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
         range.setStartBefore(nodes[0]); range.setEndAfter(nodes[nodes.length - 1]);
         const r = range.getBoundingClientRect();
-        return { text: e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40), x: r.x, y: r.y, w: r.width, h: r.height, color: s.color, opacity: +s.opacity, size: parseFloat(s.fontSize), weight: +s.fontWeight };
+        // Outlined display text has a transparent fill; its stroke is what people read.
+        const stroked = parseFloat(s.webkitTextStrokeWidth) > 0 && /rgba\([^)]*,\s*0\)|transparent/.test(s.webkitTextFillColor || s.color);
+        // Clip to the viewport: marquee copies scrolled off-screen are not on screen.
+        const x0 = Math.max(0, r.x), x1 = Math.min(innerWidth, r.right);
+        return { text: e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40), x: x0, y: r.y, w: x1 - x0, h: r.height, color: stroked ? s.webkitTextStrokeColor : s.color, opacity: +s.opacity, size: parseFloat(s.fontSize), weight: +s.fontWeight };
       })
       .filter(t => t.w > 2 && t.h > 2 && t.y >= 0 && t.y + t.h <= innerHeight && t.opacity > 0));
-    await page.addStyleTag({ content: '* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important } ::placeholder { color: transparent !important }' });
+    await page.addStyleTag({ content: '* { color: transparent !important; -webkit-text-fill-color: transparent !important; -webkit-text-stroke-color: transparent !important; text-shadow: none !important; caret-color: transparent !important } ::placeholder { color: transparent !important }' });
     await page.waitForTimeout(100);
     const shot = (await page.screenshot()).toString('base64');
     const elements = await page.evaluate(async ({ shot, texts }) => {

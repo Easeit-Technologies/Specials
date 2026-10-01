@@ -105,7 +105,12 @@
     ],
     "path": "center.x = w * (0.5 + 0.42 * sin(2π(t/loop * speedX + phaseX))); center.y = h * (0.45 + 0.34 * cos(2π(t/loop * speedY + phaseY))); radius = max(w,h) * (radius + 0.06 * sin(2π(2t/loop + phaseX)))",
     "blend": "screen",
-    "intensity": 0.7
+    "intensity": 0.7,
+    "topVeil": {
+      "opacity": 0.65,
+      "extent": 0.35,
+      "use": "Night (#070b1a) gradient from the top edge, gone by 35% of the height, so headers on the bare backdrop stay readable."
+    }
   },
   "reducedMotion": {
     "use": "When the OS asks for reduced motion.",
