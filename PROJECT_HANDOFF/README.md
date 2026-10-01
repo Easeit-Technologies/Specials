@@ -25,15 +25,15 @@ tools/handoff_status.sh
 
 ## Snapshot
 
-*Last updated 2026-10-01, iteration 008 completed; checker and evidence committed as
-`b39efd8`. Run the status script for the current HEAD.*
+*Last updated 2026-10-01, iteration 009 completed: Bento restoration/content protection, Glass checklist
+correction and the second full web matrix. Run the status script for the current HEAD.*
 
 - **App:** six style lessons (glass, brutalism, kinetic type, aurora shaders, clay, bento), a
   home catalogue, an in-app bundle browser and share sheet, and Motion Playground v1.
   Builds offline, and 53 unit tests pass.
 - **Bundles:** six AI bundles with Compose and web code and reference screenshots. All six
-  were evaluated across 18 generated screens. The checker was calibrated against 30 archived
-  outputs; known defects have patches, with fresh Bento confirmation still to do.
+  were evaluated in two full 18-screen web runs. The second run has 16 browser passes and
+  14 visual acceptances. Bento and Glass are 0.1.5; confirmations and limits are documented.
 - **Not yet:** website, backend and accounts, AI features, payments. `origin/master` is behind
   (at `eb9c497`), so push before switching machines.
 
@@ -49,6 +49,7 @@ tools/handoff_status.sh
 | 006 | 2026-10-01 | [First bundle evaluation; checker calibrated; bundles 0.1.1](iterations/006-first-evaluation.md) |
 | 007 | 2026-10-01 | [Full 18-screen matrix, contrast audit, Motion Playground v1](iterations/007-full-matrix-and-playground.md) |
 | 008 | 2026-10-01 | [Clipped-text check, bento margins, this handoff (completed)](iterations/008-clipped-text-and-handoff.md) |
+| 009 | 2026-10-01 | [Bento restoration and second full web matrix (completed)](iterations/009-bento-restoration-and-second-matrix.md) |
 
 ## Keeping this folder useful
 

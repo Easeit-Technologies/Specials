@@ -64,15 +64,15 @@ PROJECT_HANDOFF/              this folder
 - **Nesting depth:** brutal and clay use a CompositionLocal, so nested blocks automatically
   cast half the shadow.
 
-## Bundle versions (at iteration 008)
+## Bundle versions (at iteration 009)
 
 | Bundle | Version |
 |---|---|
-| glassmorphism | 0.1.4 |
+| glassmorphism | 0.1.5 |
 | neo-brutalism | 0.1.1 |
 | kinetic-type | 0.1.2 |
 | aurora-shaders | 0.1.1 |
 | claymorphism | 0.1.2 |
-| bento-motion | 0.1.3 |
+| bento-motion | 0.1.5 |
 
 `tools/handoff_status.sh` prints the live values.

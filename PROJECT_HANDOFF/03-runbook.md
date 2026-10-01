@@ -29,6 +29,8 @@ tests on a phone, and generated web screens are checked in headless Chrome.
 ## Bundles
 
 ```bash
+node tools/bundle-build/check-settings-restore.cjs       # Bento initial state and feedback
+node tools/bundle-build/check-tile-content.cjs           # Bento label height regression
 python3 tools/bundle-build/build.py glassmorphism        # → build/bundles/glassmorphism-<version>.zip
 tools/bundle-build/render-reference.sh glassmorphism     # re-render reference/showcase.png
 python3 -m http.server 8765 --directory bundles          # preview web: /<id>/platforms/web/example.html
