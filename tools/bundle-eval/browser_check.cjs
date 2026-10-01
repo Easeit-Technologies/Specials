@@ -88,6 +88,8 @@ async function contract(page, id, prefix) {
       changed[name] = !(await hook(name).isChecked()); await hook(name).setChecked(changed[name]);
     }
     if (changed['reduced-motion']) {
+      // Let the toggle's own feedback finish, then ask whether decorative motion keeps going.
+      await settle(page);
       await page.evaluate(() => { window.__motionEvidence.clear(); window.__motionViolations = 0; window.__motionSamples = 0; });
       await page.waitForTimeout(250); await motionCheck(page, `${prefix}: enabled preference`, true);
     }

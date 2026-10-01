@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Fixture: the Reduce motion setting does nothing</title>
+<style>.blob{width:20px;height:20px;background:pink;animation:bob 2s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(12px)}}@media (prefers-reduced-motion: reduce){.blob{animation:none}}button:focus-visible,input:focus-visible{outline:2px solid blue}</style>
+<div class="blob"></div>
+<label><input type="checkbox" data-testid="notifications"> Notifications</label>
+<label><input type="checkbox" data-testid="reduced-motion"> Reduce motion</label>
+<button data-testid="save" onclick="localStorage.setItem('p',JSON.stringify([...document.querySelectorAll('input')].map(i=>i.checked)));document.querySelector('[data-testid=status]').textContent='Saved'">Save changes</button>
+<p role="status" data-testid="status"></p>
+<script>JSON.parse(localStorage.getItem('p')||'[]').forEach((v,i)=>document.querySelectorAll('input')[i].checked=v)</script></html>

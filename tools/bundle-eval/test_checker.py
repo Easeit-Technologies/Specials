@@ -45,6 +45,11 @@ class CheckerFixtures(unittest.TestCase):
         status, _ = self.run_fixture('back-does-nothing')
         self.assertEqual(status, 'failed')
 
+    def test_reduce_motion_setting_that_changes_nothing_fails(self):
+        status, failed = self.run_fixture('reduce-toggle-ignored')
+        self.assertEqual(status, 'failed')
+        self.assertIn('mobile-motion: enabled preference: reduced motion'.split(': ', 1)[1], failed)
+
     def test_correct_page_passes(self):
         status, failed = self.run_fixture('well-behaved')
         self.assertEqual((status, failed), ('passed', set()))
