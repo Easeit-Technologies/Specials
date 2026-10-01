@@ -44,7 +44,7 @@ class AnatomyLayer(val name: String, val detail: (GlassStyle) -> String)
 val GlassAnatomy = listOf(
     AnatomyLayer("Backdrop") { "Vivid colour that moves" },
     AnatomyLayer("Blur + vibrancy") { "${it.blur.value.roundToInt()} dp · ${"%.1f".format(it.saturation)}× colour" },
-    AnatomyLayer("Frost") { "${(it.tintTop.alpha * 100).roundToInt()}% → ${(it.tintBottom.alpha * 100).roundToInt()}% white" },
+    AnatomyLayer("Shade + frost") { "${(it.shade.alpha * 100).roundToInt()}% night · ${(it.tintTop.alpha * 100).roundToInt()}% → ${(it.tintBottom.alpha * 100).roundToInt()}% white" },
     AnatomyLayer("Sheen + grain") { "Light from top-left · ${(it.grain * 100).roundToInt()}% noise" },
     AnatomyLayer("Edge light") { "${it.strokeWidth.value.roundToInt()} dp inner stroke" },
     AnatomyLayer("Content") { "Full-opacity text & icons" },
@@ -53,6 +53,7 @@ val GlassAnatomy = listOf(
 private val Bare = GlassStyle(
     blur = 0.dp,
     saturation = 1f,
+    shade = Color.Transparent,
     tintTop = Color.Transparent,
     tintBottom = Color.Transparent,
     highlight = Color.Transparent,
@@ -83,7 +84,7 @@ fun AnatomyView(style: GlassStyle, modifier: Modifier = Modifier) {
     val layerStyles = listOf(
         Bare,
         Bare.copy(blur = style.blur, saturation = style.saturation),
-        Bare.copy(tintTop = style.tintTop, tintBottom = style.tintBottom),
+        Bare.copy(shade = style.shade, tintTop = style.tintTop, tintBottom = style.tintBottom),
         Bare.copy(highlight = style.highlight, grain = style.grain),
         Bare.copy(strokeTop = style.strokeTop, strokeBottom = style.strokeBottom, strokeWidth = style.strokeWidth),
     )

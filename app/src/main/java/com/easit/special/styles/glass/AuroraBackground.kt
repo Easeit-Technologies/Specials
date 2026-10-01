@@ -45,8 +45,8 @@ fun AuroraBackground(
                     val radius = extent * (path.radius + 0.06f * sin(TAU * (loop * 2 + path.phaseX)))
                     drawCircle(
                         brush = Brush.radialGradient(
-                            0f to color.copy(alpha = 0.95f),
-                            0.45f to color.copy(alpha = 0.45f),
+                            0f to color.copy(alpha = GlassMotion.BackdropIntensity),
+                            0.45f to color.copy(alpha = 0.40f),
                             1f to color.copy(alpha = 0f),
                             center = center,
                             radius = radius,

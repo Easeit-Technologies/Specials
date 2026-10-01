@@ -17,13 +17,14 @@
   --glass-accent: #7dd3fc;
 
   --content-primary: rgb(255 255 255 / 1);
-  --content-secondary: rgb(255 255 255 / .72);
-  --content-tertiary: rgb(255 255 255 / .48);
+  --content-secondary: rgb(255 255 255 / .90);
+  --content-tertiary: rgb(255 255 255 / .82);
 
   --glass-blur: 24px;
   --glass-saturation: 160%;
-  --glass-tint-top: rgb(255 255 255 / .16);
-  --glass-tint-bottom: rgb(255 255 255 / .06);
+  --glass-shade: rgb(7 11 26 / .55);
+  --glass-tint-top: rgb(255 255 255 / .08);
+  --glass-tint-bottom: rgb(255 255 255 / .02);
   --glass-highlight: rgb(255 255 255 / .22);
   --glass-stroke-top: rgb(255 255 255 / .45);
   --glass-stroke-bottom: rgb(255 255 255 / .10);
@@ -87,7 +88,7 @@
   width: calc(var(--r) * 200vmax);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 95%, transparent), color-mix(in srgb, var(--c) 45%, transparent) 45%, transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 70%, transparent), color-mix(in srgb, var(--c) 40%, transparent) 45%, transparent);
   mix-blend-mode: screen;
   translate: calc(-50% + var(--bx) * 42vw) calc(-50% + var(--by) * 34vh);
   animation:
@@ -120,8 +121,9 @@
   font: inherit;
 }
 
+/* Frost over shade: the shade darkens bright colour behind the pane so white text stays readable. */
 .glass {
-  background: linear-gradient(var(--glass-tint-top), var(--glass-tint-bottom));
+  background: linear-gradient(var(--glass-tint-top), var(--glass-tint-bottom)), linear-gradient(var(--glass-shade), var(--glass-shade));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
   box-shadow: var(--glass-shadow);
@@ -170,8 +172,8 @@
 }
 :is(.glass, .glass-fill):is(button, a, [role="button"], [role="tab"]):active {
   scale: .96;
-  --glass-tint-top: rgb(255 255 255 / .26);
-  --glass-tint-bottom: rgb(255 255 255 / .12);
+  --glass-tint-top: rgb(255 255 255 / .18);
+  --glass-tint-bottom: rgb(255 255 255 / .08);
   --fill-tint-top: rgb(255 255 255 / .24);
   --fill-tint-bottom: rgb(255 255 255 / .14);
 }
@@ -209,8 +211,8 @@
 }
 .glass-chip[aria-pressed="true"] {
   color: var(--content-primary);
-  --glass-tint-top: rgb(255 255 255 / .30);
-  --glass-tint-bottom: rgb(255 255 255 / .14);
+  --glass-tint-top: rgb(255 255 255 / .22);
+  --glass-tint-bottom: rgb(255 255 255 / .10);
   --fill-tint-top: rgb(255 255 255 / .28);
   --fill-tint-bottom: rgb(255 255 255 / .16);
 }

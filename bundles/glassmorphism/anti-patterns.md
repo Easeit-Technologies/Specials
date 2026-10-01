@@ -18,7 +18,11 @@ AI-generated glass UI gets them wrong.
   much, and muddies the colour. Nested elements are fills (`fill.*`: no blur, no shadow).
 - **Blur without saturation.** Blurred colour drifts to grey. The 1.6× boost is what
   makes it look like glass rather than fog.
-- **Frost above 30%.** The pane turns milky and you lose the colour behind.
+- **White frost with no shade.** Over the brightest blobs a white wash makes the pane lighter
+  and white text drops below 2:1. Lay the 55% night shade under the frost.
+- **Frost above 20%.** The pane turns milky and you lose the colour behind.
+- **Faint text.** Secondary and tertiary are 90% and 82% white. The 72% / 48% of typical glass
+  kits fails contrast the moment a bright colour drifts behind the pane.
   Stay at 16% → 6% unless a pane sits over the brightest blob, and even then 20% at most.
 - **A solid or outer border.** The edge is a 1px *inner* stroke with a light-to-dim
   gradient. A flat `1px solid rgba(255,255,255,.2)` border looks cheap.

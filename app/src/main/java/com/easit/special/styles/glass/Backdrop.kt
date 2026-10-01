@@ -66,7 +66,7 @@ import kotlin.random.Random
  * 1. The backdrop is recorded once per frame into a GraphicsLayer (a display list).
  * 2. Each pane replays that recording, shifted so the part behind the pane lines up,
  *    through a blur + saturation RenderEffect, clipped to the pane's shape.
- * 3. Frost, highlight, grain and edge light are painted on top, then the content.
+ * 3. Shade, frost, highlight, grain and edge light are painted on top, then the content.
  *
  * Replaying a display list is cheap, so many panes can share one backdrop.
  * Panes only see the backdrop, never each other, which is why glass never goes on
@@ -248,6 +248,7 @@ fun glassRenderEffect(blurPx: Float, saturation: Float): RenderEffect? {
 // The layers of a pane, bottom to top. Public so lessons can draw them one at a time.
 
 fun DrawScope.drawGlassFrost(outline: Outline, style: GlassStyle) {
+    if (style.shade.alpha > 0f) drawOutline(outline, style.shade)
     drawOutline(outline, Brush.verticalGradient(listOf(style.tintTop, style.tintBottom)))
 }
 

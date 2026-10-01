@@ -4,7 +4,7 @@ Go through every line before handing back a screen.
 
 ## Style
 - [ ] The screen sits on the aurora backdrop (base `#070b1a`, four blobs, blend screen), and the backdrop moves.
-- [ ] Every top-level pane has, in order: shadow, blur 24 + saturate 1.6, frost 16→6%, sheen, grain, 1px inner edge.
+- [ ] Every top-level pane has, in order: shadow, blur 24 + saturate 1.6, shade 55% night, frost 8→2%, sheen, grain, 1px inner edge.
 - [ ] Nothing blurred sits inside another blurred pane. Nested controls are fills.
 - [ ] Radii: card 28, sheet 32, nested 18, controls pill. No other values.
 - [ ] Spacing uses the token scale only (4, 8, 12, 16, 20, 24, 32). Gutter is 20, card padding 20.
@@ -22,7 +22,7 @@ Go through every line before handing back a screen.
 - [ ] Reduced motion: no entrance movement and a frozen backdrop. Press feedback still works.
 
 ## Accessibility
-- [ ] Body text contrast is at least 4.5:1 against the *brightest* part of the backdrop it can drift over. If not, raise frost (up to 20%) for that pane.
+- [ ] All text is at least 4.5:1 against the *brightest* part of the backdrop it can drift over. The shade and 90/82% text levels give this for the house aurora; brighter backdrops need a stronger shade, never a stronger white frost.
 - [ ] Touch targets are at least 48 × 48, including icon buttons and chips (36 tall visually, 48 hit area).
 - [ ] Icon-only buttons have content descriptions / `aria-label`.
 - [ ] Meaning never relies on translucency or colour alone.

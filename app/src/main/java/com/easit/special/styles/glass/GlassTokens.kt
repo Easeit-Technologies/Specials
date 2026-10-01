@@ -22,8 +22,9 @@ object GlassColors {
     val Aurora = listOf(Violet, Sky, Pink, Amber)
 
     val ContentPrimary = Color.White
-    val ContentSecondary = Color.White.copy(alpha = 0.72f)
-    val ContentTertiary = Color.White.copy(alpha = 0.48f)
+    // High enough to stay readable over the brightest point the aurora can drift to.
+    val ContentSecondary = Color.White.copy(alpha = 0.90f)
+    val ContentTertiary = Color.White.copy(alpha = 0.82f)
     val Accent = Color(0xFF7DD3FC)
 }
 
@@ -34,9 +35,14 @@ data class GlassStyle(
     val blur: Dp = 24.dp,
     /** Colour boost applied after the blur (1 = unchanged). Keeps glass vivid instead of grey. */
     val saturation: Float = 1.6f,
-    /** Frost: a white wash, stronger at the top where light hits. */
-    val tintTop: Color = Color.White.copy(alpha = 0.16f),
-    val tintBottom: Color = Color.White.copy(alpha = 0.06f),
+    /**
+     * Shade: the night colour laid over the blurred backdrop, so a pane darkens whatever
+     * bright colour drifts behind it and white text keeps its contrast.
+     */
+    val shade: Color = GlassColors.Base.copy(alpha = 0.55f),
+    /** Frost: a light white wash, stronger at the top where light hits. */
+    val tintTop: Color = Color.White.copy(alpha = 0.08f),
+    val tintBottom: Color = Color.White.copy(alpha = 0.02f),
     /** Specular sheen fading from the top-left corner. */
     val highlight: Color = Color.White.copy(alpha = 0.22f),
     /** Edge light: an inner stroke, bright top-left, dim bottom-right. */
@@ -54,6 +60,7 @@ data class GlassStyle(
 
         /** For controls sitting on a pane: no blur of their own, just frost and edge. */
         val Fill = GlassStyle(
+            shade = Color.Transparent,
             tintTop = Color.White.copy(alpha = 0.14f),
             tintBottom = Color.White.copy(alpha = 0.08f),
             highlight = Color.Transparent,
@@ -118,6 +125,9 @@ object GlassMotion {
 
     /** One full loop of the ambient backdrop drift. Slow enough to feel alive, not busy. */
     const val BackdropLoopSeconds = 24f
+
+    /** Peak opacity of each aurora blob. Higher washes the panes out and text loses contrast. */
+    const val BackdropIntensity = 0.70f
 }
 
 object GlassType {

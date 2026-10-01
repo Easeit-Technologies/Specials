@@ -78,8 +78,9 @@ import kotlin.math.roundToInt
 /** The lesson's own chrome stays legible whatever the learner does to the recipe. */
 private val ChromeStyle = GlassStyle.Default.copy(
     blur = 32.dp,
-    tintTop = Color.White.copy(alpha = 0.20f),
-    tintBottom = Color.White.copy(alpha = 0.12f),
+    shade = GlassColors.Base.copy(alpha = 0.62f),
+    tintTop = Color.White.copy(alpha = 0.10f),
+    tintBottom = Color.White.copy(alpha = 0.04f),
 )
 
 /**
@@ -206,7 +207,7 @@ private fun TunePanel(style: GlassStyle, onStyle: (GlassStyle) -> Unit) {
             onStyle(style.copy(blur = it.dp))
         })
         LessonSlider("Frost", "${(style.tintTop.alpha * 100).roundToInt()}%", style.tintTop.alpha, 0f..0.45f, {
-            onStyle(style.copy(tintTop = Color.White.copy(alpha = it), tintBottom = Color.White.copy(alpha = it * 0.375f)))
+            onStyle(style.copy(tintTop = Color.White.copy(alpha = it), tintBottom = Color.White.copy(alpha = it * 0.25f)))
         })
         LessonSlider("Vibrancy", "%.1f×".format(style.saturation), style.saturation, 0.6f..2.4f, {
             onStyle(style.copy(saturation = it))
@@ -239,7 +240,7 @@ private fun insight(style: GlassStyle): String = when {
     style.tintTop.alpha > 0.32f -> "Heavy frost turns glass into milky plastic."
     style.saturation < 1.15f -> "No vibrancy boost: blurred colour turns muddy grey."
     style.strokeTop.alpha < 0.12f -> "No edge light: panes melt into the backdrop."
-    style.tintTop.alpha < 0.05f -> "No frost: contrast fails over bright colour."
+    style.tintTop.alpha < 0.03f -> "No frost: the pane reads as a hole, not glass."
     style == GlassStyle.Default -> "The house recipe: vivid, legible, still see-through."
     else -> "Balanced. Tap Reset to compare with the house recipe."
 }

@@ -2,7 +2,7 @@
 
 The base of every component. Everything else is a surface with content.
 
-**Anatomy (bottom → top):** drop shadow · blurred + saturated backdrop · frost · sheen · grain · inner edge · content (clipped to shape).
+**Anatomy (bottom → top):** drop shadow · blurred + saturated backdrop · shade (55% night) · frost · sheen · grain · inner edge · content (clipped to shape).
 
 | Variant | When | Blur | Shadow | Tokens |
 |---|---|---|---|---|

@@ -35,10 +35,10 @@ approximate them.** When unsure, copy what the reference screen does.
    **fill**: frost + edge, no blur, no shadow (`fill.*` tokens). The Compose
    `GlassSurface` does this for you automatically.
 3. **Paint every pane in the same order:** shadow → blurred + saturated backdrop
-   → frost gradient → top-left sheen → grain → inner edge stroke → content.
-   Skipping the saturation boost or the edge light is the most common mistake.
-4. **Content is solid.** Text and icons are opaque white at 100 / 72 / 48 %
-   (`content.primary/secondary/tertiary`). Never make text translucent to "match"
+   → shade → frost gradient → top-left sheen → grain → inner edge stroke → content.
+   Skipping the saturation boost, the shade or the edge light is the most common mistake.
+4. **Content is solid.** Text and icons are opaque white at 100 / 90 / 82 %
+   (`content.primary/secondary/tertiary`), which keeps 4.5:1 over the brightest aurora. Never make text translucent to "match"
    the glass. Only glass is translucent.
 5. **Everything moves on springs.** Entrances stagger 60 ms in reading order.
    Presses scale to 0.96 and brighten. Selections slide a lens between items.
@@ -49,7 +49,8 @@ approximate them.** When unsure, copy what the reference screen does.
 ```
 shadow      0 16 32 rgba(0,0,0,.30)            (top-level panes only)
 backdrop    blur 24 → saturate 1.6×            (clip to shape)
-frost       linear ↓  white 16% → white 6%
+shade       night #070b1a at 55%           (darkens bright colour behind)
+frost       linear ↓  white 8% → white 2%
 sheen       linear ↘  white 22% → transparent at 55% (from top-left)
 grain       white noise, opacity 5%
 edge        1px INNER stroke, linear ↘ white 45% → 4% → 10%

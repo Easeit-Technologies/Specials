@@ -32,6 +32,7 @@ class GlassTokensTest {
         t.assertNumber("glass.saturation", glass.saturation)
         t.assertColor("glass.tint-top", glass.tintTop)
         t.assertColor("glass.tint-bottom", glass.tintBottom)
+        t.assertColor("glass.shade", glass.shade)
         t.assertColor("glass.highlight", glass.highlight)
         t.assertNumber("glass.grain", glass.grain)
         t.assertColor("glass.stroke-top", glass.strokeTop)
@@ -89,5 +90,6 @@ class GlassTokensTest {
         assertEquals(entrance.getJSONObject("from").getDouble("translateY"), GlassMotion.EnterRise.value.toDouble(), 0.001)
         assertEquals(entrance.getJSONObject("from").getDouble("scale"), GlassMotion.EnterScale.toDouble(), 0.001)
         assertEquals(t.motion.getJSONObject("backdrop").getDouble("loopSeconds"), GlassMotion.BackdropLoopSeconds.toDouble(), 0.001)
+        assertEquals(t.motion.getJSONObject("backdrop").getDouble("intensity"), GlassMotion.BackdropIntensity.toDouble(), 0.001)
     }
 }
