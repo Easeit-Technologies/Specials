@@ -51,7 +51,7 @@ shadow      0 16 32 rgba(0,0,0,.30)            (top-level panes only)
 backdrop    blur 24 → saturate 1.6×            (clip to shape)
 shade       night #070b1a at 55%           (darkens bright colour behind)
 frost       linear ↓  white 8% → white 2%
-sheen       linear ↘  white 22% → transparent at 55% (from top-left)
+sheen       linear ↘  white 12% → transparent at 55% (from top-left; captions sit under it)
 grain       white noise, opacity 5%
 edge        1px INNER stroke, linear ↘ white 45% → 4% → 10%
 radius      card 28 · sheet 32 · inner 18 · pill 999

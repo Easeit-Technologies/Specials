@@ -43,8 +43,8 @@ data class GlassStyle(
     /** Frost: a light white wash, stronger at the top where light hits. */
     val tintTop: Color = Color.White.copy(alpha = 0.08f),
     val tintBottom: Color = Color.White.copy(alpha = 0.02f),
-    /** Specular sheen fading from the top-left corner. */
-    val highlight: Color = Color.White.copy(alpha = 0.22f),
+    /** Specular sheen fading from the top-left corner. Kept soft: captions sit right under it. */
+    val highlight: Color = Color.White.copy(alpha = 0.12f),
     /** Edge light: an inner stroke, bright top-left, dim bottom-right. */
     val strokeTop: Color = Color.White.copy(alpha = 0.45f),
     val strokeBottom: Color = Color.White.copy(alpha = 0.10f),

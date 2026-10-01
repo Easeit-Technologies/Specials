@@ -20,6 +20,8 @@ AI-generated glass UI gets them wrong.
   makes it look like glass rather than fog.
 - **White frost with no shade.** Over the brightest blobs a white wash makes the pane lighter
   and white text drops below 2:1. Lay the 55% night shade under the frost.
+- **A bright sheen.** The top-left corner is where eyebrow captions live. A sheen above 12%
+  white pushes them under 4.5:1 over the brightest blobs.
 - **Frost above 20%.** The pane turns milky and you lose the colour behind.
 - **Faint text.** Secondary and tertiary are 90% and 82% white. The 72% / 48% of typical glass
   kits fails contrast the moment a bright colour drifts behind the pane.

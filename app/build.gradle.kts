@@ -38,6 +38,8 @@ android {
             all {
                 // Lets tests read bundles/ to check the app and its bundles agree.
                 it.systemProperty("special.repoRoot", rootDir.absolutePath)
+                // The token tests read bundles/, so a bundle edit must rerun them.
+                it.inputs.dir(rootProject.file("bundles")).withPropertyName("bundles").withPathSensitivity(PathSensitivity.RELATIVE)
             }
         }
     }
