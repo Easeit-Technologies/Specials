@@ -26,3 +26,13 @@ Newest last. Each entry gives the decision, why it was made, and where it's reco
 | 2026-10-01 | **Text gets tile height before decoration; labels never vertically shrink** | Fresh Bento screenshots exposed collapsed labels and cropped support text; protect label height and budget optional art in CSS and Compose guidance |
 | 2026-10-01 | **Recover interrupted outputs without invented provenance** | Four candidate files existed with pending records; preserve their first output and mark missing agent identity explicitly. Exact model identifiers remain unavailable, so the second matrix is transfer evidence rather than a controlled ranking |
 | 2026-10-01 | **Website work proceeds in sibling `special_web` before Compose generation evaluation** (user direction) | The user created the dedicated folder and requested a pre-implementation handoff and stack proposal. Framework, language, dependencies and hosting remain pending approval |
+
+## 2026-10-01 · Website stack and visual direction approved
+
+The user accepted the recommended stack and emphasized a polished, catching site.
+Use TypeScript + Astro static output, bespoke CSS, self-hosted Manrope, native browser
+animations and typed/JSON local content. The independent sibling special_web repository
+owns the website. Bundle source stays here; exported ZIPs, original demos, references and
+checksum metadata make its deployed build independent of this checkout. Backend and
+payments are later phases. Cloudflare static hosting remains proposed; publishing/domain
+setup and pushes were not requested in this session.

@@ -1,6 +1,6 @@
 # Status and backlog
 
-*Last updated 2026-10-01 (iteration 010). Run `tools/handoff_status.sh` for the live repo state.*
+*Last updated 2026-10-01 (iteration 011). Run `tools/handoff_status.sh` for the live repo state.*
 
 ## Done
 
@@ -57,15 +57,16 @@
 
 ## In progress
 
-Website phase requested by the user. `../special_web/` is a separate, initially empty
-codebase; starting handoff saved there and in `07-website-preflight.md`.
-TypeScript/Astro/custom CSS and other stack choices are proposed, awaiting the
-user's response. No website implementation, dependencies or Git initialization yet.
-Iteration 009 remains complete. No push authorized.
+No implementation work remains open for the first website milestone. The user approved
+the recommended stack and an expressive visual direction. The independent sibling
+`../special_web/` now contains the built site, its handoff and verification evidence.
+Local preview is http://127.0.0.1:4321. User design review and publishing are next.
+Android/bundle source unchanged. Existing untracked evaluator __pycache__ remains local.
+No push authorized; the website has no remote configured.
 
 ## Backlog (suggested order)
 
-**Current priority:** website stack choice and MVP implementation (user direction).
+**Current priority:** website design review, then domain/hosting and publication.
 Compose evaluation and the other items below remain planned follow-ups.
 
 1. **Push `master` to `origin`.** `origin/master` stops at `eb9c497` (2026-09-30); everything
@@ -77,9 +78,10 @@ Compose evaluation and the other items below remain planned follow-ups.
    no-bundle controls. Do not repair archived generated candidates.
 3. **Compose generation eval.** Does an AI produce good Compose from a bundle? So far only the web
    output has been evaluated.
-4. **Website MVP — now the current priority** (`../special_web/`, separate repo planned;
-   stack pending approval): style catalogue, live web demos (the bundles'
-   `example.html`), bundle downloads.
+4. **Website publishing** (`../special_web/`, separate repository): the first milestone
+   is complete. Review design, choose a domain/host, set SITE_URL, then publish when
+   requested. Ten content routes, six original demos/downloads, guide and spring tuner
+   pass desktop/mobile browser checks; four spring tests and production build pass.
 5. **Backend (Supabase):** accounts, bundle storage, and an AI proxy edge function. The
    Supabase and RevenueCat connectors need authorising in claude.ai connector settings first.
 6. **AI features:** "describe it → generate the motion" in the playground, design critique,

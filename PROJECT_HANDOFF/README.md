@@ -14,7 +14,7 @@ this folder. It is committed to git, so **it only reaches another machine once y
 | 4 | [03-runbook.md](03-runbook.md) | Environment setup and every command you'll need |
 | 5 | [04-conventions.md](04-conventions.md) | Working rules: commits, branches, agents, bundles, evaluation |
 | 6 | [05-decisions.md](05-decisions.md) | Why things are the way they are (decision log) |
-| 7 | [07-website-preflight.md](07-website-preflight.md) | Website workspace, proposed stack and approval checkpoint |
+| 7 | [07-website-preflight.md](07-website-preflight.md) | Website workspace and original stack proposal |
 | 8 | [iterations/](iterations/) | What was done in each working session, in order |
 
 To print the live state of the repo (branch, uncommitted work, unpushed commits, bundle
@@ -26,8 +26,8 @@ tools/handoff_status.sh
 
 ## Snapshot
 
-*Last updated 2026-10-01, iteration 010 completed: website preflight handoff saved;
-stack approval pending. Run the status script for the current HEAD.*
+*Last updated 2026-10-01, iteration 011 completed: polished website milestone implemented
+in the independent special_web repository. Run the status script for the current HEAD.*
 
 - **App:** six style lessons (glass, brutalism, kinetic type, aurora shaders, clay, bento), a
   home catalogue, an in-app bundle browser and share sheet, and Motion Playground v1.
@@ -35,9 +35,10 @@ stack approval pending. Run the status script for the current HEAD.*
 - **Bundles:** six AI bundles with Compose and web code and reference screenshots. All six
   were evaluated in two full 18-screen web runs. The second run has 16 browser passes and
   14 visual acceptances. Bento and Glass are 0.1.5; confirmations and limits are documented.
-- **Website next:** sibling `../special_web/` has its starting handoff; stack choices
-  await user approval. See [website preflight](07-website-preflight.md).
-- **Not yet:** website implementation, backend and accounts, AI features, payments. `origin/master` is behind
+- **Website:** sibling `../special_web/` now has an Astro/TypeScript catalogue, six live
+  showcase/detail pages, real bundle downloads, guide and spring playground. Its own
+  handoff records setup and browser verification. Local preview: http://127.0.0.1:4321.
+- **Not yet:** website publishing/domain, backend and accounts, AI features, payments. `origin/master` is behind
   (at `eb9c497`), so push before switching machines.
 
 ## Iterations
@@ -54,6 +55,7 @@ stack approval pending. Run the status script for the current HEAD.*
 | 008 | 2026-10-01 | [Clipped-text check, bento margins, this handoff (completed)](iterations/008-clipped-text-and-handoff.md) |
 | 009 | 2026-10-01 | [Bento restoration and second full web matrix (completed)](iterations/009-bento-restoration-and-second-matrix.md) |
 | 010 | 2026-10-01 | [Website handoff and stack proposal (planning completed)](iterations/010-website-preflight.md) |
+| 011 | 2026-10-01 | [Polished website milestone (completed)](iterations/011-website-milestone.md) |
 
 ## Keeping this folder useful
 

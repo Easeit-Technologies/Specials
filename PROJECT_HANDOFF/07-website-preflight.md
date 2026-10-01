@@ -1,3 +1,7 @@
+> Historical proposal: the user accepted the recommended stack and requested a polished,
+> catching site. Iteration 011 implemented it; current website state and commands live
+> in `../special_web/PROJECT_HANDOFF/README.md` (relative to the repository root).
+
 # Website preflight · awaiting stack approval
 
 *Last updated 2026-10-01, iteration 010.*
