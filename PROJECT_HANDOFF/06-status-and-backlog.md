@@ -1,6 +1,6 @@
 # Status and backlog
 
-*Last updated 2026-10-01 (iteration 011). Run `tools/handoff_status.sh` for the live repo state.*
+*Last updated 2026-10-01 (iteration 012). Run `tools/handoff_status.sh` for the live repo state.*
 
 ## Done
 
@@ -60,7 +60,9 @@
 No implementation work remains open for the first website milestone. The user approved
 the recommended stack and an expressive visual direction. The independent sibling
 `../special_web/` now contains the built site, its handoff and verification evidence.
-Local preview is http://127.0.0.1:4321. User design review and publishing are next.
+Local preview is http://127.0.0.1:4321. User design review and publishing are next. Website .idea/ and *.iml are now ignored
+(commit a0a0cef); Android already had both rules. Recommend Cloudflare account setup
+for static hosting now; Supabase project setup can wait for user-data features.
 Android/bundle source unchanged. Existing untracked evaluator __pycache__ remains local.
 No push authorized; the website has no remote configured.
 

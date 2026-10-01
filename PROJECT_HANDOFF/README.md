@@ -26,8 +26,7 @@ tools/handoff_status.sh
 
 ## Snapshot
 
-*Last updated 2026-10-01, iteration 011 completed: polished website milestone implemented
-in the independent special_web repository. Run the status script for the current HEAD.*
+*Last updated 2026-10-01, iteration 012 completed: website IDE settings ignored; next hosting phase clarified. Run the status script for the current HEAD.*
 
 - **App:** six style lessons (glass, brutalism, kinetic type, aurora shaders, clay, bento), a
   home catalogue, an in-app bundle browser and share sheet, and Motion Playground v1.
@@ -56,6 +55,7 @@ in the independent special_web repository. Run the status script for the current
 | 009 | 2026-10-01 | [Bento restoration and second full web matrix (completed)](iterations/009-bento-restoration-and-second-matrix.md) |
 | 010 | 2026-10-01 | [Website handoff and stack proposal (planning completed)](iterations/010-website-preflight.md) |
 | 011 | 2026-10-01 | [Polished website milestone (completed)](iterations/011-website-milestone.md) |
+| 012 | 2026-10-01 | [Website IDE ignores and hosting guidance](iterations/012-web-ide-ignore.md) |
 
 ## Keeping this folder useful
 
