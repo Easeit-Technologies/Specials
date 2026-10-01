@@ -1,7 +1,7 @@
 {
   "id": "kinetic-type",
   "name": "Kinetic type",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "summary": "Letters that move with meaning.",
   "compose": {
     "sourcePackage": "com.easit.special",

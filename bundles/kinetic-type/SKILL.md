@@ -51,7 +51,7 @@ approximate them.** When unsure, copy what the reference screen does.
 
 ```
 mask      each line box clips its own letters
-order     reading order across lines, whitespace skipped
+order     reading order across lines; spaces kept, with no delay
 stagger   28 ms × letter index            (kinetic.letter-stagger)
 travel    1 × line height, from below     (kinetic.rise)
 spring    ζ 0.74, k 380 · ~340 ms · 3% overshoot   (web: 340ms cubic-bezier(.55,1.1,.2,1))

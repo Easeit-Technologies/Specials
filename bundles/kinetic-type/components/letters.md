@@ -6,7 +6,8 @@ Display type assembles itself: each letter rises out of a mask the shape of its 
 
 | Property | Value |
 |---|---|
-| Order | reading order across lines; whitespace skipped |
+| Order | reading order across lines; spaces stay in the text but take no stagger slot |
+| Fit | each line is one or two short words; if the widest line is wider than the column, the whole headline scales down. Never wrap, never clip |
 | Stagger | 28 ms per letter (`kinetic.letter-stagger`) |
 | Travel | 1 line height (`kinetic.rise`) |
 | Spring | `rise` (ζ 0.74, k 380, ~340 ms, 3% overshoot) |
@@ -18,4 +19,4 @@ Display type assembles itself: each letter rises out of a mask the shape of its 
 - Accessibility: the element is ordinary text. Screen readers hear the words, not letters.
 
 **Compose:** `KineticText(text, style = KineticType.Display, delayMillis = 120, replayKey = key)`. To share a clock with something else, use `KineticLetters(text, stagger, now = { clock.millis })`.
-**Web:** `<h1 class="k-display"><span class="k-line"><span class="k-drift">…<span class="k-char" style="--i:0">T</span>…` or `<KineticText lines={…} />`.
+**Web:** split with `splitLetters()` and size with `fitDisplay()` from `example.html`. Keep spaces as text nodes when splitting. Markup: `<h1 class="k-display"><span class="k-line"><span class="k-drift">…<span class="k-char" style="--i:0">T</span>…` or `<KineticText lines={…} />`.

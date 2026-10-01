@@ -5,6 +5,7 @@ Go through every line before handing back a screen.
 ## Style
 - [ ] The page is `#0B0B0C` with the faint four-column grid. No other background.
 - [ ] One display headline: UPPERCASE, 900, 84/76 with −3.5px tracking, sized to fit the column.
+- [ ] Every display line fits at 390px wide with nothing clipped, and multi-word lines keep their spaces.
 - [ ] Type sizes come from the scale: display 84, headline 44, numeric 72, title 22, body 16, label 14, meta 12.
 - [ ] Meta (dates, indices, labels, tags) is UPPERCASE monospace, 12/16, 1.5px tracking.
 - [ ] Lime `#D7FF3A` appears on one word, the primary action and live values only. Text on it is ink.

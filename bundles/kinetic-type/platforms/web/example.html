@@ -136,7 +136,8 @@
           if (child.nodeType === Node.TEXT_NODE) {
             const frag = document.createDocumentFragment();
             for (const c of child.textContent) {
-              if (/\s/.test(c)) continue;
+              // Spaces stay in the line (they just take no stagger slot).
+              if (/\s/.test(c)) { frag.append(document.createTextNode(c)); continue; }
               const s = document.createElement("span");
               s.className = "k-char";
               s.style.setProperty("--i", i++);
@@ -151,6 +152,15 @@
       };
       walk(root);
       root.style.setProperty("--delay", `${root.dataset.delay ?? 0}ms`);
+    }
+
+    // ---------- Fit: display type shrinks until its widest line fits ----------
+    // Lines never wrap and are clipped as masks, so a line wider than the column would be cut off.
+    function fitDisplay(h) {
+      h.style.removeProperty("--size");
+      const widest = Math.max(...[...h.querySelectorAll(".k-line")].map((l) => (l.firstElementChild ?? l).scrollWidth));
+      const room = h.clientWidth;
+      if (widest > room) h.style.setProperty("--size", `${Math.floor(parseFloat(getComputedStyle(h).fontSize) * room / widest)}px`);
     }
 
     // ---------- Scramble: glyphs flicker, then lock left to right ----------
@@ -335,6 +345,9 @@
 
     // ---------- Build the page ----------
     document.querySelectorAll("[data-letters]").forEach(splitLetters);
+    const fitAll = () => document.querySelectorAll(".k-display").forEach(fitDisplay);
+    fitAll();
+    addEventListener("resize", fitAll);
     document.querySelectorAll("[data-scramble]").forEach((el) => scramble(el));
     document.querySelectorAll("[data-marquee]").forEach(marquee);
     circle(document.getElementById("circle"));

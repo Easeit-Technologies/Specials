@@ -34,7 +34,11 @@ AI-generated "animated text" gets them wrong.
   column width), tracked −3.5px, set on 0.9 leading.
 - **Loose tracking on big type.** Big type is set tight: positive tracking makes it fall apart.
 - **Too tight.** Below about −0.075em letters collide. Tight, never touching.
-- **Display wider than the column.** Size it to fit; never let a word wrap or clip.
+- **Display wider than the column.** Size it to fit; never let a word wrap or clip. Lines are
+  clipped masks, so an oversized line is silently cut off: scale the whole headline down
+  (`fitDisplay()` on the web), and keep each line to one or two short words.
+- **Dropping spaces when splitting letters.** Only letters get a stagger slot, but every space
+  stays in the line. "ROOM FOR" must not render as "ROOMFOR".
 - **Web fonts or variable font files.** System sans and system monospace only. "Variable" feel
   comes from stepping weights, scale and tracking.
 - **Mixed-case meta.** Dates, labels, tags and indices are UPPERCASE monospace with 1.5px
