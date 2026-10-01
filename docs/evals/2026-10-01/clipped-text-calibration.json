@@ -1,0 +1,1048 @@
+{
+  "date": "2026-10-01",
+  "source_head": "13ad6a7",
+  "checker_sha256": "7d00be1307ad5b47c682e6d38fb487fc4f0e19b338f83cfd684312749b9b10d3",
+  "method": "Sequential copied cases; original files hashed before/after; interrupted batches resumed. One incomplete generation excluded.",
+  "cases": 30,
+  "passed": 23,
+  "failed": 7,
+  "clipping_cases": 5,
+  "originals_unchanged": true,
+  "visual_review": "All 30 mobile reduced-motion screenshots; selected affected desktop screenshots. Not all 120 captures individually reviewed.",
+  "harness_tests_passed": 13,
+  "offline_unit_tests_passed": 53,
+  "results": [
+    {
+      "case": "claude-pass/aurora-shaders/login",
+      "exit_code": 0,
+      "seconds": 27.8,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "claude-pass/bento-motion/onboarding",
+      "exit_code": 1,
+      "seconds": 16.5,
+      "status": "failed",
+      "original_unchanged": true,
+      "failed": [
+        {
+          "name": "mobile-motion: back unavailable on step one",
+          "passed": false,
+          "detail": "Back must be absent, hidden or disabled on the first step"
+        },
+        {
+          "name": "mobile-reduced: back unavailable on step one",
+          "passed": false,
+          "detail": "Back must be absent, hidden or disabled on the first step"
+        },
+        {
+          "name": "desktop-motion: back unavailable on step one",
+          "passed": false,
+          "detail": "Back must be absent, hidden or disabled on the first step"
+        },
+        {
+          "name": "desktop-reduced: back unavailable on step one",
+          "passed": false,
+          "detail": "Back must be absent, hidden or disabled on the first step"
+        }
+      ],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "claude-pass/claymorphism/settings",
+      "exit_code": 0,
+      "seconds": 26.4,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "claude-pass/glassmorphism/login",
+      "exit_code": 0,
+      "seconds": 30.2,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "claude-pass/kinetic-type/onboarding",
+      "exit_code": 0,
+      "seconds": 14.2,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "claude-pass/neo-brutalism/settings",
+      "exit_code": 0,
+      "seconds": 14.1,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "native-pass/aurora-shaders/login",
+      "exit_code": 0,
+      "seconds": 28.5,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "native-pass/bento-motion/onboarding",
+      "exit_code": 1,
+      "seconds": 11.4,
+      "status": "failed",
+      "original_unchanged": true,
+      "failed": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": false,
+          "detail": "[\"Create. (25px past button.tile)\",\"Keep the good ones. (10px past button.tile)\",\"A blank page (25px past button.tile)\"]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"Create. (25px past button.tile)\",\"Keep the good ones. (10px past button.tile)\",\"A blank page (25px past button.tile)\"]"
+        }
+      ],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": false,
+          "detail": "[\"Create. (25px past button.tile)\",\"Keep the good ones. (10px past button.tile)\",\"A blank page (25px past button.tile)\"]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"Create. (25px past button.tile)\",\"Keep the good ones. (10px past button.tile)\",\"A blank page (25px past button.tile)\"]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "native-pass/claymorphism/settings",
+      "exit_code": 0,
+      "seconds": 42.9,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "native-pass/glassmorphism/login",
+      "exit_code": 0,
+      "seconds": 36.3,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "native-pass/kinetic-type/onboarding",
+      "exit_code": 1,
+      "seconds": 16.8,
+      "status": "failed",
+      "original_unchanged": true,
+      "failed": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": false,
+          "detail": "[\"R (14px past span.k-line)\"]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"R (14px past span.k-line)\"]"
+        }
+      ],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": false,
+          "detail": "[\"R (14px past span.k-line)\"]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"R (14px past span.k-line)\"]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "native-pass/neo-brutalism/settings",
+      "exit_code": 0,
+      "seconds": 17.5,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-0.1.1/aurora-shaders/settings",
+      "exit_code": 0,
+      "seconds": 25.3,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-0.1.1/bento-motion/onboarding",
+      "exit_code": 1,
+      "seconds": 10.3,
+      "status": "failed",
+      "original_unchanged": true,
+      "failed": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": false,
+          "detail": "[\"DISCUSS (6px past span.label)\",\"PLANNING (15px past span.label)\",\"TEAM (6px past span.label)\"]"
+        },
+        {
+          "name": "mobile-motion: back unavailable on step one",
+          "passed": false,
+          "detail": "Back must be absent, hidden or disabled on the first step"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"DISCUSS (6px past span.label)\",\"PLANNING (15px past span.label)\",\"TEAM (6px past span.label)\"]"
+        },
+        {
+          "name": "mobile-reduced: back unavailable on step one",
+          "passed": false,
+          "detail": "Back must be absent, hidden or disabled on the first step"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": false,
+          "detail": "[\"PLANNING (2px past span.label)\"]"
+        },
+        {
+          "name": "desktop-motion: back unavailable on step one",
+          "passed": false,
+          "detail": "Back must be absent, hidden or disabled on the first step"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"PLANNING (2px past span.label)\"]"
+        },
+        {
+          "name": "desktop-reduced: back unavailable on step one",
+          "passed": false,
+          "detail": "Back must be absent, hidden or disabled on the first step"
+        }
+      ],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": false,
+          "detail": "[\"DISCUSS (6px past span.label)\",\"PLANNING (15px past span.label)\",\"TEAM (6px past span.label)\"]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"DISCUSS (6px past span.label)\",\"PLANNING (15px past span.label)\",\"TEAM (6px past span.label)\"]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": false,
+          "detail": "[\"PLANNING (2px past span.label)\"]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"PLANNING (2px past span.label)\"]"
+        }
+      ]
+    },
+    {
+      "case": "run-0.1.1/glassmorphism/login",
+      "exit_code": 0,
+      "seconds": 21.7,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-0.1.1/kinetic-type/onboarding",
+      "exit_code": 0,
+      "seconds": 11.2,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-0.1.1/neo-brutalism/login",
+      "exit_code": 0,
+      "seconds": 11.5,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-confirm/bento-motion/onboarding",
+      "exit_code": 1,
+      "seconds": 12.3,
+      "status": "failed",
+      "original_unchanged": true,
+      "failed": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": false,
+          "detail": "[\"24 (12px past div.tile)\",\"40+ (12px past div.tile)\",\"1.2k (12px past div.tile)\"]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"24 (12px past div.tile)\",\"40+ (12px past div.tile)\",\"1.2k (12px past div.tile)\"]"
+        }
+      ],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": false,
+          "detail": "[\"24 (12px past div.tile)\",\"40+ (12px past div.tile)\",\"1.2k (12px past div.tile)\"]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"24 (12px past div.tile)\",\"40+ (12px past div.tile)\",\"1.2k (12px past div.tile)\"]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-confirm/claymorphism/onboarding",
+      "exit_code": 0,
+      "seconds": 37.8,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-confirm/glassmorphism/onboarding",
+      "exit_code": 0,
+      "seconds": 40.1,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-final/aurora-shaders/onboarding",
+      "exit_code": 0,
+      "seconds": 27.5,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-final/bento-motion/login",
+      "exit_code": 0,
+      "seconds": 12.3,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-final/bento-motion/settings",
+      "exit_code": 1,
+      "seconds": 14.1,
+      "status": "failed",
+      "original_unchanged": true,
+      "failed": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": false,
+          "detail": "[\"Email and in-app alerts for yo (20px past p.t-body)\",\"Turn off decorative motion acr (16px past p.t-body)\"]"
+        },
+        {
+          "name": "mobile-reduced: initial: reduced motion",
+          "passed": false,
+          "detail": "{\"samples\":11,\"animations\":[{\"name\":\"background-color\",\"properties\":[\"background-color\"],\"target\":\"INPUT\",\"state\":\"running\",\"duration\":\"180\",\"activeDuration\":\"180\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":false},{\"name\":\"left\",\"properties\":[\"left\"],\"target\":\"INPUT\",\"state\":\"running\",\"duration\":\"180\",\"activeDuration\":\"180\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":true}],\"violations\":10}"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"Email and in-app alerts for yo (20px past p.t-body)\",\"Turn off decorative motion acr (16px past p.t-body)\"]"
+        }
+      ],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": false,
+          "detail": "[\"Email and in-app alerts for yo (20px past p.t-body)\",\"Turn off decorative motion acr (16px past p.t-body)\"]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": false,
+          "detail": "[\"Email and in-app alerts for yo (20px past p.t-body)\",\"Turn off decorative motion acr (16px past p.t-body)\"]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-final/claymorphism/login",
+      "exit_code": 0,
+      "seconds": 31.6,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-final/claymorphism/onboarding",
+      "exit_code": 1,
+      "seconds": 37.4,
+      "status": "failed",
+      "original_unchanged": true,
+      "failed": [
+        {
+          "name": "mobile-reduced: initial: reduced motion",
+          "passed": false,
+          "detail": "{\"samples\":6,\"animations\":[{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":false},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true}],\"violations\":6}"
+        },
+        {
+          "name": "mobile-reduced: after interactions: reduced motion",
+          "passed": false,
+          "detail": "{\"samples\":7,\"animations\":[{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":false},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true}],\"violations\":7}"
+        },
+        {
+          "name": "desktop-reduced: initial: reduced motion",
+          "passed": false,
+          "detail": "{\"samples\":9,\"animations\":[{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":false},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true}],\"violations\":8}"
+        },
+        {
+          "name": "desktop-reduced: after interactions: reduced motion",
+          "passed": false,
+          "detail": "{\"samples\":7,\"animations\":[{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":false},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true}],\"violations\":7}"
+        }
+      ],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-final/glassmorphism/onboarding",
+      "exit_code": 0,
+      "seconds": 34.0,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-final/glassmorphism/settings",
+      "exit_code": 0,
+      "seconds": 34.3,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-final/kinetic-type/login",
+      "exit_code": 0,
+      "seconds": 17.4,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-final/kinetic-type/settings",
+      "exit_code": 0,
+      "seconds": 20.7,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "case": "run-final/neo-brutalism/onboarding",
+      "exit_code": 0,
+      "seconds": 13.8,
+      "status": "passed",
+      "original_unchanged": true,
+      "failed": [],
+      "clipped": [
+        {
+          "name": "mobile-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "mobile-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-motion: clipped text",
+          "passed": true,
+          "detail": "[]"
+        },
+        {
+          "name": "desktop-reduced: clipped text",
+          "passed": true,
+          "detail": "[]"
+        }
+      ]
+    }
+  ]
+}

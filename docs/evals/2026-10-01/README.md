@@ -110,7 +110,50 @@ below AA, and the remaining caption led to the 0.1.2 sheen fix.
 
 ## Next run
 
-- Regenerate the three onboarding screens whose fixes came after they were generated (glass
-  0.1.4, clay 0.1.2, bento 0.1.2). This is in progress.
+- Fresh confirmation outputs exist for glass 0.1.4 and clay 0.1.2 onboarding. Bento
+  confirmation exposed default element margins, fixed in 0.1.3 (`13ad6a7`); generate a
+  fresh 0.1.3 onboarding sample next to confirm that fix independently.
 - Run a second model over the full matrix, for cross-model evidence.
 - Generate Compose screens from the bundles, not just web.
+
+## Clipped-text calibration completed (iteration 008)
+
+The new checker was run sequentially against copies of all **30 completed archived
+outputs** (one interrupted generation excluded). **23 passed, 7 failed**, with no
+browser execution/runtime timeouts. All original file hashes stayed unchanged.
+Interrupted shell batches were resumed from saved results. These are historical
+samples, not 30 fresh generations from the current bundle versions; earlier tables
+above retain their original check counts.
+
+[Detailed calibration results](clipped-text-calibration.json) record the checker
+hash, each case, and every failing assertion. Scratch reports and captures remain
+under `build/clipped-text-verification/` locally.
+
+Five cases triggered clipped-text screening:
+
+| Archived case | Reviewed finding |
+|---|---|
+| native-pass/bento-motion/onboarding | Mobile tile text loses parts of “Create.”, “Keep the good ones.” and “A blank page” |
+| native-pass/kinetic-type/onboarding | Mobile final R in “ROOMFOR” is cut by 14px |
+| run-0.1.1/bento-motion/onboarding | Mobile DISCUSS/PLANNING/TEAM labels are shortened; desktop PLANNING is ellipsized (reported 2px after rounding) |
+| run-confirm/bento-motion/onboarding | Mobile 24, 40+ and 1.2k lose 12px to tile clipping; led to the already committed Bento 0.1.3 margin reset |
+| run-final/bento-motion/settings | Two mobile descriptions are ellipsized; intentional truncation is flagged for review, not automatically a design defect |
+
+Other failures are the archived first-step Back buttons (two Bento samples), the
+old Clay sphere reduced-motion bug, and an initial reduced-motion toggle transition
+in Bento settings. The latter comes from the sample's 180ms `left` transition when
+initial checkbox state is restored; it is separate from text screening. No generated
+candidate was repaired. Fresh glass and clay confirmations pass; fresh Bento 0.1.3
+confirmation remains follow-up work.
+
+Visual review covered every mobile reduced-motion screenshot plus selected affected
+desktop captures. No unexpected clipped-text flags were found in that review.
+Tight headline line boxes, fully masked text and 1px helpers have a positive regression
+fixture; a partly cut-off card has a negative fixture. **All 13 harness tests and all
+53 offline Android unit tests passed**, without an emulator or Robolectric.
+
+The check only examines the nearest clipping ancestor and skips fully masked text
+and text under active animations (including non-spatial animations). Reduced-motion
+runs therefore do not guarantee complete coverage. Ellipsis counts as truncation.
+Screenshot and interaction review remain necessary; this is not a general proof
+that a screen has no visual defects.

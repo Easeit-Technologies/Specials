@@ -55,6 +55,15 @@ class CheckerFixtures(unittest.TestCase):
         self.assertEqual(status, 'failed')
         self.assertIn('horizontal overflow', failed)
 
+    def test_clipped_text_fails(self):
+        status, failed = self.run_fixture('clips-text')
+        self.assertEqual(status, 'failed')
+        self.assertIn('clipped text', failed)
+
+    def test_intentional_text_masks_pass(self):
+        status, failed = self.run_fixture('intentional-text-masks')
+        self.assertEqual((status, failed), ('passed', set()))
+
     def test_correct_page_passes(self):
         status, failed = self.run_fixture('well-behaved')
         self.assertEqual((status, failed), ('passed', set()))

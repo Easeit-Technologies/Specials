@@ -12,6 +12,7 @@ const report = { status: 'error', checks: [], screenshots: [], errors: [], limit
   'Motion coverage uses prefers-reduced-motion OS emulation only; no CSS or screenshot animation disabling is injected.',
   'Layout, focus and screenshots are taken after finite entrance animations settle (up to 2.5 s); overflow that exists only mid-entrance is not reported.',
   'Reduced motion is checked at load and again after interactions settle; brief feedback for a press or toggle the checker itself made is allowed, as every bundle specifies.',
+  'Clipped text is partly visible text whose glyphs extend past an ancestor that hides overflow, including ellipsis truncation; text that is mid-animation, or wholly hidden on purpose (masks, odometers), is exempt.',
   'Interaction checks exercise demo contracts only, not authentication security or comprehensive application correctness.'
 ] };
 let server, browser, caseDir, finishing = false;
@@ -143,6 +144,46 @@ async function inspect(page, prefix) {
     return { count: controls.length, unnamed: controls.filter(e => !name(e)).map(e => e.outerHTML.slice(0, 250)), width: innerWidth, documentWidth, viewportX, scrollable };
   });
   check(`${prefix}: accessible names (heuristic)`, audit.unnamed.length === 0, JSON.stringify(audit));
+  // Text cut off by a box that hides overflow (tiles, cards, masks) is lost to the user.
+  const clipped = await page.evaluate(() => {
+    // Text that is moving right now (marquees, rotating words, rolling digits) is measured mid-flight.
+    const moving = e => { for (let n = e; n; n = n.parentElement) if (n.getAnimations().some(a => a.playState === 'running')) return true; return false; };
+    // A line box is taller than its letters, and tight display type clips the box on purpose,
+    // so measure where the glyphs actually draw: from the baseline, using the font's ink metrics.
+    const ctx = document.createElement('canvas').getContext('2d');
+    const ink = (s, text, r) => {
+      ctx.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      const m = ctx.measureText(s.textTransform === 'uppercase' ? text.toUpperCase() : text);
+      const baseline = r.top + (r.height + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+      return { left: r.left, right: r.right, top: baseline - m.actualBoundingBoxAscent, bottom: baseline + m.actualBoundingBoxDescent };
+    };
+    const out = [];
+    for (const e of document.querySelectorAll('body *')) {
+      const texts = [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
+      if (!texts.length || !e.getClientRects().length || moving(e)) continue;
+      const s = getComputedStyle(e);
+      const glyphs = texts.flatMap(n => {
+        const range = document.createRange(); range.selectNodeContents(n);
+        return [...range.getClientRects()].filter(l => l.width >= 1 && l.height >= 1).map(l => ink(s, n.textContent.trim(), l));
+      });
+      if (!glyphs.length) continue;
+      const r = { left: Math.min(...glyphs.map(g => g.left)), right: Math.max(...glyphs.map(g => g.right)), top: Math.min(...glyphs.map(g => g.top)), bottom: Math.max(...glyphs.map(g => g.bottom)) };
+      for (let a = e; a && a !== document.body; a = a.parentElement) {
+        const s = getComputedStyle(a);
+        const clipX = ['hidden', 'clip'].includes(s.overflowX), clipY = ['hidden', 'clip'].includes(s.overflowY);
+        if (!clipX && !clipY) continue;
+        const b = a.getBoundingClientRect();
+        if (b.width <= 2 || b.height <= 2) break; // visually-hidden helper text
+        // Text wholly outside its box is hidden on purpose (odometer digits, letters waiting under a mask).
+        if (r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom) break;
+        const over = Math.max(clipX ? Math.max(b.left - r.left, r.right - b.right) : 0, clipY ? Math.max(b.top - r.top, r.bottom - b.bottom) : 0);
+        if (over > 2) out.push(`${e.textContent.trim().replace(/\s+/g, ' ').slice(0, 30)} (${Math.round(over)}px past ${a.tagName.toLowerCase()}${a.className ? '.' + String(a.className).split(' ')[0] : ''})`);
+        break;
+      }
+    }
+    return out;
+  });
+  check(`${prefix}: clipped text`, clipped.length === 0, JSON.stringify(clipped.slice(0, 8)));
   check(`${prefix}: horizontal overflow`, !audit.scrollable, `${audit.scrollable ? 'Page scrolls sideways' : 'No sideways scroll'}; ${audit.documentWidth}px content / ${audit.width}px viewport; viewport overflow-x ${audit.viewportX}`);
   await page.evaluate(() => {
     const style = e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineColor, s.boxShadow, s.borderColor, s.backgroundColor]; };

@@ -122,3 +122,17 @@ python3 -m unittest discover -s tools/bundle-eval -p 'test_*.py'
 
 Future benchmarking should add no-bundle controls, multiple seeds/samples, exact
 model-version capture, independent reviewers, and native Compose generation.
+
+### Clipped-text screening
+
+The browser report includes a `clipped text` check for partly visible text extending
+more than 2px beyond its nearest overflow-hiding ancestor. Font ink metrics avoid
+mistaking tightly set headline line boxes for clipped glyphs. Ellipsis truncation
+is deliberately flagged for review; it is not automatically a design defect.
+
+Entirely masked text, 1px accessibility helpers and text beneath currently running
+animations are exempt. The checker assumes fully masked text is intentional; it
+cannot infer author intent. The animation exemption also covers non-spatial
+animations, so reduced-motion captures are not a guaranteed fallback when those
+animations keep running. This is a screening heuristic, not proof that all text is
+visible; keep reviewing screenshots and interactive states.
