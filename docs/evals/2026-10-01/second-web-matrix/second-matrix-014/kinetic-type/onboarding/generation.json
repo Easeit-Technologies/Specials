@@ -1,0 +1,12 @@
+{
+  "status": "generated",
+  "provider": "native-agent",
+  "agent_id": "/root/kinetic_onboarding",
+  "model": "Fresh inherited native agent; exact model identifier unavailable",
+  "finished_at": "2026-10-01T15:16:25.886928+00:00",
+  "bundle_unchanged": true,
+  "prompt_sha256": "2a2746583405ebfdeebca343dd69ce7ab07d59985bacfc6f50a69a91faa40d5d",
+  "output_sha256": {
+    "index.html": "86fc9b5ea8fba5010b413f4d0847a124e4c99f67623921720933b3855536113b"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "measured": 12,
+  "below": 1,
+  "lowest": [
+    {
+      "text": "Your ideas, together in one place.",
+      "ratio": 4.02,
+      "required": 4.5,
+      "size": 15
+    }
+  ],
+  "method": "10th-percentile WCAG ratio per text box, 390x844, reduced motion; leads for review, not verdicts"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "accepted",
+  "reviewer": "Primary assistant; single reviewer",
+  "reviewed_at": "2026-10-01T15:24:19.726048+00:00",
+  "scores": {
+    "identity": 2,
+    "tokens": 2,
+    "hierarchy": 2,
+    "motion": 2,
+    "access": 2
+  },
+  "critical_blockers": [],
+  "notes": "Frosted flow card with filled orbital artwork retains glass identity. Mobile reading order is clear and desktop bounded; text screening passes. Progress and Back/Next completion work. Blur layers inside panes are avoided through fills.",
+  "evidence": [
+    "screenshots/mobile-motion.png",
+    "screenshots/mobile-reduced.png",
+    "screenshots/desktop-motion.png",
+    "screenshots/desktop-reduced.png",
+    "browser.json",
+    "contrast.json"
+  ],
+  "limits": "Static screenshot inspection plus scripted contract interactions; not a full accessibility, zoom, native or temporal motion audit."
+}

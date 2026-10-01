@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio — Your settings</title>
+<link rel="stylesheet" href="bundle/platforms/web/kinetic.css">
+<script>
+let preferences={notifications:true,reducedMotion:false};
+try { const stored=JSON.parse(localStorage.getItem('studio.preferences')); if(stored && typeof stored.notifications==='boolean' && typeof stored.reducedMotion==='boolean') preferences=stored; } catch {}
+const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let reduced=preferences.reducedMotion || systemMotion.matches;
+document.documentElement.dataset.reduced=String(reduced);
+const escape=(c)=>({'<':'&lt;','>':'&gt;','&':'&amp;'})[c]??c;
+</script>
+<style>
+*{box-sizing:border-box} .shell{max-width:1120px;margin:auto;padding:24px 20px 20px;min-height:100dvh;isolation:isolate;display:flex;flex-direction:column} .topline{display:flex;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)} .brand{color:var(--paper)} .layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px;flex:1} .hero{position:relative} .k-display{--size:84px} .hero .k-circle{margin-top:32px} .intro{margin-top:24px;max-width:320px} .intro p+p{margin-top:8px;color:var(--muted)} .section-label{display:flex;align-items:baseline;gap:12px;margin:12px 0 24px} h2.section-name{font:inherit;color:var(--paper);margin:0}.section-label .trailing{margin-left:auto} .profile{display:flex;align-items:center;gap:20px} .initials{width:72px;height:72px;display:grid;place-items:center;border:1px solid var(--edge);font-weight:200;flex-shrink:0} .profile p{margin:4px 0 0;color:var(--muted)} .profile .k-meta{margin-top:8px} .preferences{margin-top:48px} .setting{display:grid;grid-template-columns:1fr 48px;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:center} .setting:first-of-type{padding-top:0}.setting .description{display:block;color:var(--muted);margin-top:8px;max-width:310px} .check-area{display:flex;flex-direction:column;align-items:center;gap:4px} input[type=checkbox]{appearance:none;position:relative;width:28px;height:28px;border:1px solid var(--edge);border-radius:0;margin:8px 10px 4px;cursor:pointer;background:var(--ink)} input:checked{background:var(--accent);border-color:var(--accent)} input:checked:after{content:'';position:absolute;left:9px;top:4px;width:7px;height:14px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)} input:focus-visible{outline:2px solid var(--accent);outline-offset:5px} .state{font-size:12px;color:var(--muted)} input:checked+.state{color:var(--accent);font-weight:900} .motion-note{margin-top:16px;min-height:32px} .save-area{margin-top:32px} .k-button{width:100%} .status{min-height:40px;margin:12px 0 0;color:var(--muted)} .bottom{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:16px;margin-top:48px} [data-reduced=true] .k-char,[data-reduced=true] .k-enter,[data-reduced=true] .k-rule,[data-reduced=true] .k-roll__char,[data-reduced=true] .k-circle__mask>span,[data-reduced=true] .k-circle svg{animation:none!important} [data-reduced=true] .k-circle__ring{animation-play-state:paused} [data-reduced=true] .k-emphasis,[data-reduced=true] .k-roll{transition:none} [data-reduced=true] .k-roll__word--out{display:none}
+@media(max-width:720px){.shell{padding-top:20px}.layout{grid-template-columns:1fr;gap:48px;margin-top:32px}.hero .k-circle{position:absolute;right:0;top:0;margin:0;width:100px;height:100px}.hero h1{max-width:100%}.hero .k-line:first-child{padding-right:104px}.intro{margin-top:24px}.preferences{margin-top:48px}.bottom{margin-top:32px}.bottom span:last-child{max-width:140px;text-align:right}}
+</style>
+</head>
+<body class="kinetic-page">
+<main class="shell k-grid">
+<header class="topline k-meta"><span class="brand">Studio®</span><span>Personal settings / 01</span></header>
+<div class="layout">
+<div class="hero">
+<h1 class="k-display" aria-label="In your rhythm." data-delay="120"><span class="k-line" aria-hidden="true"><span class="k-drift">IN</span></span><span class="k-line" aria-hidden="true"><span class="k-drift">YOUR</span></span><span class="k-line" aria-hidden="true"><span class="k-drift k-accent">RHYTHM.</span></span></h1>
+<div class="k-circle k-meta" id="circle" data-text="STUDIO — MAKE IT YOURS — " data-delay="420" aria-hidden="true"></div>
+<div class="intro k-enter" style="--delay:560ms"><p class="k-title">A workspace that feels like you.</p><p class="k-body">Set the pace. Keep your focus.<br>Make room for your best work.</p></div>
+</div>
+<form id="settings">
+<section aria-labelledby="profile-heading">
+<div class="k-rule"></div><div class="section-label k-meta"><span class="k-accent">01</span><h2 id="profile-heading" class="section-name">Profile</h2><span class="trailing">Member</span></div>
+<div class="profile k-enter" style="--order:1"><div class="initials k-headline" aria-hidden="true">AM</div><div><h3 class="k-title">Alex Morgan</h3><p class="k-body">alex@studio.example</p><p class="k-meta">Independent designer</p></div></div>
+</section>
+<section class="preferences" aria-labelledby="preferences-heading">
+<div class="k-rule"></div><div class="section-label k-meta"><span class="k-accent">02</span><h2 id="preferences-heading" class="section-name">Preferences</h2><span class="trailing">Your pace</span></div>
+<label class="setting k-enter" style="--order:2"><span><span class="k-title">Notifications</span><span class="description k-body" id="notification-description">Stay in the loop with project activity and workspace updates.</span></span><span class="check-area"><input type="checkbox" id="notifications" data-testid="notifications" aria-label="Notifications" aria-describedby="notification-description"><span class="state k-meta" aria-hidden="true" id="notifications-state">On</span></span></label>
+<label class="setting k-enter" style="--order:3"><span><span class="k-title">Reduce motion</span><span class="description k-body" id="motion-description">Keep things still. Limit animated type and decorative movement.</span></span><span class="check-area"><input type="checkbox" id="motion" data-testid="reduced-motion" aria-label="Reduce motion" aria-describedby="motion-description motion-note"><span class="state k-meta" aria-hidden="true" id="motion-state">Off</span></span></label>
+<p id="motion-note" class="motion-note k-meta"></p>
+</section>
+<div class="save-area k-enter" style="--order:4"><button type="submit" class="k-button" data-testid="save" aria-label="Save changes"><span class="k-roll" id="save-label">Save changes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 10.6 5.4 16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></button><p class="status k-body" data-testid="status" role="status" aria-live="polite" aria-atomic="true">Your workspace. Your preferences.</p></div>
+</form>
+</div>
+<footer class="bottom k-meta"><span>Designed for focus.</span><span>Studio / Make it yours</span></footer>
+</main>
+<script src="kinetic-helpers.js"></script>
+<script>
+const notifications=document.getElementById('notifications'),motion=document.getElementById('motion'),status=document.querySelector('[data-testid=status]');
+notifications.checked=preferences.notifications;motion.checked=preferences.reducedMotion;
+function update(){
+reduced=motion.checked||systemMotion.matches;
+document.documentElement.dataset.reduced=String(reduced);
+document.getElementById('notifications-state').textContent=notifications.checked?'On':'Off';
+document.getElementById('motion-state').textContent=motion.checked?'On':'Off';
+document.getElementById('motion-note').textContent=systemMotion.matches?'Motion reduced by your device setting.':motion.checked?'Motion reduced. A quieter workspace.':'Motion follows your device preference.';
+}
+update();systemMotion.addEventListener('change',update);
+for(const control of [notifications,motion]) control.addEventListener('change',()=>{update();status.textContent='Unsaved changes.';});
+const headline=document.querySelector('h1');splitLetters(headline);fitDisplay(headline);addEventListener('resize',()=>fitDisplay(headline));circle(document.getElementById('circle'));
+roll(document.getElementById('save-label'),'SAVE CHANGES',{animate:false});
+document.getElementById('settings').addEventListener('submit',event=>{
+event.preventDefault();roll(document.getElementById('save-label'),'SAVE CHANGES');
+try{localStorage.setItem('studio.preferences',JSON.stringify({notifications:notifications.checked,reducedMotion:motion.checked}));status.textContent='Changes saved on this device.';}catch{status.textContent='Could not save preferences. Please try again.';}
+});
+</script>
+</body>
+</html>

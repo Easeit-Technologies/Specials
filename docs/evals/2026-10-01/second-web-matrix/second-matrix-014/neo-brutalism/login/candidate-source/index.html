@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio — Sign in</title>
+<link rel="stylesheet" href="bundle/platforms/web/brutal.css">
+<style>
+* { box-sizing: border-box; }
+.shell { max-width: 1040px; margin: auto; padding: 32px var(--gutter); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 900; letter-spacing: -.5px; }
+.brand-mark { display: grid; place-items: center; width: 48px; height: 48px; font-size: 26px; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: 96px 0 64px; }
+.intro { padding-right: 24px; }
+.eyebrow { margin: 0 0 24px; }
+h1 { margin-bottom: 24px !important; }
+.intro-copy { max-width: 340px; }
+.note { margin-top: 32px; display: flex; gap: 16px; align-items: center; }
+.note-icon { font-size: 44px; line-height: 1; }
+.note p { margin: 0; }
+.form-card { padding: 18px; }
+.card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.card-heading .t-mono { margin: 0; }
+.form-card h2 { margin-bottom: 8px; }
+form { margin-top: 24px; }
+.field { margin-bottom: 24px; }
+label { display: block; margin-bottom: 8px; }
+input { display: block; width: calc(100% - 3px); min-height: 52px; padding: 12px; font: 500 16px/22px var(--font-sans); }
+input::placeholder { color: var(--ink); opacity: 1; }
+input[aria-invalid="true"] { --fill: var(--pink); }
+.hint { margin: 8px 0 0; font-size: 12px; line-height: 18px; }
+.submit { width: calc(100% - 3px); min-height: 52px; justify-content: space-between; cursor: pointer; }
+.submit span:last-child { font-size: 24px; }
+.status { margin: 24px 3px 0 0; padding: 12px; font-size: 15px; line-height: 22px; }
+.status[data-state="error"] { --fill: var(--pink); }
+.status[data-state="success"] { --fill: var(--yellow); }
+footer { display: flex; justify-content: space-between; gap: 16px; border-top: 3px solid var(--ink); padding-top: 16px; }
+footer p { margin: 0; }
+@media (max-width: 700px) {
+.shell { padding-top: 24px; padding-bottom: 24px; }
+header > .t-mono { max-width: 100px; text-align: right; }
+main { grid-template-columns: 1fr; gap: 24px; padding: 32px 6px 32px 0; }
+.intro { padding: 0; }
+.eyebrow { margin-bottom: 12px; }
+h1 { margin-bottom: 16px !important; }
+.note { display: none; }
+footer { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body class="brutal-page">
+<div class="shell">
+<header>
+<div class="brand"><span class="block block--pink brand-mark" aria-hidden="true">✳</span>Studio.</div>
+<span class="t-mono">A space for big ideas</span>
+</header>
+<main>
+<section class="intro drop" style="--order:0" aria-labelledby="welcome">
+<p class="t-mono eyebrow">Your next great thing starts here</p>
+<h1 class="t-display" id="welcome">Less waiting.<br>More <span class="highlight">making.</span></h1>
+<p class="t-body intro-copy">Welcome back to Studio. A home for your ideas, messy drafts, and next big breakthroughs.</p>
+<div class="block block--pink card note drop" style="--order:1">
+<span class="note-icon" aria-hidden="true">↗</span>
+<div><p class="t-mono">Make room for possibility</p><p class="t-body">Pick up right where you left off.</p></div>
+</div>
+</section>
+<section class="block card form-card drop" style="--order:2" aria-labelledby="signin-heading">
+<div class="card-heading"><p class="t-mono">01 / Your workspace</p><span class="block block--pink tag">Demo access</span></div>
+<h2 class="t-title" id="signin-heading">Good to see you.</h2>
+<p class="t-body">Sign in and get your ideas moving.</p>
+<form data-testid="login-form" novalidate>
+<div class="field">
+<label class="t-mono" for="email">Email address</label>
+<input class="block" id="email" data-testid="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="status">
+</div>
+<div class="field">
+<label class="t-mono" for="password">Password</label>
+<input class="block" id="password" data-testid="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required aria-describedby="password-hint status">
+<p class="hint" id="password-hint">Use any demo password with 8 or more characters.</p>
+</div>
+<button class="block block--yellow button submit" data-testid="submit" type="submit"><span>Sign in to Studio</span><span aria-hidden="true">↗</span></button>
+<p class="block status" id="status" data-testid="status" role="status" aria-live="polite" aria-atomic="true">Demo only. Your credentials stay in this page.</p>
+</form>
+</section>
+</main>
+<footer class="t-mono"><p>Studio © 2026</p><p>Big ideas. Small beginnings.</p></footer>
+</div>
+<script>
+const form = document.querySelector('form');
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const status = document.getElementById('status');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  email.value = email.value.trim();
+  const emailValid = email.value.length > 0 && email.validity.valid;
+  const passwordValid = password.value.length >= 8;
+  email.setAttribute('aria-invalid', String(!emailValid));
+  password.setAttribute('aria-invalid', String(!passwordValid));
+  if (!emailValid || !passwordValid) {
+    status.dataset.state = 'error';
+    status.textContent = !emailValid && !passwordValid
+      ? 'Enter a valid email address and a password with at least 8 characters.'
+      : !emailValid ? 'Enter a valid email address, such as you@example.com.'
+      : 'Your password needs at least 8 characters. Give it another try.';
+    (!emailValid ? email : password).focus();
+    return;
+  }
+  status.dataset.state = 'success';
+  status.textContent = 'You’re signed in! Welcome to your Studio demo. Your ideas are up next.';
+});
+form.addEventListener('input', event => {
+  event.target.removeAttribute('aria-invalid');
+  if (status.dataset.state) {
+    delete status.dataset.state;
+    status.textContent = 'Ready when you are. Submit to check your demo details.';
+  }
+});
+</script>
+</body>
+</html>

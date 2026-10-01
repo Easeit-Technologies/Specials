@@ -1,0 +1,42 @@
+{
+  "id": "settings",
+  "name": "Settings",
+  "prompt": "Build a settings screen for a fictional product named Studio. Include a profile summary, two native checkbox controls labelled Notifications and Reduce motion, and a Save changes button. Persist the two preferences locally after save and restore them on reload. Reduced motion should actually stop non-essential decorative motion when enabled, and respect the OS preference. Use data-testid=\"notifications\" and data-testid=\"reduced-motion\" on the native checkboxes, data-testid=\"save\" on the button, and visible aria-live feedback data-testid=\"status\". Save feedback must include \"saved\". Make the control states obvious.",
+  "review": [
+    "Checked, unchecked, focus, and saved states stay visually coherent.",
+    "Sections and hierarchy work without copying the showcase layout.",
+    "Reduce motion control changes motion as promised."
+  ],
+  "style": "neo-brutalism",
+  "style_name": "Neo-brutalism",
+  "bundle_version": "0.1.1",
+  "bundle_sha256": "7f4b6ea3c6c72ffed8bda462a969e6b8ab2fe72855e30b1cf35d2da94d11f775",
+  "bundle_files": {
+    "INSTALL.md": "01b5e3c3b803d8e07d32139926f26c679220c30a00474bd14e53e1380773df12",
+    "SKILL.md": "58a59501ee49493d1be784641ea995b9ee9618df5445c0676eef6d71a6be3813",
+    "adapters/AGENTS.md": "829826a4d5f7106470409139b95af456224e76e039a4a43dc31d5a581fe644a3",
+    "adapters/copilot-instructions.md": "51548d5973c389cef6dd4c4b6124b8882f1126a3baa65ee38e7fe1205a026d27",
+    "adapters/cursor/neo-brutalism.mdc": "e412304415c242700e5203a0d715540fb14bc81d7f4af74216e2824132b685a5",
+    "anti-patterns.md": "20bcd42bfb1d44a65e08c765192f86a7fa810f232875dd95a1c8efb01a733c5d",
+    "checklist.md": "08d3d5b1e6e1bf8917a75c65a3cd2a7b56ea15745fd54a210471c27efeab7190",
+    "components/block.md": "f28a29f853ca74099e752c2c691b9d11bda324f77ee7a78d1779921148aef7b4",
+    "components/button.md": "3c62ee209d57dfb0cf256b1f1d5446d1c2fef05cd81f0e88c4a98ce501056456",
+    "components/card.md": "5891a4ee5b8bfc7f0f89048e9f3e92b51a4d42449e9863385083894d620bbf42",
+    "components/checkbox.md": "685f88bdba138e47d857ecd205835310a1f94d85606c1ea56bbd9064b9501beb",
+    "components/chip-and-tag.md": "0770505b89509ee25cbf871cc910e6f7d6f1a495131c6d3b7d89977c47bd97ec",
+    "components/decoration.md": "26258c102c3686d0260c9d386394219ddf63f06c165aab9e1e62899fba83f6f4",
+    "components/progress.md": "f0a69f31705457ec0ba2f94eb7e2ad7402273334bb32477db1b48a1291420999",
+    "components/tab-bar.md": "0570277fe819fe37a3fd0b91e423678c136708c07495a6bc92376666cfa3aa16",
+    "motion.json": "918a9efc573b2fc7c760b31f762f66cecd72e4acfc0dacc6a96d83be472b071f",
+    "platforms/compose/BrutalChoreography.kt": "1fdf0f4bc31a3e1ef8200bd247454d9655666325a8d3db897a95ad302b6e4f10",
+    "platforms/compose/BrutalComponents.kt": "fae9575c199f4e14d68a0857b99f7f819dd884a48b834f499c99a712798a7509",
+    "platforms/compose/BrutalShowcase.kt": "e34e60973d316c0ea141c16461d7da4bdea275f3568fb85b5442f4c0eab5f4a8",
+    "platforms/compose/BrutalTokens.kt": "4817b0c1e8668d7abdf69b92e265ec0c67b223f23040f6d2a2c6a5938c7f65a3",
+    "platforms/compose/Motion.kt": "6fd62452a04581cfac0fe39db3243532e8b2cfde9d4996c0e81e17e798b62ffc",
+    "platforms/web/Brutal.tsx": "d28728a39b81d009904f3e890e46731530422ba040a82a9c844474f03d1ae6af",
+    "platforms/web/brutal.css": "6b6c89cde6b4e1cac4ae84778d45bbb635eeb37fe288fba775514c07059986f9",
+    "platforms/web/example.html": "311266fca73611137feb768f514da154d6569005ee036105b2f3350d1d956150",
+    "reference/showcase.png": "c765eb4d007db91911f7a9526bd17e18787b57d87858d5591d3961207dd6daf1",
+    "tokens.json": "c17e855fa4a4c76756198598588028bf4b0b3bcf5545fbf04c808860dc9c551e"
+  }
+}

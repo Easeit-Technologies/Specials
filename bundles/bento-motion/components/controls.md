@@ -14,3 +14,31 @@ Controls sit on the page above the grid, never inside the grid as tiles.
 
 **Compose:** `BentoSegmented(options, selected, label, onSelect)`, `BentoIconButton(onClick, contentDescription) { Icon(…) }`, `BentoButton(text, onClick, tone = BentoTone.Accent)`
 **Web:** `.segmented` with `--count` / `--index`, `.icon-button`, `.button.button--night`, `.button--accent`.
+
+## Settings state and first paint
+
+Restoring saved preferences or the OS reduced-motion preference is initialization,
+not user feedback. A switch must start in its final position without sliding.
+For custom settings controls, put `data-bento-restoring` on their container in the
+initial HTML. The supplied CSS suppresses transitions, including pseudo-elements:
+
+```html
+<form id="settings" data-bento-restoring>…</form>
+```
+
+```js
+const form = document.querySelector('#settings');
+// Read storage defensively, then apply checked/value and the effective motion state.
+restoreSettings();
+// Commit those styles while transition suppression is still active.
+void form.offsetWidth;
+form.removeAttribute('data-bento-restoring');
+```
+
+Apply the same sequence for later programmatic restores. Only direct user actions
+should enable control feedback. For custom switch thumbs, explicitly disable their
+movement under `prefers-reduced-motion: reduce` and the app's reduce-motion class;
+cover the input and its pseudo-elements. The OS preference always wins. Do not
+animate initial values with Compose `animate*AsState`: initialize remembered state
+from the restored value before composing the control. Existing token values and
+press springs are unchanged.

@@ -1,0 +1,13 @@
+{
+  "status": "generated",
+  "provider": "native-agent",
+  "agent_id": "/root/bento_onboarding",
+  "model": "Fresh inherited native agent; exact model identifier unavailable",
+  "finished_at": "2026-10-01T15:13:00.632946+00:00",
+  "bundle_unchanged": true,
+  "prompt_sha256": "f93c63f2be898c11d8bb2be17e6ae4cd97496b84caf1017cff7465c14e1f711a",
+  "output_sha256": {
+    "index.html": "66c7fecd509def882b0990afeb4d9ee0e8f7b6f8f17b725978f80d1e02a37a2f",
+    "bento-helpers.js": "1dfa3df604e4c59d8b484bea189df84c5cea6bcc3e24e30e3866292b56b9c543"
+  }
+}

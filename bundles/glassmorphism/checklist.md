@@ -11,7 +11,7 @@ Go through every line before handing back a screen.
 - [ ] Backdrop is visible between panes. No pane fills the screen.
 
 ## Content
-- [ ] Text is solid white at 100 / 72 / 48 %. Colour appears only as `accent` on small elements.
+- [ ] Text is solid white at 100 / 90 / 86 %. Colour appears only as `accent` on small elements.
 - [ ] Type uses the six styles in `tokens.json` (display, title, body, label, caption, numeric).
 - [ ] Eyebrow captions are uppercase.
 
@@ -22,7 +22,7 @@ Go through every line before handing back a screen.
 - [ ] Reduced motion: no entrance movement and a frozen backdrop. Press feedback still works.
 
 ## Accessibility
-- [ ] Only the title and one-line intro sit on the bare backdrop (in the veiled top third); every caption, status and helper line is inside a pane or on a fill.
+- [ ] Only the title and one-line intro sit on the bare backdrop (in the veiled top third); every caption, status and helper line is inside a pane or on a fill. The intro uses `content.secondary` (90%), never an extra opacity reduction; measure it on the rendered backdrop too.
 - [ ] All text is at least 4.5:1 against the *brightest* part of the backdrop it can drift over. The shade, the top veil and the 90/86% text levels give this for the house aurora; brighter backdrops need a stronger shade, never a stronger white frost.
 - [ ] Touch targets are at least 48 × 48, including icon buttons and chips (36 tall visually, 48 hit area).
 - [ ] Icon-only buttons have content descriptions / `aria-label`.

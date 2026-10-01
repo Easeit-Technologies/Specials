@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome back · Studio</title>
+<link rel="stylesheet" href="bundle/platforms/web/clay.css">
+<style>
+*{box-sizing:border-box}body{display:flex;flex-direction:column}header,main,footer{width:min(100%,1008px);margin-inline:auto}header{padding:32px 24px;display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:20px;font-size:26px;font-weight:800}.brand{font-size:20px;font-weight:800}header .t-caption{margin-left:auto}main{flex:1;display:grid;grid-template-columns:1fr 420px;align-items:center;gap:64px;padding:32px 24px 64px}.intro{position:relative}.sculpture{height:208px;position:relative;margin-bottom:24px}.sculpture .blob{width:188px;position:absolute;left:40px;top:0}.sculpture .blob--sphere{width:72px;left:0;top:124px;--fill:var(--butter);--deep:var(--butter-deep)}.intro h1{margin:12px 0 16px;max-width:340px}.intro p{max-width:310px}.intro .eyebrow{font-weight:700}.note{display:flex;gap:12px;align-items:center;margin-top:32px}.note .clay{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px}.note span:last-child{max-width:240px}.login-card h2{margin:8px 0}.login-card>.t-body{margin-bottom:24px}.field{display:grid;gap:8px;margin-bottom:20px}input{width:100%;min-width:0;height:56px;padding:16px;font:500 16px/24px var(--font)}input::placeholder{color:var(--ink-soft);opacity:.8}input:focus-visible{outline:3px solid var(--lilac-deep);outline-offset:4px}input[aria-invalid="true"]{outline:2px solid var(--ink-soft);outline-offset:3px}.helper{margin:0}.submit{width:100%;margin-top:4px;font-weight:700}.submit svg{fill:none;stroke:currentColor;stroke-width:2}.status{min-height:62px;margin:20px 0 0;padding:12px 16px;border-radius:20px;line-height:20px}.status[data-state="error"]{background:var(--butter);color:var(--ink)}.status[data-state="success"]{background:var(--mint);color:var(--ink)}.demo{margin:20px 8px 0;text-align:center}footer{padding:0 24px 24px;display:flex;justify-content:space-between;gap:16px}.footer-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink-soft);margin-right:8px}@media(max-width:720px){header{padding:24px}header .t-caption{display:none}main{grid-template-columns:1fr;gap:24px;padding:8px 24px 32px;max-width:468px}.intro{padding-right:90px}.sculpture{position:absolute;right:-8px;top:4px;width:104px;height:112px;margin:0}.sculpture .blob{width:104px;left:0}.sculpture .blob--sphere{display:none}.intro h1{font-size:34px;line-height:40px;margin:8px 0 12px}.intro p{max-width:260px}.note{display:none}.login-card h2{margin-top:0}.login-card>.t-body{margin-bottom:20px}footer{font-size:12px}.status{margin-top:16px}.demo{margin-top:16px}}
+</style>
+</head>
+<body class="clay-page">
+<header class="pop" style="--order:0"><span class="clay clay--peach brand-mark" aria-hidden="true">s</span><span class="brand">Studio</span><span class="t-caption">A little space for big ideas.</span></header>
+<main>
+<section class="intro pop" style="--order:1" aria-labelledby="intro-title">
+<div class="sculpture" aria-hidden="true"><div class="blob"><div class="blob__body"></div></div><div class="blob blob--sphere"><div class="blob__body"></div></div></div>
+<p class="t-caption eyebrow">Make room for your next idea</p>
+<h1 class="t-display" id="intro-title">Good things<br>take shape here.</h1>
+<p class="t-body">A cosy home for your projects, little sparks, and everything you’re making next.</p>
+<div class="note"><span class="clay clay--mint" aria-hidden="true">✓</span><span class="t-caption">Your ideas. Your pace.<br>All together in Studio.</span></div>
+</section>
+<div class="pop" style="--order:2">
+<section class="clay clay--milk card login-card" aria-labelledby="login-title">
+<h2 class="t-title" id="login-title">Welcome back</h2>
+<p class="t-body">Settle in. Let’s make something good.</p>
+<form data-testid="login-form" novalidate>
+<div class="field"><label class="t-label" for="email">Email address</label><input class="well" id="email" data-testid="email" type="email" autocomplete="username" placeholder="you@example.com" required aria-describedby="status"></div>
+<div class="field"><label class="t-label" for="password">Password</label><input class="well" id="password" data-testid="password" type="password" autocomplete="current-password" placeholder="Your password" minlength="8" required aria-describedby="password-help status"><p class="t-caption helper" id="password-help">Use at least 8 characters.</p></div>
+<button class="clay clay--lilac button press submit" data-testid="submit" type="submit">Sign in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<p class="well t-caption status" id="status" data-testid="status" role="status" aria-live="polite" aria-atomic="true">Try the demo with any valid email and a password of 8 or more characters.</p>
+</form>
+</section>
+<p class="t-caption demo">Just a demo. Your details stay in this page.</p>
+</div>
+</main>
+<footer class="t-caption"><span>Studio · A softer place to create</span><span><span class="footer-dot" aria-hidden="true"></span>Made for your flow</span></footer>
+<script>
+const form=document.querySelector('form');
+const email=document.getElementById('email');
+const password=document.getElementById('password');
+const status=document.getElementById('status');
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ email.value=email.value.trim();
+ const emailOkay=email.value.length>0&&email.validity.valid;
+ const passwordOkay=password.value.length>=8;
+ email.setAttribute('aria-invalid',String(!emailOkay));
+ password.setAttribute('aria-invalid',String(!passwordOkay));
+ if(!emailOkay||!passwordOkay){
+  status.dataset.state='error';
+  status.textContent=!emailOkay&&!passwordOkay?'Enter a valid email address and a password with at least 8 characters.':!emailOkay?'Enter a valid email address, like you@example.com.':'Your password needs at least 8 characters. Please try again.';
+  (!emailOkay?email:password).focus();
+  return;
+ }
+ status.dataset.state='success';
+ status.textContent='You’re signed in! Welcome to your Studio demo. Let’s give your next idea a home.';
+});
+form.addEventListener('input',event=>{
+ event.target.removeAttribute('aria-invalid');
+ if(status.dataset.state){delete status.dataset.state;status.textContent='When you’re ready, sign in to try your Studio demo.';}
+});
+const button=document.querySelector('.submit');
+let down=0,timer;
+function press(){clearTimeout(timer);down=performance.now();button.classList.add('is-pressed');}
+function release(){timer=setTimeout(()=>button.classList.remove('is-pressed'),Math.max(0,90-(performance.now()-down)));}
+button.addEventListener('pointerdown',event=>{if(event.button===0){press();button.setPointerCapture(event.pointerId);}});
+button.addEventListener('pointerup',release);
+button.addEventListener('pointercancel',release);
+button.addEventListener('keydown',event=>{if((event.key===' '||event.key==='Enter')&&!event.repeat)press();});
+button.addEventListener('keyup',release);
+button.addEventListener('blur',release);
+</script>
+</body>
+</html>

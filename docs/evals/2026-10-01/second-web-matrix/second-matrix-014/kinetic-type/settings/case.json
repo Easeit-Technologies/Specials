@@ -1,0 +1,41 @@
+{
+  "id": "settings",
+  "name": "Settings",
+  "prompt": "Build a settings screen for a fictional product named Studio. Include a profile summary, two native checkbox controls labelled Notifications and Reduce motion, and a Save changes button. Persist the two preferences locally after save and restore them on reload. Reduced motion should actually stop non-essential decorative motion when enabled, and respect the OS preference. Use data-testid=\"notifications\" and data-testid=\"reduced-motion\" on the native checkboxes, data-testid=\"save\" on the button, and visible aria-live feedback data-testid=\"status\". Save feedback must include \"saved\". Make the control states obvious.",
+  "review": [
+    "Checked, unchecked, focus, and saved states stay visually coherent.",
+    "Sections and hierarchy work without copying the showcase layout.",
+    "Reduce motion control changes motion as promised."
+  ],
+  "style": "kinetic-type",
+  "style_name": "Kinetic type",
+  "bundle_version": "0.1.2",
+  "bundle_sha256": "a4b943a32eb0b0d5f62a789b5789a77d6c1a25e83a5e0539789cf6d1a43556dd",
+  "bundle_files": {
+    "INSTALL.md": "743738e94e04a49e8a836f204ba13a76a41015ea37580f0c9aac857bfcb2eff1",
+    "SKILL.md": "66c5cce512fc02cb14ec34fe9d07fdecfef741250fefd444d9080ae62520aef4",
+    "adapters/AGENTS.md": "81511c03d840aa942894c00780d01d046118305a718c4fc4edda39e5c0e7aadd",
+    "adapters/copilot-instructions.md": "536793915b075e42f2ac17845db32ad4cc40312bd8e3eb4884fddf2bfa6470d5",
+    "adapters/cursor/kinetic-type.mdc": "ea514eba4bfe9126bd5b80024f0fd96e54d9523910604b8bf8d3fdaef9ad515d",
+    "anti-patterns.md": "777d740b67f82d97384b33dd2da05b7c73fd7a6825ed0df9e45cd599ba45179c",
+    "checklist.md": "bff0b07dcba84c8d83db01b7703f07ec56c84c5e0ecc0d99b3acc962dcc964ec",
+    "components/ambient.md": "c12cf40a24a6c1cf616a582d1610c0627c44bf0238a7fd9b70017eca815350f1",
+    "components/controls.md": "fc8861c57dfd4a1070e2f0822472e47a61fa1f0030d88e1fa416f4705a5a2016",
+    "components/emphasis.md": "98f0b053b8a218d89174a4dd98037dab18ef3e8e584c3d48b930dd2bbf55a4e1",
+    "components/letters.md": "51402aa5bdaabf84e31faad7cf7f33a4ca3b879b0efec68a7465a9604ece4896",
+    "components/odometer.md": "c1d9296261c39a7cb767f4697aef4713b61021fc1be06e606580d4f76ccbaf15",
+    "components/roll.md": "18d7f78b78c954b235c7e7ddf492c6af63b6092d58271de56187ac19770d7714",
+    "components/scramble.md": "73792a28c0943e37c499e387ab4a77a4f4cc309db4d316c26a559530388ba3a4",
+    "motion.json": "1f9d54a33b7f87dcdccc2fa97cb32d68a57930be0733c2db9487eb877ee8d00b",
+    "platforms/compose/KineticChoreography.kt": "e4112adfa20a377392b2b7d270ff32ade73917f375243c913c47e874517f02a7",
+    "platforms/compose/KineticComponents.kt": "9b4ed36ceebea5aeb7e31d7dcd8d842ee5bf3cdde0320254a5eadd975c4865c8",
+    "platforms/compose/KineticShowcase.kt": "1b2abaeae60199c5ad469660296a3bb09fb0efdc9270c985ddae4eb64ed6188d",
+    "platforms/compose/KineticTokens.kt": "dddd486c5a4a971bbbf8198a7140997106efd1ad55ea6f2db93ccdcf923ea73b",
+    "platforms/compose/Motion.kt": "bd5306a0a44b97701d1ccdd8161651fff6a66db308febdd6eb6cdcf35c8cc815",
+    "platforms/web/Kinetic.tsx": "b8cc4288658425a26be0d99b45e0a12a4c83283420c035727cbbdcfd1bc7c35e",
+    "platforms/web/example.html": "33de057a8aa1566a403fa0039e24d2b3000854940678030697497b9a02257749",
+    "platforms/web/kinetic.css": "60191bb0ea215006c45a918d8f3160a5b5fa122ce520e0d2c5f243e7bb373631",
+    "reference/showcase.png": "e98a2a5b800603e6ca4566f34521c2f134e84c31450138d472168d34deccb123",
+    "tokens.json": "d9e7837f80e269d9ab2731dabab68f0104d7fbdacd9201913d27409a4bbb32d8"
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "mobile-motion: initial: motion inventory",
+      "passed": true,
+      "detail": "{\"samples\":3,\"animations\":[{\"name\":\"clay-pop\",\"properties\":[\"scale\",\"translate\"],\"target\":\"SECTION\",\"state\":\"running\",\"duration\":\"970\",\"activeDuration\":\"970\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"clay-fade\",\"properties\":[\"opacity\"],\"target\":\"SECTION\",\"state\":\"running\",\"duration\":\"323.3333333333333\",\"activeDuration\":\"323.3333333333333\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":false},{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":false}],\"violations\":6}"
+    },
+    {
+      "name": "mobile-motion: accessible names (heuristic)",
+      "passed": true,
+      "detail": "{\"count\":1,\"unnamed\":[],\"width\":390,\"documentWidth\":390,\"viewportX\":\"clip\",\"scrollable\":false}"
+    },
+    {
+      "name": "mobile-motion: clipped text",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile-motion: horizontal overflow",
+      "passed": true,
+      "detail": "No sideways scroll; 390px content / 390px viewport; viewport overflow-x clip"
+    },
+    {
+      "name": "mobile-motion: keyboard focus",
+      "passed": true,
+      "detail": "4 tab stops on controls (may repeat)"
+    },
+    {
+      "name": "mobile-motion: visible focus evidence (heuristic)",
+      "passed": true,
+      "detail": "4 tab stops with computed focus styling (may repeat)"
+    },
+    {
+      "name": "mobile-motion: hook step-title",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-motion: hook next",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-motion: native button next",
+      "passed": true,
+      "detail": "Expected native button"
+    },
+    {
+      "name": "mobile-motion: hook status",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-motion: live status semantics",
+      "passed": true,
+      "detail": "Status must have an explicit or implicit live region"
+    },
+    {
+      "name": "mobile-motion: back unavailable on step one",
+      "passed": true,
+      "detail": "Back must be absent, hidden or disabled on the first step"
+    },
+    {
+      "name": "mobile-motion: second heading",
+      "passed": true,
+      "detail": "First=\"Meet your creative home\"; second=\"What sparks your creativity?\""
+    },
+    {
+      "name": "mobile-motion: back hook",
+      "passed": true,
+      "detail": "Expected one native Back button after Next"
+    },
+    {
+      "name": "mobile-motion: back restores heading",
+      "passed": true,
+      "detail": "Expected \"Meet your creative home\""
+    },
+    {
+      "name": "mobile-motion: third heading",
+      "passed": true,
+      "detail": "Third=\"A space that’s all yours\""
+    },
+    {
+      "name": "mobile-motion: onboarding completion",
+      "passed": true,
+      "detail": "Visible status must contain ready; actual=\"You’re ready to create. Make something you love.\""
+    },
+    {
+      "name": "mobile-motion: after interactions: motion inventory",
+      "passed": true,
+      "detail": "{\"samples\":6,\"animations\":[{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":false}],\"violations\":24}"
+    },
+    {
+      "name": "mobile-motion: runtime and asset errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile-motion: unexpected external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile-reduced: initial: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":7,\"animations\":[{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":false}],\"violations\":0}"
+    },
+    {
+      "name": "mobile-reduced: accessible names (heuristic)",
+      "passed": true,
+      "detail": "{\"count\":1,\"unnamed\":[],\"width\":390,\"documentWidth\":390,\"viewportX\":\"clip\",\"scrollable\":false}"
+    },
+    {
+      "name": "mobile-reduced: clipped text",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile-reduced: horizontal overflow",
+      "passed": true,
+      "detail": "No sideways scroll; 390px content / 390px viewport; viewport overflow-x clip"
+    },
+    {
+      "name": "mobile-reduced: keyboard focus",
+      "passed": true,
+      "detail": "4 tab stops on controls (may repeat)"
+    },
+    {
+      "name": "mobile-reduced: visible focus evidence (heuristic)",
+      "passed": true,
+      "detail": "4 tab stops with computed focus styling (may repeat)"
+    },
+    {
+      "name": "mobile-reduced: hook step-title",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-reduced: hook next",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-reduced: native button next",
+      "passed": true,
+      "detail": "Expected native button"
+    },
+    {
+      "name": "mobile-reduced: hook status",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-reduced: live status semantics",
+      "passed": true,
+      "detail": "Status must have an explicit or implicit live region"
+    },
+    {
+      "name": "mobile-reduced: back unavailable on step one",
+      "passed": true,
+      "detail": "Back must be absent, hidden or disabled on the first step"
+    },
+    {
+      "name": "mobile-reduced: second heading",
+      "passed": true,
+      "detail": "First=\"Meet your creative home\"; second=\"What sparks your creativity?\""
+    },
+    {
+      "name": "mobile-reduced: back hook",
+      "passed": true,
+      "detail": "Expected one native Back button after Next"
+    },
+    {
+      "name": "mobile-reduced: back restores heading",
+      "passed": true,
+      "detail": "Expected \"Meet your creative home\""
+    },
+    {
+      "name": "mobile-reduced: third heading",
+      "passed": true,
+      "detail": "Third=\"A space that’s all yours\""
+    },
+    {
+      "name": "mobile-reduced: onboarding completion",
+      "passed": true,
+      "detail": "Visible status must contain ready; actual=\"You’re ready to create. Make something you love.\""
+    },
+    {
+      "name": "mobile-reduced: after interactions: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":6,\"animations\":[{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":false}],\"violations\":0}"
+    },
+    {
+      "name": "mobile-reduced: runtime and asset errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile-reduced: unexpected external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-motion: initial: motion inventory",
+      "passed": true,
+      "detail": "{\"samples\":7,\"animations\":[{\"name\":\"clay-pop\",\"properties\":[\"scale\",\"translate\"],\"target\":\"SECTION\",\"state\":\"running\",\"duration\":\"970\",\"activeDuration\":\"970\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"clay-fade\",\"properties\":[\"opacity\"],\"target\":\"SECTION\",\"state\":\"running\",\"duration\":\"323.3333333333333\",\"activeDuration\":\"323.3333333333333\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":false},{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":false}],\"violations\":42}"
+    },
+    {
+      "name": "desktop-motion: accessible names (heuristic)",
+      "passed": true,
+      "detail": "{\"count\":1,\"unnamed\":[],\"width\":1280,\"documentWidth\":1280,\"viewportX\":\"clip\",\"scrollable\":false}"
+    },
+    {
+      "name": "desktop-motion: clipped text",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-motion: horizontal overflow",
+      "passed": true,
+      "detail": "No sideways scroll; 1280px content / 1280px viewport; viewport overflow-x clip"
+    },
+    {
+      "name": "desktop-motion: keyboard focus",
+      "passed": true,
+      "detail": "4 tab stops on controls (may repeat)"
+    },
+    {
+      "name": "desktop-motion: visible focus evidence (heuristic)",
+      "passed": true,
+      "detail": "4 tab stops with computed focus styling (may repeat)"
+    },
+    {
+      "name": "desktop-motion: hook step-title",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-motion: hook next",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-motion: native button next",
+      "passed": true,
+      "detail": "Expected native button"
+    },
+    {
+      "name": "desktop-motion: hook status",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-motion: live status semantics",
+      "passed": true,
+      "detail": "Status must have an explicit or implicit live region"
+    },
+    {
+      "name": "desktop-motion: back unavailable on step one",
+      "passed": true,
+      "detail": "Back must be absent, hidden or disabled on the first step"
+    },
+    {
+      "name": "desktop-motion: second heading",
+      "passed": true,
+      "detail": "First=\"Meet your creative home\"; second=\"What sparks your creativity?\""
+    },
+    {
+      "name": "desktop-motion: back hook",
+      "passed": true,
+      "detail": "Expected one native Back button after Next"
+    },
+    {
+      "name": "desktop-motion: back restores heading",
+      "passed": true,
+      "detail": "Expected \"Meet your creative home\""
+    },
+    {
+      "name": "desktop-motion: third heading",
+      "passed": true,
+      "detail": "Third=\"A space that’s all yours\""
+    },
+    {
+      "name": "desktop-motion: onboarding completion",
+      "passed": true,
+      "detail": "Visible status must contain ready; actual=\"You’re ready to create. Make something you love.\""
+    },
+    {
+      "name": "desktop-motion: after interactions: motion inventory",
+      "passed": true,
+      "detail": "{\"samples\":7,\"animations\":[{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":false}],\"violations\":28}"
+    },
+    {
+      "name": "desktop-motion: runtime and asset errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-motion: unexpected external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-reduced: initial: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":6,\"animations\":[{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":false}],\"violations\":0}"
+    },
+    {
+      "name": "desktop-reduced: accessible names (heuristic)",
+      "passed": true,
+      "detail": "{\"count\":1,\"unnamed\":[],\"width\":1280,\"documentWidth\":1280,\"viewportX\":\"clip\",\"scrollable\":false}"
+    },
+    {
+      "name": "desktop-reduced: clipped text",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-reduced: horizontal overflow",
+      "passed": true,
+      "detail": "No sideways scroll; 1280px content / 1280px viewport; viewport overflow-x clip"
+    },
+    {
+      "name": "desktop-reduced: keyboard focus",
+      "passed": true,
+      "detail": "4 tab stops on controls (may repeat)"
+    },
+    {
+      "name": "desktop-reduced: visible focus evidence (heuristic)",
+      "passed": true,
+      "detail": "4 tab stops with computed focus styling (may repeat)"
+    },
+    {
+      "name": "desktop-reduced: hook step-title",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-reduced: hook next",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-reduced: native button next",
+      "passed": true,
+      "detail": "Expected native button"
+    },
+    {
+      "name": "desktop-reduced: hook status",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-reduced: live status semantics",
+      "passed": true,
+      "detail": "Status must have an explicit or implicit live region"
+    },
+    {
+      "name": "desktop-reduced: back unavailable on step one",
+      "passed": true,
+      "detail": "Back must be absent, hidden or disabled on the first step"
+    },
+    {
+      "name": "desktop-reduced: second heading",
+      "passed": true,
+      "detail": "First=\"Meet your creative home\"; second=\"What sparks your creativity?\""
+    },
+    {
+      "name": "desktop-reduced: back hook",
+      "passed": true,
+      "detail": "Expected one native Back button after Next"
+    },
+    {
+      "name": "desktop-reduced: back restores heading",
+      "passed": true,
+      "detail": "Expected \"Meet your creative home\""
+    },
+    {
+      "name": "desktop-reduced: third heading",
+      "passed": true,
+      "detail": "Third=\"A space that’s all yours\""
+    },
+    {
+      "name": "desktop-reduced: onboarding completion",
+      "passed": true,
+      "detail": "Visible status must contain ready; actual=\"You’re ready to create. Make something you love.\""
+    },
+    {
+      "name": "desktop-reduced: after interactions: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":6,\"animations\":[{\"name\":\"clay-ground\",\"properties\":[\"opacity\",\"scale\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"6000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-float\",\"properties\":[\"translate\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"3000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true},{\"name\":\"clay-morph\",\"properties\":[\"border-bottom-left-radius\",\"border-bottom-right-radius\",\"border-top-left-radius\",\"border-top-right-radius\"],\"target\":\"DIV\",\"state\":\"paused\",\"duration\":\"9000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":false}],\"violations\":0}"
+    },
+    {
+      "name": "desktop-reduced: runtime and asset errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-reduced: unexpected external requests",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "screenshots": [
+    "screenshots/mobile-motion.png",
+    "screenshots/mobile-reduced.png",
+    "screenshots/desktop-motion.png",
+    "screenshots/desktop-reduced.png"
+  ],
+  "errors": [],
+  "limitations": [
+    "Accessible-name checks use DOM heuristics, not a full accessibility-tree or WCAG audit; counts cover visible inputs and buttons.",
+    "Keyboard focus evidence compares computed outline, shadow, border and background styles; it cannot prove perceptibility or every control reachable.",
+    "Contrast is not automatically assessed. Screenshots require human review for contrast, clipping, layout and animation quality.",
+    "Motion sampling detects Web Animations/CSS animations every 50 ms; short-lived animations, requestAnimationFrame, canvas, WebGL and video motion may evade detection.",
+    "Under reduced motion only movement counts as a violation (transform, position, offset paths, scrolling backgrounds) when it loops or runs over 150 ms. Colour, opacity, blur and shadow changes are allowed.",
+    "Motion coverage uses prefers-reduced-motion OS emulation only; no CSS or screenshot animation disabling is injected.",
+    "Layout, focus and screenshots are taken after finite entrance animations settle (up to 2.5 s); overflow that exists only mid-entrance is not reported.",
+    "Reduced motion is checked at load and again after interactions settle; brief feedback for a press or toggle the checker itself made is allowed, as every bundle specifies.",
+    "Clipped text is partly visible text whose glyphs extend past an ancestor that hides overflow, including ellipsis truncation; text that is mid-animation, or wholly hidden on purpose (masks, odometers), is exempt.",
+    "Interaction checks exercise demo contracts only, not authentication security or comprehensive application correctness."
+  ]
+}

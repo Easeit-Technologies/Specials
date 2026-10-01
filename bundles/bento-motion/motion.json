@@ -106,6 +106,7 @@
     "reflow": "tiles jump to their new place",
     "live": "counters and charts show their final values",
     "ambient": "pulse, sun, photo drift and equaliser stop",
-    "press": "keep: it is feedback, not decoration"
+    "press": "keep: it is feedback, not decoration",
+    "initialization": "Restore persisted and OS control state before enabling transitions. Initialization is not press feedback; switches must not slide on first paint. Under reduced motion, custom switch movement stays off; direct press feedback may remain."
   }
 }

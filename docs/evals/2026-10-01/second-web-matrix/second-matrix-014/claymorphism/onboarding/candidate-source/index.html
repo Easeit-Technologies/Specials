@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Studio</title>
+<link rel="stylesheet" href="bundle/platforms/web/clay.css">
+<style>
+*{box-sizing:border-box}body{padding:32px 24px}header{max-width:1040px;margin:auto;display:flex;align-items:center;gap:12px}.brand{font-size:24px;font-weight:800;letter-spacing:-.8px}.mark{width:44px;height:44px;display:grid;place-items:center;border-radius:16px;font-size:26px;font-weight:800}.header-note{margin-left:auto}main{max-width:960px;margin:88px auto 48px;display:grid;grid-template-columns:1fr 440px;gap:64px;align-items:center}.intro{position:relative}.art{height:208px;position:relative}.art .blob{width:188px;position:absolute;left:44px;top:0}.art .blob--sphere{width:64px;left:8px;top:128px;--fill:var(--butter);--deep:var(--butter-deep)}.intro h1{max-width:350px;margin:16px 0}.intro p{max-width:320px}.small-note{display:flex;gap:8px;align-items:center;margin-top:24px}.small-note span:first-child{color:var(--ink)}.flow{padding:var(--card-padding)}.progress-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.steps{display:flex;justify-content:space-between;margin:12px 0 32px;padding:0;list-style:none;font-size:13px;font-weight:600;color:var(--ink-soft)}.steps li[aria-current]{color:var(--ink);font-weight:800}.step-heading{margin:0 0 8px;outline:none}.step-heading:focus-visible{outline:3px solid var(--lilac-deep);outline-offset:4px;border-radius:16px}.content{min-height:300px}.workspace{margin:24px 0 20px;padding:20px;border-radius:20px}.workspace-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}.mini-icon{width:44px;height:44px;border-radius:16px;display:grid;place-items:center;font-size:23px}.workspace-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sample{padding:16px 12px;border-radius:20px;min-height:90px}.sample b{display:block;margin-top:8px;font-size:13px}.sample span{font-size:24px}.note{margin-top:8px}.options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 20px}.choice{height:100px;position:relative;padding:12px}.choice .symbol{font-size:26px}.choice .check{position:absolute;right:12px;top:8px;font-size:14px;visibility:hidden}.choice[aria-pressed=true] .check{visibility:visible}.summary{padding:20px;margin:24px 0 20px}.summary-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:15px}.summary-row:first-child{padding-top:0}.summary-row:last-child{padding-bottom:0}.summary-row span{color:var(--ink-soft)}.actions{margin-top:24px;display:grid;gap:12px}.actions .button{width:100%;min-height:52px}.back{background:none;border:0;min-height:48px;font:700 15px var(--font);color:var(--ink-soft);cursor:pointer;border-radius:999px}.back:focus-visible{outline:3px solid var(--lilac-deep);outline-offset:2px}.back:disabled{cursor:default;visibility:hidden}.status{text-align:center;min-height:18px;margin:16px 0 0}.complete-icon{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;font-size:40px;margin:24px auto}.complete{text-align:center}footer{max-width:960px;margin:auto;display:flex;justify-content:space-between;gap:16px}.flow .button{font-weight:700}
+@media(max-width:720px){body{padding:24px}header{gap:8px}.header-note{font-size:12px}main{display:block;margin:32px auto 24px;max-width:440px}.intro{padding-right:100px;margin-bottom:24px}.intro h1{font-size:26px;line-height:32px;margin:0 0 8px}.intro p{font-size:13px;line-height:18px}.art{position:absolute;right:-8px;top:0;width:104px;height:110px}.art .blob{width:102px;left:0}.art .blob--sphere{width:36px;left:-8px;top:74px}.small-note{display:none}.flow{padding:22px}.steps{margin-bottom:24px}.content{min-height:280px}.workspace{margin-top:20px}.actions{margin-top:20px;gap:4px}.status{margin-top:8px}footer{font-size:11px}.brand{font-size:22px}}
+</style>
+</head>
+<body class="clay-page">
+<header><span class="clay clay--lilac mark" aria-hidden="true">s</span><span class="brand">Studio</span><span class="t-caption header-note">A little space for big ideas.</span></header>
+<main>
+<section class="intro pop">
+<div class="art" aria-hidden="true"><div class="blob"><div class="blob__body"></div></div><div class="blob blob--sphere"><div class="blob__body"></div></div></div>
+<h1 class="t-display">Make room for<br>your imagination.</h1>
+<p class="t-body">Gather your ideas, find your flow, and make something wonderfully you.</p>
+<div class="small-note t-caption"><span>✦</span> Your next great idea starts here.</div>
+</section>
+<section class="clay card flow pop" style="--order:1" aria-label="Set up Studio">
+<div class="progress-label"><span class="t-label">Your fresh start</span><span class="clay clay--mint badge" id="counter">1 of 3</span></div>
+<div class="well tube" id="progress" role="progressbar" aria-label="Onboarding progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" style="--progress:.3333"><span class="clay clay--mint tube__fill"></span></div>
+<ol class="steps"><li aria-current="step">01 · Welcome</li><li>02 · Your focus</li><li>03 · All set</li></ol>
+<div class="content" id="content"></div>
+<div class="actions"><button type="button" class="clay clay--peach button press" data-testid="next" id="next">Next <span aria-hidden="true">→</span></button><button type="button" class="back" data-testid="back" id="back" disabled>← Back</button></div>
+<p class="t-caption status" data-testid="status" id="status" aria-live="polite" role="status">Three small steps. Endless possibilities.</p>
+</section>
+</main>
+<footer class="t-caption"><span>Made for curious minds.</span><span>Your space. Your pace.</span></footer>
+<script>
+let step=0, focus='Design', complete=false;
+const content=document.getElementById('content'),next=document.getElementById('next'),back=document.getElementById('back'),status=document.getElementById('status');
+const choices=[['Design','◈'],['Illustration','✎'],['Photography','◎'],['Writing','¶']];
+function render(moveFocus=false){
+ document.getElementById('counter').textContent=complete?'All set':`${step+1} of 3`;
+ const progress=document.getElementById('progress');progress.style.setProperty('--progress',(step+1)/3);progress.setAttribute('aria-valuenow',step+1);
+ document.querySelectorAll('.steps li').forEach((li,i)=>{li.removeAttribute('aria-current');if(i===step)li.setAttribute('aria-current','step')});
+ back.disabled=step===0;back.hidden=complete;next.hidden=complete;
+ next.innerHTML=step===2?'Finish setup <span aria-hidden="true">✓</span>':'Next <span aria-hidden="true">→</span>';
+ if(complete){content.innerHTML=`<div class="complete"><div class="clay clay--mint complete-icon" aria-hidden="true">✓</div><h2 class="t-title step-heading" tabindex="-1" data-testid="step-title">Your space is ready!</h2><p class="t-body">Welcome to Studio. Make yourself at home.</p><div class="well summary"><strong>${focus} workspace</strong><p class="t-body note">A blank canvas, a place for inspiration,<br>and room to grow.</p></div></div>`;status.textContent='You’re ready to create. Make something you love.';}
+ else if(step===0){content.innerHTML=`<h2 class="t-title step-heading" tabindex="-1" data-testid="step-title">Meet your creative home</h2><p class="t-body">A happy place for your ideas to take shape.</p><div class="clay clay--lilac workspace"><div class="workspace-top"><span class="clay mini-icon" aria-hidden="true">✦</span><div><strong class="t-label">Your workspace</strong><div class="t-caption">A little possibility, every day</div></div></div><div class="workspace-grid"><div class="clay clay--butter sample"><span aria-hidden="true">✎</span><b>Catch an idea</b></div><div class="clay clay--sky sample"><span aria-hidden="true">▧</span><b>Start a project</b></div></div></div><p class="t-caption note">Keep inspiration and works in progress together.</p>`;status.textContent='Three small steps. Endless possibilities.';}
+ else if(step===1){content.innerHTML=`<h2 class="t-title step-heading" tabindex="-1" data-testid="step-title">What sparks your creativity?</h2><p class="t-body">Pick a focus to make this space feel like you.</p><div class="options" role="group" aria-label="Creative focus">${choices.map(([name,symbol])=>`<button type="button" class="well well-button press choice" aria-pressed="${name===focus}" data-focus="${name}"><span class="check" aria-hidden="true">✓</span><span class="symbol" aria-hidden="true">${symbol}</span><span>${name}</span></button>`).join('')}</div><p class="t-caption">Follow your curiosity. You can always change it later.</p>`;status.textContent=`${focus} selected.`;}
+ else{content.innerHTML=`<h2 class="t-title step-heading" tabindex="-1" data-testid="step-title">A space that’s all yours</h2><p class="t-body">Here’s the starting point for your next big idea.</p><div class="well summary"><div class="summary-row"><span>Workspace</span><strong>My Studio</strong></div><div class="summary-row"><span>Creative focus</span><strong>${focus}</strong></div><div class="summary-row"><span>First project</span><strong>A fresh canvas</strong></div></div><div class="clay clay--mint badge">✓ A little room to grow</div><p class="t-body note">No perfect plans needed. Just bring yourself.</p>`;status.textContent='Looking good. Let’s make it yours.';}
+ if(moveFocus)content.querySelector('[data-testid="step-title"]').focus();
+}
+next.addEventListener('click',()=>{if(step<2)step++;else complete=true;render(true)});
+back.addEventListener('click',()=>{if(step>0){step--;render(true)}});
+content.addEventListener('click',e=>{const button=e.target.closest('[data-focus]');if(!button)return;focus=button.dataset.focus;content.querySelectorAll('[data-focus]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.focus===focus));status.textContent=`${focus} selected.`});
+// Vanilla adaptation of the bundle's usePress helper: preserve a 90 ms tap squash.
+document.addEventListener('pointerdown',e=>{const button=e.target.closest('.press');if(!button||e.button!==0)return;button.classList.add('is-pressed');const start=performance.now();const release=()=>setTimeout(()=>button.classList.remove('is-pressed'),Math.max(0,90-(performance.now()-start)));window.addEventListener('pointerup',release,{once:true});window.addEventListener('pointercancel',release,{once:true});});
+render();
+</script>
+</body>
+</html>

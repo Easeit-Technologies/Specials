@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Studio</title>
+<link rel="stylesheet" href="bundle/platforms/web/aurora-shaders.css">
+<style>
+*{box-sizing:border-box}main{position:relative;z-index:1;width:min(100%,600px);margin:auto;padding:32px var(--gutter) 20px}.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.wordmark{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600;letter-spacing:-.3px}.mark{width:28px;height:28px;border:1px solid var(--content-secondary);border-radius:50%;display:grid;place-items:center}.mark:after{content:'';width:10px;height:10px;border:1px solid var(--content-primary);transform:rotate(45deg)}.brand .t-caption{font-size:10px}header{margin-bottom:24px}header .t-caption{margin:0 0 12px}header .t-body{margin-top:12px}.panel{padding:var(--panel-padding)}.profile{margin-bottom:24px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.section-heading .t-caption{margin:0}.account{display:flex;gap:16px;align-items:center}.avatar{width:56px;height:56px;flex-shrink:0;border-radius:var(--radius-inner);display:grid;place-items:center;background:var(--deep);border:1px solid var(--edge);font-size:22px;font-weight:300}.account h2{font-size:22px;line-height:28px;font-weight:500;margin:0 0 4px;letter-spacing:-.3px}.account p{font-size:14px;overflow-wrap:anywhere}.profile-footer{margin-top:20px;padding-top:16px;border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--content-tertiary)}.mint{color:var(--mint)}.preferences h2{margin-bottom:4px}.intro{margin-bottom:8px}.setting{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;min-height:104px;padding:20px 0;cursor:pointer}.setting+.setting{border-top:1px solid var(--edge)}.setting strong{display:block;font-size:15px;font-weight:600;margin-bottom:6px}.setting .description{display:block;font-size:14px;line-height:21px;color:var(--content-secondary);max-width:330px}.control{display:flex;align-items:center;gap:10px;min-height:48px}.state{font-size:11px;font-weight:600;letter-spacing:1px;color:var(--content-tertiary);width:24px}.control:has(input:checked) .state{color:var(--content-primary)}input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--mint);cursor:pointer;color-scheme:dark}input:focus-visible{outline:2px solid var(--mint);outline-offset:5px}.device-note{padding-top:16px;border-top:1px solid var(--edge);font-size:12px;line-height:18px;color:var(--content-tertiary);margin:0}.dock{position:relative;margin:24px -20px 0;padding:0 20px 12px;background:linear-gradient(transparent,var(--void) 80%);border-radius:24px}.dock button{width:100%}.status{min-height:22px;margin:16px 0 0;text-align:center;font-size:12px;line-height:20px;color:var(--content-secondary)}html.reduced *,html.reduced *::before,html.reduced *::after{animation-play-state:paused!important}html.reduced .emerge{animation:none!important}.grain{animation-duration:.333333s}@media(min-width:760px){main{padding-top:48px}.brand{margin-bottom:40px}.profile{margin-bottom:24px}header{margin-bottom:32px}}@media(max-width:420px){main{padding-top:24px}.brand{margin-bottom:24px}.setting{gap:12px}.setting .description{max-width:218px}.control{gap:6px}.profile-footer{font-size:11px}}
+</style>
+</head>
+<body class="shader-page">
+<div class="shader-backdrop" aria-hidden="true"><div class="aurora-fallback"><i></i><i></i><i></i><i></i></div><canvas id="aurora"></canvas><div class="veil"></div><div class="grain"></div></div>
+<main>
+<div class="brand"><div class="wordmark"><span class="mark" aria-hidden="true"></span>Studio</div><span class="t-caption">Your creative space</span></div>
+<header class="emerge"><p class="t-caption">Make yourself at home</p><h1 class="t-display glow-text">Settings</h1><p class="t-body">A little more you. A little less noise.</p></header>
+<section class="panel profile emerge" style="--order:1" aria-labelledby="profile-title">
+<div class="section-heading"><h2 id="profile-title" class="t-caption">Your profile</h2><span class="tag">Personal</span></div>
+<div class="account"><div class="avatar" aria-hidden="true">AL</div><div><h2>Alex Lane</h2><p class="t-body">alex.lane@example.com</p></div></div>
+<div class="profile-footer"><span>Room for your next great idea.</span><span class="mint">STUDIO MEMBER</span></div>
+</section>
+<form id="settings">
+<section class="panel preferences emerge" style="--order:2" aria-labelledby="preferences-title">
+<h2 class="t-title" id="preferences-title">Your rhythm</h2><p class="t-body intro">Choose how Studio feels.</p>
+<label class="setting" for="notifications"><span><strong>Notifications</strong><span class="description" id="notifications-description">Updates on your projects and the things that matter.</span></span><span class="control"><span class="state" aria-hidden="true" id="notifications-state">ON</span><input type="checkbox" id="notifications" data-testid="notifications" aria-describedby="notifications-description" checked></span></label>
+<label class="setting" for="reduced-motion"><span><strong>Reduce motion</strong><span class="description" id="motion-description">Keep the atmosphere. Pause the movement.</span></span><span class="control"><span class="state" aria-hidden="true" id="motion-state">OFF</span><input type="checkbox" id="reduced-motion" data-testid="reduced-motion" aria-describedby="motion-description motion-note"></span></label>
+<p class="device-note" id="motion-note">Your device’s reduced motion preference is always respected.</p>
+</section>
+<div class="dock emerge" style="--order:3"><button type="submit" class="button button--prominent lit" data-testid="save">Save changes <span aria-hidden="true">↗</span></button><p class="status" data-testid="status" aria-live="polite" role="status">Preferences are saved on this device.</p></div>
+</form>
+</main>
+<script src="bundle/platforms/web/shader.js"></script>
+<script>
+(()=>{
+const notifications=document.getElementById('notifications'), motion=document.getElementById('reduced-motion'),status=document.querySelector('[data-testid="status"]'),os=matchMedia('(prefers-reduced-motion: reduce)');
+try{const saved=JSON.parse(localStorage.getItem('studio.preferences'));if(saved){if(typeof saved.notifications==='boolean')notifications.checked=saved.notifications;if(typeof saved.reducedMotion==='boolean')motion.checked=saved.reducedMotion;}}catch{}
+let renderer=null;
+const reduced=()=>motion.checked||os.matches;
+function sync(){document.documentElement.classList.toggle('reduced',reduced());document.getElementById('notifications-state').textContent=notifications.checked?'ON':'OFF';document.getElementById('motion-state').textContent=motion.checked?'ON':'OFF';if(renderer)renderer.motionScale=reduced()?Infinity:1;}
+sync();
+const A=window.AuroraShaders,canvas=document.getElementById('aurora');
+if(A){document.querySelector('.grain').style.setProperty('--grain-texture',`url(${A.grainTexture()})`);try{renderer=A.mount(canvas,A.programs.aurora,(time)=>({...A.paletteUniforms(),voidColor:A.rgb(A.tokens.void),time:time*A.tokens.shader.flow,scale:1.6,warp:1.2,intensity:.9,stage:2,ripple:[0,0,0,0],rippleWidth:56}),{renderScale:.5,motionScale:reduced()?Infinity:1});if(renderer)document.documentElement.classList.add('webgl');}catch{}canvas.addEventListener('webglcontextlost',()=>{renderer?.stop();document.documentElement.classList.remove('webgl');});}
+notifications.addEventListener('change',()=>{sync();status.textContent='Unsaved changes.';});motion.addEventListener('change',()=>{sync();status.textContent='Unsaved changes.';});os.addEventListener('change',sync);
+document.getElementById('settings').addEventListener('submit',event=>{event.preventDefault();try{localStorage.setItem('studio.preferences',JSON.stringify({notifications:notifications.checked,reducedMotion:motion.checked}));status.textContent='Changes saved. Make yourself at home.';}catch{status.textContent='Changes could not be saved. Allow browser storage and try again.';}});
+})();
+</script>
+</body>
+</html>

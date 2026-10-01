@@ -1,0 +1,34 @@
+{
+  "run": {
+    "schema": 1,
+    "created_at": "2026-10-01T09:27:36.622802+00:00",
+    "source_commit": "49a87bd09ba027dbdb4018780280bc0dff7d484f",
+    "source_dirty": false,
+    "styles": [
+      "bento-motion"
+    ],
+    "cases": [
+      "onboarding"
+    ],
+    "provider": "native-agent",
+    "model": "Fresh inherited Codex agent; exact model identifier unavailable",
+    "protocol": "bundle transfer; no baseline; single sample per style/case; first output retained"
+  },
+  "cases": [
+    {
+      "style": "bento-motion",
+      "case": "onboarding",
+      "generation": "generated",
+      "browser": "failed",
+      "contrast_below_aa": 3,
+      "visual_review": "needs-work",
+      "bundle_unchanged": true
+    }
+  ],
+  "limitations": [
+    "No control group or statistical quality claim.",
+    "Visual review is separate from browser assertions.",
+    "Generated code has not been manually repaired.",
+    "Web transfer only; native Compose generation is not assessed."
+  ]
+}

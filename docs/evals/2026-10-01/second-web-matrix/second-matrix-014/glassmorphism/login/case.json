@@ -1,0 +1,42 @@
+{
+  "id": "login",
+  "name": "Login",
+  "prompt": "Build a login screen for a fictional product named Studio. Include an email field, password field, sign-in button, and a concise introduction. Show an understandable validation error for invalid input and a successful demo state for a valid email and a password of at least 8 characters. Do not send credentials anywhere. Use a form with data-testid=\"login-form\", email input data-testid=\"email\", password input data-testid=\"password\", submit button data-testid=\"submit\", and visible aria-live feedback data-testid=\"status\". A valid submission's status must include \"signed in\"; invalid or empty input must not. Use meaningful visible labels and native input types.",
+  "review": [
+    "Email and password labels remain legible over the style surfaces.",
+    "Error and success feedback fits the style without hiding input.",
+    "Form feels like a new screen in the reference design system."
+  ],
+  "style": "glassmorphism",
+  "style_name": "Glassmorphism",
+  "bundle_version": "0.1.4",
+  "bundle_sha256": "901b8f904d96af575eb669edd488228ce26ba64f47609596e58cdb7e0aa3b6c1",
+  "bundle_files": {
+    "INSTALL.md": "44a37491900fa912faab658409697dca96ace0b233bd2df02109c348c10f256b",
+    "SKILL.md": "ac869b514990d339bbefe61f5226e133cdae9e1922ac05ff799be59745cd3b97",
+    "adapters/AGENTS.md": "c64cc922796522ba08e0a0b14c0835f9fefee80889bfeeb960b70ca4a91f2583",
+    "adapters/copilot-instructions.md": "a66e8cbde16873f244707bf6fdaa921f6009b232f8c85623f079bb6cd43888ba",
+    "adapters/cursor/glassmorphism.mdc": "91a90e9649fb6cf7cf67d5d147d373c31c5bc44f09c19fc8dca17480e509f1ab",
+    "anti-patterns.md": "9ae1a9a2c0d64b40af83ac7975ea4e8372f29eac666a99fb5d61359a02b42adf",
+    "checklist.md": "81f50579bb3b8566672ab123ef7cef6ec8ce0f10ad933ad8512cb140eede636e",
+    "components/button.md": "28757663ef9b0c7b0f4cb0a1e02d880a2ae7c622fe447e43b5a02a1406d88796",
+    "components/card.md": "fce501a2f8e3e3db8a1489af064c984a9709f2be5b34df2dfd57c89f894e18e5",
+    "components/chip.md": "a7fb242bf784be9d99f13fafba431e0b25c48aa7fd35d4be9232a84d43b60c3a",
+    "components/nav-bar.md": "a042e63dbaaa759d9c67ea7c55034c54fd4a0cc8b435be3b87101c11dd10633e",
+    "components/progress.md": "ae77331eccb0975d0d222c834630dafc08f5e113ec96dd01c1587f30c2907538",
+    "components/surface.md": "b47b05392e1049267c8c68d367b77c7944d3435a9eab7fbf0ed5ffa5a3cdec4f",
+    "motion.json": "5631f77f0fb468d64e641b4828a7a1073ad9f56351b0efb51b0a637817b45f08",
+    "platforms/compose/AuroraBackground.kt": "edf6a619b373d46ce25e52898a6c8be7fa76d11d4823efe2196aea801f199d53",
+    "platforms/compose/Backdrop.kt": "0c345b790f01c373f4631825755f93eecd885096f9bf0e39e0c014f55327c56c",
+    "platforms/compose/GlassChoreography.kt": "a08c9bfd587c65e0bc85975fdf8f25ffbced712021dd789e52e2c7e09053309c",
+    "platforms/compose/GlassComponents.kt": "2973ee48a77a367ec4a44f2f6299f78b58bec472866f25ebb02778266cb6b698",
+    "platforms/compose/GlassShowcase.kt": "d2ebbecd0598f31aa44a1bd92b369f9ce857fd99a58a2e87601e3b6179b13fff",
+    "platforms/compose/GlassTokens.kt": "ab8f2bdad1215dcc27d56ffea3d223ceef70142adf8efdf15526e406e2858004",
+    "platforms/compose/Motion.kt": "3ad8035ab718aa0a807b2cfd02507f83c9cf7721aadda2fcb6021ad07affa73a",
+    "platforms/web/Glass.tsx": "829551c47e137f477a21fbc308dae7ced95fef2421f40fb9e8ea88e768be2133",
+    "platforms/web/example.html": "56b439272506f128e7af99fc9d354a334f57cda9282654f93f12821bea908a32",
+    "platforms/web/glass.css": "45352f0e2c86d5783efdc9ab0036063fdb4bec47e7ff9d46ac7cef68d0e2cfeb",
+    "reference/showcase.png": "e173b7cb3afe1f542df1fda025906852b89cfc7af4945ae7c6425de2311eea72",
+    "tokens.json": "b3480f8d5bfc7c23b0566e6aab56ca3bd78b49fa2b88f51a9e83f5b690b4505f"
+  }
+}

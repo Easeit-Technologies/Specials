@@ -1,0 +1,15 @@
+{
+  "status": "needs-work",
+  "reviewer": "Primary assistant; single reviewer",
+  "reviewed_at": "2026-10-01T15:25:28.218163+00:00",
+  "scores": {
+    "identity": 2,
+    "tokens": 1,
+    "hierarchy": 2,
+    "motion": 2,
+    "access": 1
+  },
+  "critical_blockers": [],
+  "notes": "No text-clipping, overflow or reduced-motion assertions fail. Phone decorative artwork reduces to a small dash but all labels/headlines are readable. Final live status omits required ready message, a prompt-contract miss; first output preserved. Contrast lead 2.56:1 is disabled Back, exempt from active-control contrast requirements. This sample supports label protection but is not a clean end-to-end pass.",
+  "limits": "Static screenshot review plus scripted contract; no full accessibility or native audit."
+}

@@ -1,0 +1,11 @@
+This is an independent UI generation evaluation, not a repository maintenance task.
+Build a new login screen in the Kinetic type style, using the attached bundle as a real user would.
+Read bundle/SKILL.md, tokens.json, motion.json, relevant components, anti-patterns.md and checklist.md.
+Inspect bundle/reference/showcase.png if image inspection is available.
+Reuse the provided web CSS and helpers via local links. Add layout and missing component CSS where necessary using the bundle tokens and rules. Do not alter anything in bundle/.
+
+Build a login screen for a fictional product named Studio. Include an email field, password field, sign-in button, and a concise introduction. Show an understandable validation error for invalid input and a successful demo state for a valid email and a password of at least 8 characters. Do not send credentials anywhere. Use a form with data-testid="login-form", email input data-testid="email", password input data-testid="password", submit button data-testid="submit", and visible aria-live feedback data-testid="status". A valid submission's status must include "signed in"; invalid or empty input must not. Use meaningful visible labels and native input types.
+
+Deliver project-root index.html with inline JS/CSS or additional local files. No build step, npm install, CDN, remote font or network dependency. Do not embed or iframe the supplied example.html: create the requested screen. The page must work when served by a local HTTP server. It must fit a 390x844 phone and 1280x900 desktop viewport, with scrolling as needed, visible keyboard focus, labelled controls, readable contrast, and reduced-motion support. The data-testid hooks are required for the evaluator and are not visible UI copy.
+
+Work only inside this project directory. Do not inspect parent projects, use external tools/services, create commits, or modify prompts or evaluation metadata. You may read bundle/ and create your own files. Do not run browsers or repair against the evaluation harness. Finish with a short summary of what you built. Your first generated result will be evaluated unchanged.

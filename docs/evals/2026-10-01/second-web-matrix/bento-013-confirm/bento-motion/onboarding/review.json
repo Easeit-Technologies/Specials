@@ -1,0 +1,15 @@
+{
+  "status": "needs-work",
+  "reviewer": "Primary assistant; single reviewer",
+  "reviewed_at": "2026-10-01T15:25:28.217674+00:00",
+  "scores": {
+    "identity": 2,
+    "tokens": 1,
+    "hierarchy": 0,
+    "motion": 2,
+    "access": 1
+  },
+  "critical_blockers": [],
+  "notes": "Phone YOUR WORKSPACE label is visibly collapsed into a thin line by flex shrink; desktop is readable. Browser flags 7px clipping on mobile. Preserved failed confirmation, source fix in Bento 0.1.5.",
+  "limits": "Static screenshot review plus scripted contract; no full accessibility or native audit."
+}

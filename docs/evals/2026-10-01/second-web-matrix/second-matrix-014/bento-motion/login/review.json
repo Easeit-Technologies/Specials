@@ -1,0 +1,25 @@
+{
+  "status": "needs-work",
+  "reviewer": "Primary assistant; single reviewer",
+  "reviewed_at": "2026-10-01T15:24:19.724779+00:00",
+  "scores": {
+    "identity": 2,
+    "tokens": 1,
+    "hierarchy": 0,
+    "motion": 2,
+    "access": 2
+  },
+  "critical_blockers": [
+    "Visible tile text is clipped at phone width."
+  ],
+  "notes": "Phone screenshot visibly cuts off Make space. Make something. inside the night tile; desktop label Room to create collapses vertically. Login form itself works, but tile text is incomplete. Bundle defect: text height competes with decorative content; fixed at source in 0.1.5, original retained.",
+  "evidence": [
+    "screenshots/mobile-motion.png",
+    "screenshots/mobile-reduced.png",
+    "screenshots/desktop-motion.png",
+    "screenshots/desktop-reduced.png",
+    "browser.json",
+    "contrast.json"
+  ],
+  "limits": "Static screenshot inspection plus scripted contract interactions; not a full accessibility, zoom, native or temporal motion audit."
+}

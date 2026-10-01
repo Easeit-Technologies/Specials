@@ -88,6 +88,9 @@ press    scale 0.97 on the press spring (ζ 0.6, k 900). No ripple, no colour ch
 | Ambient | live-dot and map pulse every 2.4 s · sun rays turn in 40 s · photo drifts 1.02–1.10 · equaliser bounces while playing |
 | Reduced motion | tiles appear and move in place, live content shows final values, ambient stops. Press stays |
 
+Settings controls must restore saved/OS state without transitions on first paint.
+Use the initialization recipe in `components/controls.md`; restoration is not press feedback.
+
 ## Platform setup
 
 **Jetpack Compose (Android 12+, API 31):** copy `platforms/compose/*.kt` into one

@@ -157,3 +157,9 @@ and text under active animations (including non-spatial animations). Reduced-mot
 runs therefore do not guarantee complete coverage. Ellipsis counts as truncation.
 Screenshot and interaction review remain necessary; this is not a general proof
 that a screen has no visual defects.
+
+## Resumed second full web matrix
+
+Iteration 009 results and preserved evidence are in [second-web-matrix/](second-web-matrix/README.md):
+18 cases, 16 browser passes, 14 visual acceptances; Bento and Glass source fixes and
+separate fresh confirmations. See that report for failures and provenance limits.

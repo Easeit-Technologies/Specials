@@ -1,0 +1,13 @@
+{
+  "measured": 25,
+  "below": 1,
+  "lowest": [
+    {
+      "text": "Less searching. More making.",
+      "ratio": 2.46,
+      "required": 4.5,
+      "size": 13
+    }
+  ],
+  "method": "10th-percentile WCAG ratio per text box, 390x844, reduced motion; leads for review, not verdicts"
+}

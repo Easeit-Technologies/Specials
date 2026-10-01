@@ -1,0 +1,12 @@
+{
+  "status": "generated",
+  "provider": "native-agent",
+  "agent_id": "/root/glass_015_login",
+  "model": "Fresh inherited native agent; exact model identifier unavailable",
+  "finished_at": "2026-10-01T15:24:38.270147+00:00",
+  "bundle_unchanged": true,
+  "prompt_sha256": "5a310fe26c2d96e971f6435c629ac1d10b93eca25cf4b148bd900dcd9cf535e0",
+  "output_sha256": {
+    "index.html": "d8896349e224457daf300cf1470378fc53561cf1babf780401b98ce249751292"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "generated",
+  "provider": "native-agent",
+  "agent_id": "/root/neo_onboarding",
+  "model": "Fresh inherited native agent; exact model identifier unavailable",
+  "finished_at": "2026-10-01T15:17:30.333358+00:00",
+  "bundle_unchanged": true,
+  "prompt_sha256": "3d6d8e2a74777b5bed18684f3a5980fb97c299318a5882feafb63f1ba9d2238f",
+  "output_sha256": {
+    "index.html": "780dbded41d9f0ce2c7bef1c7908209974f0e42d494972da10cb11040aff8aa6"
+  }
+}

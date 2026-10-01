@@ -1,0 +1,111 @@
+{
+  "verified_at": "2026-10-01T15:26:47.111272+00:00",
+  "cases": [
+    {
+      "case": "second-matrix-014/aurora-shaders/login",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/aurora-shaders/onboarding",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/aurora-shaders/settings",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/bento-motion/login",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/bento-motion/onboarding",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/bento-motion/settings",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/claymorphism/login",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/claymorphism/onboarding",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/claymorphism/settings",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/glassmorphism/login",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/glassmorphism/onboarding",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/glassmorphism/settings",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/kinetic-type/login",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/kinetic-type/onboarding",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/kinetic-type/settings",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/neo-brutalism/login",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/neo-brutalism/onboarding",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "second-matrix-014/neo-brutalism/settings",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "bento-013-confirm/bento-motion/onboarding",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "bento-015-confirm/bento-motion/onboarding",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    },
+    {
+      "case": "glass-015-confirm/glassmorphism/login",
+      "candidate_unchanged": true,
+      "bundle_unchanged": true
+    }
+  ],
+  "notes": "Recorded candidate and bundle hashes verified after all checks and review. Four interrupted outputs have explicit missing-provenance records. JPEGs are derivative evidence; original PNGs remain in build."
+}

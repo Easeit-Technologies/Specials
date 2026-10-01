@@ -1,0 +1,23 @@
+{
+  "status": "accepted",
+  "reviewer": "Primary assistant; single reviewer",
+  "reviewed_at": "2026-10-01T15:24:19.724474+00:00",
+  "scores": {
+    "identity": 2,
+    "tokens": 2,
+    "hierarchy": 2,
+    "motion": 2,
+    "access": 2
+  },
+  "critical_blockers": [],
+  "notes": "Dark panels, chromatic heading and mint native checkbox states remain readable. Desktop keeps an appropriately bounded settings column. OS motion state is explained; browser checks cover save and motion toggling.",
+  "evidence": [
+    "screenshots/mobile-motion.png",
+    "screenshots/mobile-reduced.png",
+    "screenshots/desktop-motion.png",
+    "screenshots/desktop-reduced.png",
+    "browser.json",
+    "contrast.json"
+  ],
+  "limits": "Static screenshot inspection plus scripted contract interactions; not a full accessibility, zoom, native or temporal motion audit."
+}

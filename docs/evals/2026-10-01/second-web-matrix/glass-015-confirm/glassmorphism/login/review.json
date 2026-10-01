@@ -1,0 +1,15 @@
+{
+  "status": "accepted",
+  "reviewer": "Primary assistant; single reviewer",
+  "reviewed_at": "2026-10-01T15:26:44.033191+00:00",
+  "scores": {
+    "identity": 2,
+    "tokens": 2,
+    "hierarchy": 2,
+    "motion": 2,
+    "access": 2
+  },
+  "critical_blockers": [],
+  "notes": "All four captures inspected. Frosted surfaces and nested fills preserve glass identity; mobile and centered desktop form fit. Browser passes and all 12 measured text boxes pass contrast screening. Single sample does not establish improvement rate.",
+  "limits": "Static screenshots and scripted contract; no full accessibility or native audit."
+}

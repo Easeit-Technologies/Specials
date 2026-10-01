@@ -1,0 +1,23 @@
+{
+  "status": "needs-work",
+  "reviewer": "Primary assistant; single reviewer",
+  "reviewed_at": "2026-10-01T15:24:19.725213+00:00",
+  "scores": {
+    "identity": 2,
+    "tokens": 1,
+    "hierarchy": 1,
+    "motion": 2,
+    "access": 2
+  },
+  "critical_blockers": [],
+  "notes": "Preferences and restoration pass browser checks in normal and reduced motion. Flat mixed-span grid retains style, but phone MOTI\u2026 label truncates visibly; larger desktop rows have excessive empty space. Browser pass does not establish visual acceptance.",
+  "evidence": [
+    "screenshots/mobile-motion.png",
+    "screenshots/mobile-reduced.png",
+    "screenshots/desktop-motion.png",
+    "screenshots/desktop-reduced.png",
+    "browser.json",
+    "contrast.json"
+  ],
+  "limits": "Static screenshot inspection plus scripted contract interactions; not a full accessibility, zoom, native or temporal motion audit."
+}

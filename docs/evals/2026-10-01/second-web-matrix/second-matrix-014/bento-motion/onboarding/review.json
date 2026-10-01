@@ -1,0 +1,25 @@
+{
+  "status": "needs-work",
+  "reviewer": "Primary assistant; single reviewer",
+  "reviewed_at": "2026-10-01T15:24:19.724997+00:00",
+  "scores": {
+    "identity": 2,
+    "tokens": 1,
+    "hierarchy": 0,
+    "motion": 2,
+    "access": 2
+  },
+  "critical_blockers": [
+    "Visible tile text is clipped at phone width."
+  ],
+  "notes": "Mobile wide tiles crop Less searching. More making. and Make something your own. Contrast screening flags the cropped night-tile support at 2.46:1; cropped text makes this pixel estimate uncertain. Grid and navigation work, but compact content budgeting fails. Guidance improved in 0.1.5.",
+  "evidence": [
+    "screenshots/mobile-motion.png",
+    "screenshots/mobile-reduced.png",
+    "screenshots/desktop-motion.png",
+    "screenshots/desktop-reduced.png",
+    "browser.json",
+    "contrast.json"
+  ],
+  "limits": "Static screenshot inspection plus scripted contract interactions; not a full accessibility, zoom, native or temporal motion audit."
+}

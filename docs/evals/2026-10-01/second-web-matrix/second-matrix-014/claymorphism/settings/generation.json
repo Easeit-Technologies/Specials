@@ -1,0 +1,12 @@
+{
+  "status": "generated",
+  "provider": "native-agent",
+  "agent_id": "/root/clay_settings",
+  "model": "Fresh inherited native agent; exact model identifier unavailable",
+  "finished_at": "2026-10-01T15:12:21.093599+00:00",
+  "bundle_unchanged": true,
+  "prompt_sha256": "d288bf1de37328fc4b4ed43c1fdfc71d09e7a67b98746be6f9e5c29ed1649e13",
+  "output_sha256": {
+    "index.html": "8fac1717c6b72f82f078d7f97f0d40f65bce84f0048b4a12e601ae0bfd07fc00"
+  }
+}

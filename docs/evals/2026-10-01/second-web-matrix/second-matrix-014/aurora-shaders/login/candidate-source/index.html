@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Studio · Sign in</title>
+<link rel="stylesheet" href="bundle/platforms/web/aurora-shaders.css">
+<style>
+*{box-sizing:border-box}body{min-width:280px}.page{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:32px var(--gutter) 24px}.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:500;letter-spacing:-.3px}.mark{width:32px;height:32px;border:1px solid var(--content-tertiary);border-radius:10px;display:grid;place-items:center}.mark svg{width:22px;height:22px}.intro{text-align:center;margin:40px 0 32px}.intro .t-caption{margin:0 0 16px}.intro .t-body{margin-top:12px}.t-display{white-space:nowrap}.login{width:100%;max-width:420px;padding:var(--panel-padding)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.panel-head svg{width:20px;height:20px;color:var(--content-tertiary)}.field{margin-top:20px}label{display:block;margin-bottom:8px}input{display:block;width:100%;height:56px;padding:0 20px;border-radius:var(--radius-pill);border:1px solid var(--edge);background:var(--deep);color:var(--content-primary);font:400 16px/22px var(--font-sans);transition:border-color var(--spring-emerge)}input::placeholder{color:var(--content-tertiary)}input:hover{border-color:var(--content-tertiary)}input:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}input[aria-invalid="true"]{border-color:var(--content-primary);border-style:dashed}.hint{font-size:13px;line-height:20px;color:var(--content-tertiary);margin:8px 0 0}.feedback{margin:20px 0 0;min-height:44px;font-size:14px;line-height:22px;color:var(--content-secondary)}.feedback[data-state="error"]{color:var(--content-primary)}.feedback[data-state="success"]{color:var(--content-primary)}.dock{margin:20px -20px -20px;padding:20px;border-radius:0 0 var(--radius-panel) var(--radius-panel);background:linear-gradient(transparent,var(--void))}.submit{width:100%;font:600 14px/18px var(--font-sans);letter-spacing:.3px;cursor:pointer}.submit svg{width:20px;height:20px}.privacy{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:12px;line-height:18px;color:var(--content-tertiary);margin:16px 0 0}.privacy svg{width:14px;height:14px;flex-shrink:0}footer{margin-top:auto;padding-top:32px;text-align:center;background:rgb(6 5 15 / .75);padding:12px 20px;border-radius:var(--radius-pill);margin-top:32px}.grain{animation-duration:333.333ms}@media(min-width:700px){.page{padding-top:48px}.intro{margin-top:48px;margin-bottom:32px}footer{margin-top:auto}.login{margin-bottom:40px}}@media(max-width:359px){.t-display{font-size:38px;letter-spacing:-1.2px}.intro .t-body{max-width:260px}.page{padding-inline:16px}}@media(prefers-reduced-motion:reduce){.grain{animation:none}}
+</style>
+</head>
+<body class="shader-page">
+<div class="shader-backdrop" aria-hidden="true"><div class="aurora-fallback"><i></i><i></i><i></i><i></i></div><canvas id="aurora"></canvas><div class="veil"></div><div class="grain"></div></div>
+<main class="page">
+<div class="brand emerge"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m12 3 8 5-8 5-8-5 8-5Zm-8 9 8 5 8-5M4 16l8 5 8-5"/></svg></span>Studio</div>
+<header class="intro emerge" style="--order:1"><p class="t-caption">A space for your ideas</p><h1 class="t-display glow-text">Find your flow.</h1><p class="t-body">Sign in and pick up where inspiration left off.</p></header>
+<form class="panel login emerge" style="--order:2" data-testid="login-form" novalidate>
+<div class="panel-head"><h2 class="t-title">Welcome back</h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
+<div class="field"><label class="t-label" for="email">Email address</label><input data-testid="email" id="email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required aria-describedby="status"></div>
+<div class="field"><label class="t-label" for="password">Password</label><input data-testid="password" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required aria-describedby="password-hint status"><p class="hint" id="password-hint">Use at least 8 characters.</p></div>
+<p class="feedback" id="status" data-testid="status" role="status" aria-live="polite" aria-atomic="true">Try the demo with any valid email and a password of 8 or more characters.</p>
+<div class="dock"><button class="button button--prominent lit submit" type="submit" data-testid="submit"><span>Sign in to Studio</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><p class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 8 3v6c0 4-5 8-8 9-3-1-8-5-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg>Local demo. Your credentials stay in this browser.</p></div>
+</form>
+<footer class="t-caption">Less noise. More possibility.</footer>
+</main>
+<script src="bundle/platforms/web/shader.js"></script>
+<script>
+const form=document.querySelector('form'),email=document.getElementById('email'),password=document.getElementById('password'),status=document.getElementById('status');
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ const emailOK=email.value.trim()!==''&&email.validity.valid;
+ const passwordOK=password.value.length>=8;
+ email.setAttribute('aria-invalid',String(!emailOK));password.setAttribute('aria-invalid',String(!passwordOK));
+ if(!emailOK||!passwordOK){status.dataset.state='error';status.textContent=!emailOK&&!passwordOK?'Enter a valid email address and a password with at least 8 characters.':!emailOK?'Enter a valid email address, such as you@example.com.':'Your password needs at least 8 characters. Please try again.';(!emailOK?email:password).focus();return;}
+ status.dataset.state='success';status.textContent='You’re signed in! Welcome to your Studio demo. No credentials were sent or saved.';password.value='';
+});
+form.addEventListener('input',event=>{event.target.removeAttribute('aria-invalid');if(status.dataset.state){delete status.dataset.state;status.textContent='Ready when you are. Enter your details to try the demo.'}});
+const A=window.AuroraShaders,c=document.getElementById('aurora');
+if(A){document.querySelector('.grain').style.setProperty('--grain-texture','url('+A.grainTexture()+')');let mounted;try{mounted=A.mount(c,A.programs.aurora,time=>({...A.paletteUniforms(),voidColor:A.rgb(A.tokens.void),time:time*A.tokens.shader.flow,scale:1.6,warp:1.2,intensity:.9,stage:2,ripple:[0,0,0,0],rippleWidth:56}),{renderScale:.5});}catch(e){mounted=null}if(mounted)document.documentElement.classList.add('webgl');c.addEventListener('webglcontextlost',()=>{document.documentElement.classList.remove('webgl');if(mounted)mounted.stop()});}
+</script>
+</body>
+</html>

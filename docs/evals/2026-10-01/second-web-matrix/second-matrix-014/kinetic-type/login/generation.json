@@ -1,0 +1,13 @@
+{
+  "status": "generated",
+  "provider": "native-agent",
+  "agent_id": "/root/kinetic_login",
+  "model": "Fresh inherited native agent; exact model identifier unavailable",
+  "finished_at": "2026-10-01T15:15:19.869953+00:00",
+  "bundle_unchanged": true,
+  "prompt_sha256": "43e56e302b6ceec3fb300cce8b1b52fec01fa7fce5ee1f45bff5fc5903f13a0d",
+  "output_sha256": {
+    "index.html": "835689ab080dab2072c3540ce38b7dc65ad86021eede2ef1ec27b660df64f474",
+    "kinetic-helpers.js": "ef0f8e793ec91f7eb94bc92ddf6347190ff0cc5697da50ae58bc65fca54a9d85"
+  }
+}

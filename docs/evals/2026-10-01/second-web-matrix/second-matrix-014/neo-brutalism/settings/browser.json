@@ -1,0 +1,444 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "mobile-motion: initial: motion inventory",
+      "passed": true,
+      "detail": "{\"samples\":2,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"running\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"brutal-drop\",\"properties\":[\"rotate\",\"scale\",\"translate\",\"opacity\"],\"target\":\"ARTICLE\",\"state\":\"running\",\"duration\":\"380\",\"activeDuration\":\"380\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"brutal-drop\",\"properties\":[\"rotate\",\"scale\",\"translate\",\"opacity\"],\"target\":\"SECTION\",\"state\":\"running\",\"duration\":\"380\",\"activeDuration\":\"380\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"brutal-pop\",\"properties\":[\"scale\"],\"target\":\"INPUT\",\"state\":\"running\",\"duration\":\"300\",\"activeDuration\":\"300\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"brutal-drop\",\"properties\":[\"rotate\",\"scale\",\"translate\",\"opacity\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"380\",\"activeDuration\":\"380\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":true}],\"violations\":10}"
+    },
+    {
+      "name": "mobile-motion: accessible names (heuristic)",
+      "passed": true,
+      "detail": "{\"count\":3,\"unnamed\":[],\"width\":390,\"documentWidth\":390,\"viewportX\":\"clip\",\"scrollable\":false}"
+    },
+    {
+      "name": "mobile-motion: clipped text",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile-motion: horizontal overflow",
+      "passed": true,
+      "detail": "No sideways scroll; 390px content / 390px viewport; viewport overflow-x clip"
+    },
+    {
+      "name": "mobile-motion: keyboard focus",
+      "passed": true,
+      "detail": "6 tab stops on controls (may repeat)"
+    },
+    {
+      "name": "mobile-motion: visible focus evidence (heuristic)",
+      "passed": true,
+      "detail": "6 tab stops with computed focus styling (may repeat)"
+    },
+    {
+      "name": "mobile-motion: hook notifications",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-motion: hook reduced-motion",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-motion: hook save",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-motion: native button save",
+      "passed": true,
+      "detail": "Expected native button"
+    },
+    {
+      "name": "mobile-motion: hook status",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-motion: live status semantics",
+      "passed": true,
+      "detail": "Status must have an explicit or implicit live region"
+    },
+    {
+      "name": "mobile-motion: checkbox notifications",
+      "passed": true,
+      "detail": "Expected checkbox semantics"
+    },
+    {
+      "name": "mobile-motion: checkbox reduced-motion",
+      "passed": true,
+      "detail": "Expected checkbox semantics"
+    },
+    {
+      "name": "mobile-motion: enabled preference: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":5,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"paused\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true}],\"violations\":0}"
+    },
+    {
+      "name": "mobile-motion: save status",
+      "passed": true,
+      "detail": "Visible status must contain saved; actual=\"Preferences saved. You’re all set.\""
+    },
+    {
+      "name": "mobile-motion: persist notifications",
+      "passed": true,
+      "detail": "Expected checked=false after reload"
+    },
+    {
+      "name": "mobile-motion: persist reduced-motion",
+      "passed": true,
+      "detail": "Expected checked=true after reload"
+    },
+    {
+      "name": "mobile-motion: after interactions: motion inventory",
+      "passed": true,
+      "detail": "{\"samples\":6,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"paused\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true}],\"violations\":0}"
+    },
+    {
+      "name": "mobile-motion: runtime and asset errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile-motion: unexpected external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile-reduced: initial: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":3,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"paused\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true}],\"violations\":0}"
+    },
+    {
+      "name": "mobile-reduced: accessible names (heuristic)",
+      "passed": true,
+      "detail": "{\"count\":3,\"unnamed\":[],\"width\":390,\"documentWidth\":390,\"viewportX\":\"clip\",\"scrollable\":false}"
+    },
+    {
+      "name": "mobile-reduced: clipped text",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile-reduced: horizontal overflow",
+      "passed": true,
+      "detail": "No sideways scroll; 390px content / 390px viewport; viewport overflow-x clip"
+    },
+    {
+      "name": "mobile-reduced: keyboard focus",
+      "passed": true,
+      "detail": "6 tab stops on controls (may repeat)"
+    },
+    {
+      "name": "mobile-reduced: visible focus evidence (heuristic)",
+      "passed": true,
+      "detail": "6 tab stops with computed focus styling (may repeat)"
+    },
+    {
+      "name": "mobile-reduced: hook notifications",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-reduced: hook reduced-motion",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-reduced: hook save",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-reduced: native button save",
+      "passed": true,
+      "detail": "Expected native button"
+    },
+    {
+      "name": "mobile-reduced: hook status",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "mobile-reduced: live status semantics",
+      "passed": true,
+      "detail": "Status must have an explicit or implicit live region"
+    },
+    {
+      "name": "mobile-reduced: checkbox notifications",
+      "passed": true,
+      "detail": "Expected checkbox semantics"
+    },
+    {
+      "name": "mobile-reduced: checkbox reduced-motion",
+      "passed": true,
+      "detail": "Expected checkbox semantics"
+    },
+    {
+      "name": "mobile-reduced: enabled preference: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":5,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"paused\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true}],\"violations\":0}"
+    },
+    {
+      "name": "mobile-reduced: save status",
+      "passed": true,
+      "detail": "Visible status must contain saved; actual=\"Preferences saved. You’re all set.\""
+    },
+    {
+      "name": "mobile-reduced: persist notifications",
+      "passed": true,
+      "detail": "Expected checked=false after reload"
+    },
+    {
+      "name": "mobile-reduced: persist reduced-motion",
+      "passed": true,
+      "detail": "Expected checked=true after reload"
+    },
+    {
+      "name": "mobile-reduced: after interactions: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":6,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"paused\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true}],\"violations\":0}"
+    },
+    {
+      "name": "mobile-reduced: runtime and asset errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile-reduced: unexpected external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-motion: initial: motion inventory",
+      "passed": true,
+      "detail": "{\"samples\":3,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"running\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"brutal-drop\",\"properties\":[\"rotate\",\"scale\",\"translate\",\"opacity\"],\"target\":\"ARTICLE\",\"state\":\"running\",\"duration\":\"380\",\"activeDuration\":\"380\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"brutal-drop\",\"properties\":[\"rotate\",\"scale\",\"translate\",\"opacity\"],\"target\":\"SECTION\",\"state\":\"running\",\"duration\":\"380\",\"activeDuration\":\"380\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"brutal-pop\",\"properties\":[\"scale\"],\"target\":\"INPUT\",\"state\":\"running\",\"duration\":\"300\",\"activeDuration\":\"300\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":true},{\"name\":\"brutal-drop\",\"properties\":[\"rotate\",\"scale\",\"translate\",\"opacity\"],\"target\":\"DIV\",\"state\":\"running\",\"duration\":\"380\",\"activeDuration\":\"380\",\"iterations\":\"1\",\"running\":true,\"excessive\":true,\"moving\":true}],\"violations\":15}"
+    },
+    {
+      "name": "desktop-motion: accessible names (heuristic)",
+      "passed": true,
+      "detail": "{\"count\":3,\"unnamed\":[],\"width\":1280,\"documentWidth\":1280,\"viewportX\":\"clip\",\"scrollable\":false}"
+    },
+    {
+      "name": "desktop-motion: clipped text",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-motion: horizontal overflow",
+      "passed": true,
+      "detail": "No sideways scroll; 1280px content / 1280px viewport; viewport overflow-x clip"
+    },
+    {
+      "name": "desktop-motion: keyboard focus",
+      "passed": true,
+      "detail": "6 tab stops on controls (may repeat)"
+    },
+    {
+      "name": "desktop-motion: visible focus evidence (heuristic)",
+      "passed": true,
+      "detail": "6 tab stops with computed focus styling (may repeat)"
+    },
+    {
+      "name": "desktop-motion: hook notifications",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-motion: hook reduced-motion",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-motion: hook save",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-motion: native button save",
+      "passed": true,
+      "detail": "Expected native button"
+    },
+    {
+      "name": "desktop-motion: hook status",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-motion: live status semantics",
+      "passed": true,
+      "detail": "Status must have an explicit or implicit live region"
+    },
+    {
+      "name": "desktop-motion: checkbox notifications",
+      "passed": true,
+      "detail": "Expected checkbox semantics"
+    },
+    {
+      "name": "desktop-motion: checkbox reduced-motion",
+      "passed": true,
+      "detail": "Expected checkbox semantics"
+    },
+    {
+      "name": "desktop-motion: enabled preference: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":5,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"paused\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true}],\"violations\":0}"
+    },
+    {
+      "name": "desktop-motion: save status",
+      "passed": true,
+      "detail": "Visible status must contain saved; actual=\"Preferences saved. You’re all set.\""
+    },
+    {
+      "name": "desktop-motion: persist notifications",
+      "passed": true,
+      "detail": "Expected checked=false after reload"
+    },
+    {
+      "name": "desktop-motion: persist reduced-motion",
+      "passed": true,
+      "detail": "Expected checked=true after reload"
+    },
+    {
+      "name": "desktop-motion: after interactions: motion inventory",
+      "passed": true,
+      "detail": "{\"samples\":6,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"paused\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true}],\"violations\":0}"
+    },
+    {
+      "name": "desktop-motion: runtime and asset errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-motion: unexpected external requests",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-reduced: initial: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":7,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"paused\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true}],\"violations\":0}"
+    },
+    {
+      "name": "desktop-reduced: accessible names (heuristic)",
+      "passed": true,
+      "detail": "{\"count\":3,\"unnamed\":[],\"width\":1280,\"documentWidth\":1280,\"viewportX\":\"clip\",\"scrollable\":false}"
+    },
+    {
+      "name": "desktop-reduced: clipped text",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-reduced: horizontal overflow",
+      "passed": true,
+      "detail": "No sideways scroll; 1280px content / 1280px viewport; viewport overflow-x clip"
+    },
+    {
+      "name": "desktop-reduced: keyboard focus",
+      "passed": true,
+      "detail": "6 tab stops on controls (may repeat)"
+    },
+    {
+      "name": "desktop-reduced: visible focus evidence (heuristic)",
+      "passed": true,
+      "detail": "6 tab stops with computed focus styling (may repeat)"
+    },
+    {
+      "name": "desktop-reduced: hook notifications",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-reduced: hook reduced-motion",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-reduced: hook save",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-reduced: native button save",
+      "passed": true,
+      "detail": "Expected native button"
+    },
+    {
+      "name": "desktop-reduced: hook status",
+      "passed": true,
+      "detail": "Expected exactly one; found 1"
+    },
+    {
+      "name": "desktop-reduced: live status semantics",
+      "passed": true,
+      "detail": "Status must have an explicit or implicit live region"
+    },
+    {
+      "name": "desktop-reduced: checkbox notifications",
+      "passed": true,
+      "detail": "Expected checkbox semantics"
+    },
+    {
+      "name": "desktop-reduced: checkbox reduced-motion",
+      "passed": true,
+      "detail": "Expected checkbox semantics"
+    },
+    {
+      "name": "desktop-reduced: enabled preference: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":5,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"paused\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true}],\"violations\":0}"
+    },
+    {
+      "name": "desktop-reduced: save status",
+      "passed": true,
+      "detail": "Visible status must contain saved; actual=\"Preferences saved. You’re all set.\""
+    },
+    {
+      "name": "desktop-reduced: persist notifications",
+      "passed": true,
+      "detail": "Expected checked=false after reload"
+    },
+    {
+      "name": "desktop-reduced: persist reduced-motion",
+      "passed": true,
+      "detail": "Expected checked=true after reload"
+    },
+    {
+      "name": "desktop-reduced: after interactions: reduced motion",
+      "passed": true,
+      "detail": "{\"samples\":6,\"animations\":[{\"name\":\"brutal-spin\",\"properties\":[\"rotate\"],\"target\":\"svg\",\"state\":\"paused\",\"duration\":\"12000\",\"activeDuration\":\"Infinity\",\"iterations\":\"Infinity\",\"running\":false,\"excessive\":true,\"moving\":true}],\"violations\":0}"
+    },
+    {
+      "name": "desktop-reduced: runtime and asset errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop-reduced: unexpected external requests",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "screenshots": [
+    "screenshots/mobile-motion.png",
+    "screenshots/mobile-reduced.png",
+    "screenshots/desktop-motion.png",
+    "screenshots/desktop-reduced.png"
+  ],
+  "errors": [],
+  "limitations": [
+    "Accessible-name checks use DOM heuristics, not a full accessibility-tree or WCAG audit; counts cover visible inputs and buttons.",
+    "Keyboard focus evidence compares computed outline, shadow, border and background styles; it cannot prove perceptibility or every control reachable.",
+    "Contrast is not automatically assessed. Screenshots require human review for contrast, clipping, layout and animation quality.",
+    "Motion sampling detects Web Animations/CSS animations every 50 ms; short-lived animations, requestAnimationFrame, canvas, WebGL and video motion may evade detection.",
+    "Under reduced motion only movement counts as a violation (transform, position, offset paths, scrolling backgrounds) when it loops or runs over 150 ms. Colour, opacity, blur and shadow changes are allowed.",
+    "Motion coverage uses prefers-reduced-motion OS emulation only; no CSS or screenshot animation disabling is injected.",
+    "Layout, focus and screenshots are taken after finite entrance animations settle (up to 2.5 s); overflow that exists only mid-entrance is not reported.",
+    "Reduced motion is checked at load and again after interactions settle; brief feedback for a press or toggle the checker itself made is allowed, as every bundle specifies.",
+    "Clipped text is partly visible text whose glyphs extend past an ancestor that hides overflow, including ellipsis truncation; text that is mid-animation, or wholly hidden on purpose (masks, odometers), is exempt.",
+    "Interaction checks exercise demo contracts only, not authentication security or comprehensive application correctness."
+  ]
+}

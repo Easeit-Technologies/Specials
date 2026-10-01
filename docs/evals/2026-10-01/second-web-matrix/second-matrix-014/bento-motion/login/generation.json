@@ -1,0 +1,14 @@
+{
+  "status": "generated",
+  "provider": "recovered-native-output",
+  "agent_id": null,
+  "model": "Interrupted session; exact agent and model unavailable",
+  "provenance": "Existing first output recovered without edits; generation completion and original agent identity not independently verified",
+  "recorded_at": "2026-10-01T15:09:51.552296+00:00",
+  "bundle_unchanged": true,
+  "prompt_sha256": "eda48c71deec7e02f3c8efb122406f2d2f07b0867dc1612a3f334282e6629077",
+  "output_sha256": {
+    "index.html": "ce31934998471a3f2c43481623b7ce3e2c3e1ba6e78a486b772e1412d47accaa",
+    "motion.js": "4cf433169d9d58e8a77c2b03e2516637fc4342e915f00c4e54ab50406edb4401"
+  }
+}

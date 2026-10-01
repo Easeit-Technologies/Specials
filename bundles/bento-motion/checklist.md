@@ -17,6 +17,8 @@ Go through every line before handing back a screen.
 - [ ] Layouts adapt to the span the tile actually got (1×1, 2×1, 1×2, 2×2, open).
 - [ ] At 390 px wide no text is clipped in any tile: numbers use the number sizes, words use `.word` sizes and wrap, labels truncate with an ellipsis.
 
+- [ ] Labels keep their full line height. Decorative art yields space before text; budget wrapped headings, support and gaps at phone width.
+
 ## Motion
 - [ ] Wave: ordered by distance from an origin (top-left first time, tap point on refresh,
       centre on replay), 45 ms per cell, opacity by 40%, scale 0.9 → 1, 16px outward pull,
@@ -28,6 +30,7 @@ Go through every line before handing back a screen.
 - [ ] Content never stretches during a resize.
 - [ ] Counters and charts start once their tile has 55% landed, and restart on replay.
 - [ ] Press: tiles 0.97, buttons 0.94, spring `press`. No ripple.
+- [ ] Restored settings render in their final state on first paint, with no switch slide. Use `data-bento-restoring` during programmatic restoration and disable custom switch movement under reduced motion.
 - [ ] Reduced motion: tiles appear and move in place, final values, no loops. Press stays.
 
 ## Accessibility

@@ -1,0 +1,12 @@
+{
+  "status": "generated",
+  "provider": "native-agent",
+  "agent_id": "/root/aurora_onboarding",
+  "model": "Fresh inherited native agent; exact model identifier unavailable",
+  "finished_at": "2026-10-01T15:13:26.346865+00:00",
+  "bundle_unchanged": true,
+  "prompt_sha256": "981d97eeadf715815bd54f51257c5bfe7739eec90bd05003220f38a958e3ef2e",
+  "output_sha256": {
+    "index.html": "f43b2940c903950ca695416752e4ad7c24b553fa95230cbac3bec06720105978"
+  }
+}

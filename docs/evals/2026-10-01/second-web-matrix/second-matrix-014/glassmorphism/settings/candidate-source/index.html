@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b1a">
+<title>Studio · Settings</title>
+<link rel="stylesheet" href="./bundle/platforms/web/glass.css">
+<script>
+try { const p = JSON.parse(localStorage.getItem('studio.preferences')); if(p && p.reducedMotion === true) document.documentElement.dataset.reduce = 'true'; } catch(e) {}
+</script>
+<style>
+* { box-sizing: border-box; }
+main { width: min(100%, 600px); margin: 0 auto; padding: 32px 20px; }
+.brand { display: flex; align-items: center; gap: 12px; width: fit-content; padding: 12px 20px; --radius: var(--radius-pill); margin-bottom: 24px; }
+.brand svg { width: 24px; height: 24px; }
+.brand-name { font-size: 20px; font-weight: 600; letter-spacing: -.2px; }
+header { margin-bottom: 24px; }
+header p { margin-top: 8px !important; }
+.stack { display: grid; gap: 12px; }
+p { margin: 0; }
+.eyebrow { margin-bottom: 12px; }
+.profile { display: flex; align-items: center; gap: 16px; }
+.avatar { flex: 0 0 64px; height: 64px; border-radius: var(--radius-inner); display: grid; place-items: center; background: linear-gradient(rgb(7 11 26 / .55),rgb(7 11 26 / .55)),linear-gradient(135deg,var(--glass-sky),var(--glass-violet),var(--glass-pink)); font-size: 20px; font-weight: 600; box-shadow: inset 0 1px rgb(255 255 255 / .28); }
+.profile-copy { min-width: 0; flex: 1; }
+.profile-copy p { margin-top: 4px; overflow-wrap: anywhere; }
+.badge { display: inline-flex; --radius: var(--radius-pill); padding: 8px 12px; }
+.section-heading { margin-bottom: 8px; }
+.preference { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; }
+.preference + .preference { border-top: 1px solid rgb(255 255 255 / .08); }
+.preference-title { display: block; font-size: 15px; line-height: 22px; font-weight: 500; margin-bottom: 4px; }
+.description { display: block; max-width: 340px; }
+.check-area { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 48px; min-height: 64px; transition: scale var(--spring-press), filter var(--spring-press); }
+.preference:active .check-area { scale: .96; filter: brightness(1.1); }
+input[type=checkbox] { width: 24px; height: 24px; margin: 0; accent-color: var(--glass-accent); cursor: pointer; color-scheme: dark; }
+input:focus-visible { outline: 2px solid var(--glass-accent); outline-offset: 5px; }
+.state { font-size: 12px; line-height: 16px; color: var(--content-secondary); }
+.motion-note { padding: 12px 16px; --radius: var(--radius-inner); display: flex; gap: 12px; align-items: flex-start; }
+.motion-note svg { flex: 0 0 18px; width: 18px; height: 18px; }
+.actions { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.save { width: 100%; min-height: 48px; justify-content: center; }
+.status { min-height: 16px; text-align: center; color: var(--content-tertiary); margin: 0; }
+html[data-reduce=true] .aurora > i { animation-play-state: paused; }
+html[data-reduce=true] .glass-enter { animation: none; }
+@media(prefers-reduced-motion: reduce) { .glass-enter { animation: none; } }
+@media(min-width: 700px) { main { padding-top: 32px; } .brand { margin-bottom: 32px; } }
+@media(max-width: 420px) { .profile { gap: 12px; } .badge { padding: 8px; } .avatar { flex-basis: 48px; height: 48px; } }
+</style>
+</head>
+<body class="glass-scene">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<main>
+<div class="glass brand glass-enter" style="--order:0">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z" stroke="currentColor" stroke-width="1.5"/><path d="m3 7 9 5 9-5M12 12v10M7.5 4.5l9 5v5" stroke="currentColor" stroke-width="1.5"/></svg>
+<span class="brand-name">Studio</span>
+</div>
+<header><h1 class="t-display">Your space, your way.</h1><p class="t-body">A few small settings. A more personal Studio.</p></header>
+<div class="stack">
+<section class="glass glass-card glass-enter" style="--order:1" aria-labelledby="profile-heading">
+<p class="t-caption eyebrow" id="profile-heading">Your profile</p>
+<div class="profile"><div class="avatar" aria-hidden="true">AL</div><div class="profile-copy"><h2 class="t-title">Alex Lane</h2><p class="t-body">alex@studio.example</p></div><span class="glass-fill badge t-label">Personal</span></div>
+</section>
+<form class="glass glass-card glass-enter" style="--order:2" id="preferences" aria-labelledby="preferences-heading">
+<p class="t-caption eyebrow">Make yourself at home</p>
+<h2 class="t-title section-heading" id="preferences-heading">Preferences</h2>
+<label class="preference" for="notifications"><span><span class="preference-title">Notifications</span><span class="t-body description" id="notification-help">Stay in the loop with project activity and updates.</span></span><span class="check-area"><input type="checkbox" id="notifications" data-testid="notifications" aria-describedby="notification-help" checked><span class="state" id="notification-state" aria-hidden="true">On</span></span></label>
+<label class="preference" for="reduced-motion"><span><span class="preference-title">Reduce motion</span><span class="t-body description" id="motion-help">Keep the background still and skip decorative animations.</span></span><span class="check-area"><input type="checkbox" id="reduced-motion" data-testid="reduced-motion" aria-describedby="motion-help system-note"><span class="state" id="motion-state" aria-hidden="true">Off</span></span></label>
+<div class="glass-fill motion-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v6m0-10v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p class="t-label" id="system-note">Your device’s reduced-motion preference is always respected.</p></div>
+<div class="actions"><button class="glass-fill glass-button save" type="submit" data-testid="save"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Save changes</button><p class="t-label status" data-testid="status" role="status" aria-live="polite" aria-atomic="true">Preferences are stored on this device.</p></div>
+</form>
+</div>
+</main>
+<script>
+const notifications = document.getElementById('notifications');
+const motion = document.getElementById('reduced-motion');
+const status = document.querySelector('[data-testid="status"]');
+const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+try {
+  const saved = JSON.parse(localStorage.getItem('studio.preferences'));
+  if (saved && typeof saved.notifications === 'boolean') notifications.checked = saved.notifications;
+  if (saved && typeof saved.reducedMotion === 'boolean') motion.checked = saved.reducedMotion;
+} catch(e) { status.textContent = 'Choose your preferences, then save changes.'; }
+function update() {
+  document.documentElement.dataset.reduce = String(motion.checked || systemMotion.matches);
+  document.getElementById('notification-state').textContent = notifications.checked ? 'On' : 'Off';
+  document.getElementById('motion-state').textContent = motion.checked ? 'On' : 'Off';
+  document.getElementById('system-note').textContent = systemMotion.matches ? 'Your device requests reduced motion. Animations stay off regardless of this setting.' : 'Your device’s reduced-motion preference is always respected.';
+}
+update();
+systemMotion.addEventListener('change', update);
+[notifications, motion].forEach(input => input.addEventListener('change', () => { update(); status.textContent = 'Unsaved changes'; }));
+document.getElementById('preferences').addEventListener('submit', event => {
+  event.preventDefault();
+  try {
+    localStorage.setItem('studio.preferences', JSON.stringify({notifications: notifications.checked, reducedMotion: motion.checked}));
+    status.textContent = 'Your preferences have been saved.';
+  } catch(e) { status.textContent = 'Preferences could not be saved. Local storage is unavailable.'; }
+});
+</script>
+</body>
+</html>

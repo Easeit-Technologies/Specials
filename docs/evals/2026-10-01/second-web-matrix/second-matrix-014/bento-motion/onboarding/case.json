@@ -1,0 +1,41 @@
+{
+  "id": "onboarding",
+  "name": "Onboarding",
+  "prompt": "Build an interactive three-step onboarding flow for a fictional product named Studio. Steps introduce the workspace, let the user choose a creative focus, and show a ready-to-start summary. Include progress, Next and Back navigation, and a final completion state. Preserve the selected focus when navigating back. Use data-testid=\"step-title\" for the changing heading, data-testid=\"next\" for the next/finish button, data-testid=\"back\" for Back (absent or disabled on step one), and aria-live feedback data-testid=\"status\" whose final message includes \"ready\". Change the step heading on each next action. Keep the next button enabled on step two with a sensible default focus.",
+  "review": [
+    "Transitions reinforce forward/back direction and obey reduced motion.",
+    "Progress, selection and completion look like the same design system.",
+    "Copy stays readable at narrow and wide widths."
+  ],
+  "style": "bento-motion",
+  "style_name": "Bento motion",
+  "bundle_version": "0.1.4",
+  "bundle_sha256": "d1cba4cc73803e8078b933efe975d7ba8828b2e44d2749cfb041d0db47a8066b",
+  "bundle_files": {
+    "INSTALL.md": "b05605ea440670fcc66808685c101201b96a7ab2cfdc36ee8ad194e55613f47f",
+    "SKILL.md": "370e19118ad5da4122a9b39372f30d6c3491dd4a8285b8f4d6829391c75addc3",
+    "adapters/AGENTS.md": "a0ead90ea53f1d9b14010d41f2963f617ebc28a181f5da4c7966852d8897c0b1",
+    "adapters/copilot-instructions.md": "435de527616e830cf2c0dcc309935bb7adb7d112ecaa06f0adea301d2d7e3347",
+    "adapters/cursor/bento-motion.mdc": "6534eb1392e26332c70b994edbdb646dfcd8b4b6059663a6a8392896a8510f77",
+    "anti-patterns.md": "002099ec940816d30e96b5b0a03999a42c64db514f2203bc7fc331eef2ee4122",
+    "checklist.md": "2852e4b3dbbf68d21d7de54e70d4ef7adf5a137e40f98b6f36d49f5e023e887e",
+    "components/controls.md": "63975a4028719568a6ac5edef4bfade76eda37396804254c0c29855c83663ab9",
+    "components/expand-and-reflow.md": "9839afd741878416830521ac9c1e2cdba1abe7d6e3444560317012a1c512d86e",
+    "components/grid.md": "92bc7792bd9a41009bd7ff647513f590aa1bf98adaa359393433928ea15134da",
+    "components/live-content.md": "135bc942aaaab57db4a5434c6e1b9f098c752f90c6e37163e54d112c52282034",
+    "components/tile.md": "1e1ac974422099f55ce8739ab63efa3c3a52ed48f67bf1e553a36bb264f33fbc",
+    "components/wave.md": "f1f35ec327d0bdb5187bf666faf9a6a0c037fa10ddeeacace797296649833273",
+    "motion.json": "bbbee8c276f70adc6b24713bf951fa3a3e0bf387b1491fd624ac839917e6fb1c",
+    "platforms/compose/BentoChoreography.kt": "cf47bcd738c137a89b0a47a537e3912b1a277f71714db6d466de7d9e29ef51b2",
+    "platforms/compose/BentoComponents.kt": "bc9251567c82a57334848a8865e3b0e8922d60d2a046d9e4a4d17d4f015eddbc",
+    "platforms/compose/BentoGrid.kt": "4023dc12c0176cc91e159b62e9713e63a8caa3d69eecce68b1f03769f45f308b",
+    "platforms/compose/BentoShowcase.kt": "e3b426a0f7e2f1a128907fdc4a74f4da6942bf2f1f182a22f890c74b5cf87432",
+    "platforms/compose/BentoTokens.kt": "ba77eaa3eacfa8c7015f9ad4c80a743446e1926aadecdea688d5d7b00f526b34",
+    "platforms/compose/Motion.kt": "445d659e1496f2e76b968481d162a0c670b8c1f310f81c8b8f6e661506d7f0c6",
+    "platforms/web/Bento.tsx": "26ce97d17dde13a3d07817d36ac286fc71cf8e5a30a8a6ddd302e1f05be6924e",
+    "platforms/web/bento.css": "9f7287ebe9a00855f38e4531fe1dadb43405ecb765115abc645ba0526a692a70",
+    "platforms/web/example.html": "d827eaa08e12deabf01ea2729d0c846ee9919a932d31ce1ed39f6a95447398e1",
+    "reference/showcase.png": "bd63589ad3d8c03d7d8370831b8fe89ca33f4f0a89744e32ed63f09c3e2715c3",
+    "tokens.json": "a2df19792cf15e8f40911adcb8df1b1733872070178c0c5ca4cf84aeb38b22cb"
+  }
+}

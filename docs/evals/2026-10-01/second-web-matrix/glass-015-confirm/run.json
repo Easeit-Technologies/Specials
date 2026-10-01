@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "created_at": "2026-10-01T15:20:53.451700+00:00",
+  "source_commit": "49a87bd09ba027dbdb4018780280bc0dff7d484f",
+  "source_dirty": true,
+  "styles": [
+    "glassmorphism"
+  ],
+  "cases": [
+    "login"
+  ],
+  "provider": "native-agent",
+  "model": "Fresh inherited native agent; exact model identifier unavailable",
+  "protocol": "bundle transfer; no baseline; single sample per style/case; first output retained"
+}

@@ -138,6 +138,7 @@
   text-transform: uppercase; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
   color: var(--secondary);
+  flex-shrink: 0; /* decoration must yield height before the label does */
   margin: 0; /* labels are often <p>; browser margins would push the number out of a short tile */
 }
 /* Numbers never clip: they cap at their token size and shrink with narrow tiles. */
@@ -264,4 +265,12 @@
   .eq span { scale: 1 .55; } .eq span:nth-child(2) { scale: 1 .9; } .eq span:nth-child(3) { scale: 1 .35; } .eq span:nth-child(4) { scale: 1 .7; }
   .meter::after { transition: none; scale: 1 1; }
   .segmented::before { transition: none; }
+}
+
+/* Restore settings before enabling feedback. Set this attribute in the initial HTML;
+   remove it after applying saved/OS state and flushing styles (see controls.md). */
+[data-bento-restoring], [data-bento-restoring] *,
+[data-bento-restoring]::before, [data-bento-restoring]::after,
+[data-bento-restoring] *::before, [data-bento-restoring] *::after {
+  transition: none !important;
 }

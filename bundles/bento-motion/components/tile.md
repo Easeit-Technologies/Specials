@@ -17,6 +17,12 @@ A flat rounded fill holding one idea: a number, a place, a song.
   `.word` sizes to fit on one line at phone width; longer words need a tile two columns wide.
   A word must never break across lines inside a 1×1 tile. Labels stay on one line and
   truncate with an ellipsis.
+- In a column, labels retain their full 14px line height (`flex-shrink: 0` in the web CSS).
+  Budget text and gaps first; decorative SVGs/images must shrink or disappear before text
+  is compressed. Do not put a fixed-height illustration plus a wrapped hero heading and
+  supporting copy into a phone 2×2 tile unless all fit. Compose should measure text first
+  and give optional art only the remaining height. If content still cannot fit, simplify
+  the compact layout or increase the span; never hide the overflow as a substitute.
 - The layout adapts to the span the tile actually got: 1×1 shows the number only; 2×1 puts a
   visual beside the number; 1×2 stacks it below; 2×2 uses the 56 hero number; open adds
   detail (a chart with axis labels, a stats row, controls). Swap layouts with a 240 ms crossfade.

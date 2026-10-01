@@ -1,0 +1,25 @@
+{
+  "measured": 30,
+  "below": 3,
+  "lowest": [
+    {
+      "text": "← Back",
+      "ratio": 2.95,
+      "required": 4.5,
+      "size": 13
+    },
+    {
+      "text": "02",
+      "ratio": 4.3,
+      "required": 4.5,
+      "size": 11
+    },
+    {
+      "text": "03",
+      "ratio": 4.3,
+      "required": 4.5,
+      "size": 11
+    }
+  ],
+  "method": "10th-percentile WCAG ratio per text box, 390x844, reduced motion; leads for review, not verdicts"
+}
