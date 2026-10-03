@@ -66,8 +66,9 @@ but is **not deployed**: production still shows the coming-soon account state.
 Outstanding, in order:
 1. Auth Site URL and callback redirect URLs (the MCP can't set them; the owner signs in to
    the dashboard or sets them directly). Values are in iteration 014.
-2. A deploy path: the current Cloudflare connector has no deploy tools and wrangler is not
-   installed. Then redeploy and test a real account round trip.
+2. Deployment: special_web now has `develop` for normal work and a GitHub Actions workflow
+   that deploys on pushes to `main`. Waiting on the owner's `CLOUDFLARE_API_TOKEN` secret
+   and a push; the owner tests the account round trip themselves.
 3. Email: Supabase's built-in sender for now (team addresses only, rate-limited), used for
    the owner's round-trip test. Custom domain plus custom SMTP before public accounts.
 

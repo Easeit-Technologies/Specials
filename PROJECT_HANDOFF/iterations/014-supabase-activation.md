@@ -50,3 +50,6 @@ Gradle run. No real sign-up or live account page exercised yet.
 - 2026-10-03: owner chose Supabase's built-in sender for now (it only reaches team
   addresses and is rate-limited). Custom domain plus custom SMTP before public accounts.
   Cloudflare connector rechecked: still no deploy tools.
+- 2026-10-03: special_web gained a `develop` branch and a build-and-deploy workflow
+  (verify on develop/PRs, deploy on `main` with pinned wrangler). Needs the owner's
+  Cloudflare token secret and a push. The owner will test accounts themselves.

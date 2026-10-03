@@ -64,3 +64,11 @@ The owner chose Supabase's default sender over setting up custom SMTP now. It on
 delivers to the organization's team addresses and is hourly rate-limited, so it covers the
 owner's own account test, not public signups. Cloudflare Email Service SMTP needs a custom
 sending domain on Cloudflare and the Workers Paid plan; revisit once a domain exists.
+
+## 2026-10-03 · Website deploys from GitHub Actions on `main`
+
+The owner wants a `develop` branch for everyday work and automatic deployment when the
+release branch is pushed. special_web's release branch is `main`. One workflow verifies
+develop and pull requests, and deploys only on `main` with a pinned wrangler; the
+Cloudflare API token is the only secret, owned and added by the owner. Public build
+settings (site URL, Supabase URL, publishable key) are committed in the workflow.
