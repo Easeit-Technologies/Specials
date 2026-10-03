@@ -3,7 +3,7 @@
 - **Date:** 2026-10-01
 - **Branch(es):** Android master (handoff only); website main
 - **Commits:** website and Android handoff checkpoints for this iteration
-- **Status:** in progress (database live; Auth URLs, email and redeploy outstanding)
+- **Status:** done (accounts live; website deploys from GitHub Actions)
 
 ## Goal
 
@@ -53,3 +53,6 @@ Gradle run. No real sign-up or live account page exercised yet.
 - 2026-10-03: special_web gained a `develop` branch and a build-and-deploy workflow
   (verify on develop/PRs, deploy on `main` with pinned wrangler). Needs the owner's
   Cloudflare token secret and a push. The owner will test accounts themselves.
+- 2026-10-03: owner merged PR #1; develop, PR and main runs all succeeded and the site
+  deployed. The owner signed up, confirmed and used their account (1 user, 1 profile).
+  One advisor warning remains: leaked password protection disabled (owner's choice).

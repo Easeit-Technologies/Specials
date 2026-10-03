@@ -1,6 +1,6 @@
 # Status and backlog
 
-*Last updated 2026-10-01 (iteration 014). Run `tools/handoff_status.sh` for the live repo state.*
+*Last updated 2026-10-03 (iteration 014). Run `tools/handoff_status.sh` for the live repo state.*
 
 ## Done
 
@@ -57,28 +57,18 @@
 
 ## In progress
 
-**Iteration 014: Supabase activation.** The owner reconnected their account. Project
-`nbeplophztgvxhsbhmar` (Special) is verified and has website migration
-`20261001181148_special_accounts` applied; RLS verified on the real project with full
-rollback, advisors clean. The website build with public settings passes check/test/build
-but is **not deployed**: production still shows the coming-soon account state.
-
-Outstanding, in order:
-1. Auth Site URL and callback redirect URLs (the MCP can't set them; the owner signs in to
-   the dashboard or sets them directly). Values are in iteration 014.
-2. Deployment: special_web now has `develop` for normal work and a GitHub Actions workflow
-   that deploys on pushes to `main`. Waiting on the owner's `CLOUDFLARE_API_TOKEN` secret
-   and a push; the owner tests the account round trip themselves.
-3. Email: Supabase's built-in sender for now (team addresses only, rate-limited), used for
-   the owner's round-trip test. Custom domain plus custom SMTP before public accounts.
+Nothing in flight. **Iteration 014 completed:** website accounts are live on Supabase
+project `nbeplophztgvxhsbhmar`. special_web uses `develop` for everyday work; merging to
+`main` deploys through GitHub Actions (first deploy succeeded via PR #1). The owner signed
+up, confirmed by email and used their account. Email uses Supabase's built-in sender,
+which only reaches team addresses, so accounts are not ready for the public yet.
 
 Android/bundle source unchanged. Existing untracked evaluator __pycache__ remains local.
-No push authorized. Website origin: github.com/Olaoluwa99/spacial_web.git.
 
 ## Backlog (suggested order)
 
-**Current priority:** finish account activation (Auth URLs, deploy path, real-user test,
-SMTP). The database is live; hosting and account code are complete.
+**Current priority:** choose the next phase. Accounts work for the owner; public accounts
+need a custom domain and custom SMTP first.
 Compose evaluation and the other items below remain planned follow-ups.
 
 1. **Push `master` to `origin`.** `origin/master` stops at `eb9c497` (2026-09-30); everything
@@ -92,8 +82,8 @@ Compose evaluation and the other items below remain planned follow-ups.
    output has been evaluated.
 4. **Website hosting:** Cloudflare Workers Static Assets is deployed. Add a custom domain
    and automated builds when requested; public downloads remain available without accounts.
-5. **Accounts activation:** schema applied and verified on nbeplophztgvxhsbhmar. Remaining:
-   Auth Site/redirect URLs, redeploy with public settings, real-user test, custom SMTP.
+5. **Public accounts:** custom domain on Cloudflare, custom SMTP, then update Auth URLs
+   and the workflow `SITE_URL`. Optional: Supabase leaked password protection.
 6. **AI features:** "describe it → generate the motion" in the playground, design critique,
    and a lesson tutor.
 7. **Bundle delivery:** "send to desktop", and a CLI (`npx special add <style>`).

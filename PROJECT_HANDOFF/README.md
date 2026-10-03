@@ -26,7 +26,7 @@ tools/handoff_status.sh
 
 ## Snapshot
 
-*Last updated 2026-10-01, iteration 014 in progress: Supabase database live; Auth URLs, email and redeploy outstanding. Run the status script for the current HEAD.*
+*Last updated 2026-10-03, iteration 014 completed: website accounts live; special_web deploys main from GitHub Actions. Run the status script for the current HEAD.*
 
 - **App:** six style lessons (glass, brutalism, kinetic type, aurora shaders, clay, bento), a
   home catalogue, an in-app bundle browser and share sheet, and Motion Playground v1.
@@ -38,9 +38,9 @@ tools/handoff_status.sh
   showcase/detail pages, real bundle downloads, guide and spring playground. Its own
   handoff records setup and browser verification. Local preview: http://127.0.0.1:4321.
 - **Hosting:** Cloudflare site deployed at https://special-web.olaoluwa-special.workers.dev/.
-  Supabase project `nbeplophztgvxhsbhmar` is migrated with owner-only RLS; the site build
-  with account settings is not deployed yet, so accounts still show coming soon.
-- **Not yet:** custom domain, live accounts/backend, AI features, payments. `origin/master` is behind
+  Accounts are live on Supabase project `nbeplophztgvxhsbhmar` (owner-tested). Website work
+  happens on `develop`; merging to `main` deploys through GitHub Actions.
+- **Not yet:** custom domain, custom email (SMTP), AI features, payments. `origin/master` is behind
   (at `eb9c497`), so push before switching machines.
 
 ## Iterations
@@ -60,7 +60,7 @@ tools/handoff_status.sh
 | 011 | 2026-10-01 | [Polished website milestone (completed)](iterations/011-website-milestone.md) |
 | 012 | 2026-10-01 | [Website IDE ignores and hosting guidance](iterations/012-web-ide-ignore.md) |
 | 013 | 2026-10-01 | [Cloudflare hosting and local account code](iterations/013-cloudflare-and-local-accounts.md) |
-| 014 | 2026-10-01 | [Supabase activation (in progress)](iterations/014-supabase-activation.md) |
+| 014 | 2026-10-01 | [Supabase activation and website CI deploys](iterations/014-supabase-activation.md) |
 
 ## Keeping this folder useful
 
