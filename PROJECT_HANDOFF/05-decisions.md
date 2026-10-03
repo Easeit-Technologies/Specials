@@ -57,3 +57,10 @@ once on the empty project; it must not run against production once real users ex
 The site uses the `sb_publishable_` key only (no legacy anon JWT, no secret keys), set in
 a git-ignored `.env.production`. Accounts are not advertised until Auth URLs, deployment,
 a real-user round trip and custom SMTP are done.
+
+## 2026-10-03 · Email delivery stays on Supabase's built-in sender for now
+
+The owner chose Supabase's default sender over setting up custom SMTP now. It only
+delivers to the organization's team addresses and is hourly rate-limited, so it covers the
+owner's own account test, not public signups. Cloudflare Email Service SMTP needs a custom
+sending domain on Cloudflare and the Workers Paid plan; revisit once a domain exists.

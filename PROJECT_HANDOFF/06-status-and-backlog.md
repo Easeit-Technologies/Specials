@@ -68,7 +68,8 @@ Outstanding, in order:
    the dashboard or sets them directly). Values are in iteration 014.
 2. A deploy path: the current Cloudflare connector has no deploy tools and wrangler is not
    installed. Then redeploy and test a real account round trip.
-3. Custom SMTP before advertising accounts.
+3. Email: Supabase's built-in sender for now (team addresses only, rate-limited), used for
+   the owner's round-trip test. Custom domain plus custom SMTP before public accounts.
 
 Android/bundle source unchanged. Existing untracked evaluator __pycache__ remains local.
 No push authorized. Website origin: github.com/Olaoluwa99/spacial_web.git.

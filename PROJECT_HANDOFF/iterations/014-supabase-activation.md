@@ -47,5 +47,6 @@ Gradle run. No real sign-up or live account page exercised yet.
 - Auth Site URL `https://special-web.olaoluwa-special.workers.dev` and redirect
   `…/account/callback/**` (plus `http://127.0.0.1:4321/account/callback/**`).
 - Restore a deploy path, redeploy, run a real account round trip.
-- Custom SMTP before advertising accounts (the built-in sender only reaches team
-  addresses and is rate-limited).
+- 2026-10-03: owner chose Supabase's built-in sender for now (it only reaches team
+  addresses and is rate-limited). Custom domain plus custom SMTP before public accounts.
+  Cloudflare connector rechecked: still no deploy tools.
